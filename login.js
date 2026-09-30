@@ -29,21 +29,58 @@
     return _klien;
   }
 
-  // --- Titik sambung ke database (BELUM dipasang) ---
-  // Nanti tinggal ganti isi fungsi ini, misalnya:
-  //
-  //   var hasil = await getSupabase()
-  //     .from("users")
-  //     .select("userid, nama, kelas, peran, password")
-  //     .eq("nama", data.nama)
-  //     .eq("peran", peran)
-  //     .limit(1);
-  //   var akun = hasil.data && hasil.data[0];
-  //   if (!akun || akun.password !== data.password) { ... salah ... }
-  //   // untuk siswa, tambah .eq("kelas", data.kelas)
+  // --- Sambungan ke database (tabel "users") ---
+  // Mencocokkan nama + password (tanpa hash) sesuai peran.
+  // Untuk siswa, kelas juga harus cocok.
   async function login(peran, data) {
-    console.log("[login.js] Data login siap dikirim:", { peran: peran, data: data });
-    return { ok: false, pesan: "Penyambungan ke database belum dipasang." };
+    var nama = String(data.nama || "").trim();
+    var password = data.password || "";
+    if (!nama || !password) {
+      return { ok: false, pesan: "Nama dan password wajib diisi." };
+    }
+
+    var hasil;
+    try {
+      hasil = await getSupabase()
+        .from("users")
+        .select("userid, nama, kelas, peran, password")
+        .eq("peran", peran)
+        .ilike("nama", nama)
+        .limit(10);
+    } catch (err) {
+      return { ok: false, pesan: "Tidak bisa menghubungi database. Cek jaringan lalu coba lagi." };
+    }
+
+    if (hasil.error) {
+      return { ok: false, pesan: "Gagal membaca data: " + hasil.error.message };
+    }
+
+    var daftar = hasil.data || [];
+
+    if (peran === "siswa") {
+      var kelas = String(data.kelas || "").trim().toLowerCase();
+      daftar = daftar.filter(function (a) {
+        return String(a.kelas || "").trim().toLowerCase() === kelas;
+      });
+    }
+
+    var akun = daftar.find(function (a) {
+      return String(a.password) === password;
+    });
+
+    if (!akun) {
+      return { ok: false, pesan: "Nama, kelas, atau password salah." };
+    }
+
+    return {
+      ok: true,
+      akun: {
+        userid: akun.userid,
+        nama: akun.nama,
+        kelas: akun.kelas,
+        peran: akun.peran
+      }
+    };
   }
 
   var halus = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
