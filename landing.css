@@ -100,15 +100,16 @@ body{
   border:var(--bd);
   border-radius:var(--radius);
   box-shadow:8px 8px 0 var(--ink);
-  padding:clamp(30px,5vw,64px);
+  padding:clamp(22px,5vw,64px);
 }
 
 /* ------------------------------------------------------------------ hero */
 .hero__kicker{margin:0 0 14px;font-size:.92rem;font-weight:600;color:var(--ink-soft);}
 .hero h1{
-  font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,6vw,4.4rem);
-  line-height:.98;letter-spacing:-.04em;margin:0;max-inline-size:16ch;
+  font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,4vw + 1rem,4.4rem);
+  line-height:1.02;letter-spacing:-.035em;margin:0;max-inline-size:16ch;text-wrap:balance;
 }
+.nb{white-space:nowrap;}
 .lede{
   max-inline-size:56ch;margin:20px 0 0;
   font-size:clamp(1rem,1.4vw,1.15rem);line-height:1.55;color:var(--ink-soft);
@@ -123,7 +124,7 @@ body{
 .head{max-inline-size:60ch;margin-block-end:clamp(24px,3vw,36px);}
 .head h2{
   font-family:var(--display);font-weight:800;
-  font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.02;letter-spacing:-.03em;
+  font-size:clamp(1.5rem,2.5vw + 1rem,2.6rem);line-height:1.04;letter-spacing:-.03em;
   margin:0;text-wrap:balance;
 }
 .head p{margin:12px 0 0;font-size:1rem;line-height:1.6;color:var(--ink-soft);text-wrap:pretty;}
