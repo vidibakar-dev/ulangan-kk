@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FFD60A">
-<meta name="description" content="Ujianku - sistem ulangan harian online. Guru menyusun soal, siswa mengerjakan dari browser, nilai tersimpan otomatis di satu database.">
+<meta name="description" content="Ujianku - guru menyusun soal pilihan ganda atau essay, siswa mengerjakan lewat browser, nilai dihitung otomatis dan tersimpan di satu database.">
 <title>Ujianku &middot; Ulangan Harian Online</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,13 +14,8 @@
 
 <a class="skip" href="#utama">Lewati ke konten</a>
 
-<div class="bg-dots" aria-hidden="true"></div>
-<div class="bg-spot" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
-
 <div class="shell">
 
-  <!-- ======================= TOPBAR ======================= -->
   <header class="topbar">
     <div class="wrap topbar__in">
       <a class="brand" href="#atas" id="atas">
@@ -31,247 +26,163 @@
             <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>
           </svg>
         </span>
-        <span class="brand__name">Ujianku.</span>
+        <span class="brand__name">Ujianku</span>
       </a>
 
       <nav class="nav" aria-label="Navigasi utama">
-        <a href="#fitur">Fitur</a>
-        <a href="#cara-kerja">Cara kerja</a>
-        <a href="#testimoni">Testimoni</a>
+        <a href="#demo">Contoh soal</a>
+        <a href="#peran">Untuk guru &amp; siswa</a>
+        <a href="#alur">Alur ulangan</a>
       </nav>
 
-      <div class="topbar__cta">
-        <a class="btn btn--paper" href="login-guru.html">Guru</a>
-        <a class="btn btn--ink" href="login-siswa.html" data-magnet>
-          Masuk
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
+      <div class="entry">
+        <a class="entry__link" href="login-guru.html">Masuk guru</a>
+        <a class="btn" href="login-siswa.html">Masuk siswa</a>
       </div>
     </div>
   </header>
 
   <main id="utama">
 
-    <!-- ======================= HERO ======================= -->
     <section class="hero">
-      <div class="wrap hero__grid">
-        <div class="hero__copy">
-          <span class="eyebrow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
-            Sistem Ulangan Harian
-          </span>
-
-          <h1>
-            <span class="ln"><span>Ulangan</span></span>
-            <span class="ln"><span class="outline">Online</span></span>
-            <span class="ln"><span>Anti Ribet</span></span>
-          </h1>
-
-          <p class="lede">Satu tempat untuk guru menyusun soal dan siswa mengerjakan ulangan harian. Semua nilai langsung tersimpan di database yang sama.</p>
-
-          <div class="hero__actions">
-            <a class="btn btn--ink" href="login-siswa.html" data-magnet>
-              Masuk sebagai siswa
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-            <a class="btn btn--paper" href="login-guru.html">Masuk sebagai guru</a>
-          </div>
-
-          <div class="hero__mini">
-            <span class="stack" aria-hidden="true">
-              <span>A</span><span>S</span><span>B</span><span>+</span>
-            </span>
-            Dipakai guru &amp; siswa di beberapa kelas sekaligus
-          </div>
-        </div>
-
-        <!-- kartu nilai -->
-        <div class="report" aria-label="Contoh kartu hasil ulangan">
-          <div class="report__top">
-            <span>Kartu Hasil</span>
-            <span>Ulangan 01</span>
-          </div>
-          <div class="report__body">
-            <div class="ring" style="--val:92">
-              <div class="ring__num">92<small>/100</small></div>
-            </div>
-            <div class="report__meta">
-              <p class="who">Steve Surya Dinata</p>
-              <p class="sub">Kelas XI RPL 2 &middot; Matematika</p>
-              <ul class="report__rows">
-                <li><span>Benar</span><span>23/25</span></li>
-                <li><span>Waktu</span><span>42:10</span></li>
-                <li><span>Status</span><span>Selesai</span></li>
-              </ul>
-            </div>
-          </div>
-          <span class="stamp">Lulus</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================= MARQUEE ======================= -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <div class="marquee__group">
-          <span>Ujian Harian</span><span class="dot"></span>
-          <span>Semester Ganjil</span><span class="dot"></span>
-          <span>Pilihan Ganda</span><span class="dot"></span>
-          <span>Essay</span><span class="dot"></span>
-          <span>Nilai Otomatis</span><span class="dot"></span>
-          <span>Lintas Kelas</span><span class="dot"></span>
-        </div>
-        <div class="marquee__group">
-          <span>Ujian Harian</span><span class="dot"></span>
-          <span>Semester Ganjil</span><span class="dot"></span>
-          <span>Pilihan Ganda</span><span class="dot"></span>
-          <span>Essay</span><span class="dot"></span>
-          <span>Nilai Otomatis</span><span class="dot"></span>
-          <span>Lintas Kelas</span><span class="dot"></span>
-        </div>
-      </div>
-    </div>
-
-    <!-- ======================= STATS ======================= -->
-    <section class="stats" aria-label="Ringkasan angka">
-      <div class="wrap stats__grid">
-        <div class="stat reveal">
-          <div class="stat__num">1.250<sup>+</sup></div>
-          <div class="stat__label">Soal &amp; jawaban tersimpan</div>
-        </div>
-        <div class="stat reveal reveal--delay">
-          <div class="stat__num">18</div>
-          <div class="stat__label">Kelas aktif mengerjakan</div>
-        </div>
-        <div class="stat reveal reveal--delay">
-          <div class="stat__num">3.400<sup>+</sup></div>
-          <div class="stat__label">Lembar ulangan dikerjakan</div>
-        </div>
-        <div class="stat reveal reveal--delay">
-          <div class="stat__num">99,9<sup>%</sup></div>
-          <div class="stat__label">Data tersimpan aman</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================= FITUR ======================= -->
-    <section class="section" id="fitur">
       <div class="wrap">
-        <div class="section__head reveal">
-          <span class="eyebrow">Fitur</span>
-          <h2>Semua yang dibutuhkan untuk ulangan harian</h2>
-          <p>Dibuat sederhana supaya guru fokus menyusun soal, bukan mengurus teknis.</p>
+        <p class="hero__kicker">Sistem ulangan harian</p>
+        <h1>Ulangan harian,<br>tanpa bagi-bagi file.</h1>
+        <p class="lede">Guru menyusun soal pilihan ganda atau essay, siswa mengerjakan lewat browser. Nilai dihitung otomatis dan tersimpan di satu database yang sama.</p>
+
+        <div class="cta-row">
+          <a class="btn" href="login-siswa.html">Masuk sebagai siswa</a>
+          <a class="btn btn--ghost" href="login-guru.html">Masuk sebagai guru</a>
         </div>
 
-        <div class="bento">
-          <article class="card card--wide reveal">
-            <span class="card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
-            </span>
-            <h3>Satu database online, sinkron otomatis</h3>
-            <p>Guru membuat soal, siswa mengerjakan, nilai langsung tersimpan. Semua kelas melihat data yang sama tanpa upload file manual.</p>
-          </article>
+        <ul class="facts">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            Cukup nama dan kelas
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            Pilihan ganda dan essay
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            Nilai dihitung saat selesai
+          </li>
+        </ul>
+      </div>
+    </section>
 
-          <article class="card reveal reveal--delay">
-            <span class="card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
-            </span>
-            <h3>Soal pilihan ganda &amp; essay</h3>
-            <p>Campur kedua jenis soal dalam satu ulangan, lengkap dengan kunci jawaban.</p>
-          </article>
+    <section class="section" id="demo">
+      <div class="wrap">
+        <div class="head">
+          <h2>Seperti ini tampilannya saat dikerjakan</h2>
+          <p>Satu soal ditampilkan dalam satu waktu, lengkap dengan sisa waktu. Begitu siswa menekan selesai, nilainya langsung muncul.</p>
+        </div>
 
-          <article class="card reveal">
-            <span class="card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.34 19a10 10 0 1 1 17.32 0"/><path d="m12 14 4-4"/></svg>
-            </span>
-            <h3>Nilai otomatis</h3>
-            <p>Tidak perlu koreksi satu per satu. Nilai dihitung begitu siswa menekan selesai.</p>
-          </article>
+        <div class="demo">
+          <div class="paper">
+            <div class="paper__head">
+              <div>
+                <p class="paper__title">Ulangan Harian Matematika</p>
+                <p class="paper__sub">Kelas XI RPL 2</p>
+              </div>
+              <span class="timer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>
+                42:10
+              </span>
+            </div>
 
-          <article class="card reveal reveal--delay">
-            <span class="card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            </span>
-            <h3>Timer &amp; jadwal</h3>
-            <p>Atur durasi dan waktu buka-tutup ulangan agar berjalan tertib.</p>
-          </article>
+            <div class="paper__body">
+              <p class="q">
+                <span class="q__no" aria-hidden="true">1</span>
+                Hasil dari 2 &times; 3 + 4 adalah &hellip;
+              </p>
+              <div class="options" role="group" aria-label="Pilihan jawaban contoh">
+                <label class="opt"><input type="radio" name="demo" value="A"><span class="opt__key">A</span>10</label>
+                <label class="opt"><input type="radio" name="demo" value="B"><span class="opt__key">B</span>12</label>
+                <label class="opt"><input type="radio" name="demo" value="C"><span class="opt__key">C</span>14</label>
+                <label class="opt"><input type="radio" name="demo" value="D"><span class="opt__key">D</span>16</label>
+              </div>
+            </div>
+          </div>
 
-          <article class="card card--tint reveal reveal--delay">
-            <span class="card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 17V9"/><path d="M12 17V6"/><path d="M17 17v-5"/></svg>
-            </span>
-            <h3>Laporan per kelas</h3>
-            <p>Lihat hasil tiap siswa untuk memantau siapa yang perlu dibantu.</p>
+          <aside class="result" aria-label="Contoh nilai">
+            <p class="result__label">Nilai setelah selesai</p>
+            <p class="result__score">85<small>/100</small></p>
+            <ul>
+              <li><span>Benar</span><b>17/20</b></li>
+              <li><span>Waktu</span><b>42:10</b></li>
+              <li><span>Status</span><b>Selesai</b></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="peran">
+      <div class="wrap">
+        <div class="head">
+          <h2>Dua peran, satu alur</h2>
+          <p>Guru dan siswa masuk ke halaman yang berbeda, tapi bekerja di data yang sama.</p>
+        </div>
+
+        <div class="roles">
+          <article class="role">
+            <h3>Guru</h3>
+            <ul>
+              <li>Menyusun soal pilihan ganda dan essay</li>
+              <li>Mengatur durasi dan jadwal buka-tutup ulangan</li>
+              <li>Melihat hasil tiap siswa per kelas</li>
+            </ul>
+          </article>
+          <article class="role">
+            <h3>Siswa</h3>
+            <ul>
+              <li>Masuk dengan nama dan kelas</li>
+              <li>Mengerjakan langsung dari browser</li>
+              <li>Nilai muncul begitu selesai</li>
+            </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ======================= CARA KERJA ======================= -->
-    <section class="section section--tight" id="cara-kerja">
+    <section class="section" id="alur">
       <div class="wrap">
-        <div class="section__head reveal">
-          <span class="eyebrow">Cara kerja</span>
-          <h2>Tiga langkah, ulangan siap jalan</h2>
+        <div class="head">
+          <h2>Alur ulangan</h2>
         </div>
 
-        <div class="steps">
-          <div class="step reveal">
-            <div class="step__no">01</div>
+        <ol class="flow">
+          <li class="flow__item">
+            <span class="flow__no">Langkah 1</span>
             <h3>Guru menyiapkan ulangan</h3>
-            <p>Susun soal pilihan ganda atau essay, atur durasi, lalu aktifkan ulangan.</p>
-          </div>
-          <div class="step reveal reveal--delay">
-            <div class="step__no">02</div>
-            <h3>Siswa masuk &amp; mengerjakan</h3>
-            <p>Cukup login dengan nama dan kelas, kerjakan langsung dari browser.</p>
-          </div>
-          <div class="step reveal reveal--delay">
-            <div class="step__no">03</div>
-            <h3>Nilai langsung tampil</h3>
-            <p>Jawaban tersimpan otomatis dan nilai dihitung begitu selesai.</p>
-          </div>
-        </div>
+            <p>Susun soal, atur durasi, lalu aktifkan agar bisa dikerjakan.</p>
+          </li>
+          <li class="flow__item">
+            <span class="flow__no">Langkah 2</span>
+            <h3>Siswa masuk dan mengerjakan</h3>
+            <p>Login dengan nama dan kelas, kerjakan di browser masing-masing.</p>
+          </li>
+          <li class="flow__item">
+            <span class="flow__no">Langkah 3</span>
+            <h3>Nilai tersimpan otomatis</h3>
+            <p>Jawaban tersimpan dan nilai dihitung begitu siswa menekan selesai.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- ======================= TESTIMONI ======================= -->
-    <section class="section" id="testimoni">
+    <section class="section section--last">
       <div class="wrap">
-        <div class="section__head reveal">
-          <span class="eyebrow">Testimoni</span>
-          <h2>Kata yang sudah mencoba</h2>
-        </div>
-
-        <div class="quotes">
-          <figure class="quote reveal">
-            <blockquote>&ldquo;Bikin soal cukup sekali, siswa di tiga kelas langsung bisa ikut tanpa kirim file apa-apa.&rdquo;</blockquote>
-            <footer><span class="ava" aria-hidden="true">S</span><div><b>Bu Suci Miasih</b><span>Wali Kelas Matematika</span></div></footer>
-          </figure>
-          <figure class="quote reveal reveal--delay">
-            <blockquote>&ldquo;Nggak perlu nunggu dikoreksi lama-lama, nilainya keluar begitu selesai mengerjakan.&rdquo;</blockquote>
-            <footer><span class="ava" aria-hidden="true">S</span><div><b>Steve</b><span>Siswa XI RPL 2</span></div></footer>
-          </figure>
-          <figure class="quote reveal reveal--delay">
-            <blockquote>&ldquo;Yang paling enak, semua kelas lihat data yang sama. Nggak ada lagi file nilai yang dobel.&rdquo;</blockquote>
-            <footer><span class="ava" aria-hidden="true">R</span><div><b>Bu Rina</b><span>Wali Kelas</span></div></footer>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================= CTA ======================= -->
-    <section class="section section--tight">
-      <div class="wrap">
-        <div class="cta-band reveal">
-          <h2>Siap <em>mulai</em> ulangan?</h2>
-          <p>Masuk sebagai guru untuk menyusun, atau sebagai siswa untuk mengerjakan. Cukup satu kali login.</p>
-          <div class="hero__actions">
-            <a class="btn btn--paper" href="login-siswa.html" data-magnet>
-              Masuk sekarang
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-            <a class="btn btn--ghost" href="login-guru.html">Ruang guru</a>
+        <div class="end">
+          <div>
+            <h2>Masuk untuk mulai</h2>
+            <p>Pilih halaman sesuai peran. Cukup satu kali login.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn" href="login-siswa.html">Masuk sebagai siswa</a>
+            <a class="btn btn--ghost" href="login-guru.html">Masuk sebagai guru</a>
           </div>
         </div>
       </div>
@@ -279,45 +190,29 @@
 
   </main>
 
-  <!-- ======================= FOOTER ======================= -->
-  <footer class="footer">
-    <div class="wrap footer__in">
+  <footer class="foot">
+    <div class="wrap foot__in">
       <div>
         <a class="brand" href="#atas">
           <span class="brand__mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
           </span>
-          <span class="brand__name">Ujianku.</span>
+          <span class="brand__name">Ujianku</span>
         </a>
-        <p>Ulangan harian online untuk guru dan siswa. Satu database, nilai tersimpan otomatis.</p>
+        <p>Ulangan harian online: guru menyusun, siswa mengerjakan, nilai tersimpan di satu database.</p>
       </div>
-
-      <div class="footer__cols">
-        <div>
-          <h4>Navigasi</h4>
-          <ul>
-            <li><a href="#fitur">Fitur</a></li>
-            <li><a href="#cara-kerja">Cara kerja</a></li>
-            <li><a href="#testimoni">Testimoni</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Masuk</h4>
-          <ul>
-            <li><a href="login-siswa.html">Login siswa</a></li>
-            <li><a href="login-guru.html">Login guru</a></li>
-          </ul>
-        </div>
-      </div>
+      <nav class="foot__links" aria-label="Tautan footer">
+        <a href="login-siswa.html">Login siswa</a>
+        <a href="login-guru.html">Login guru</a>
+      </nav>
     </div>
-    <div class="wrap footer__base">
+    <div class="wrap foot__base">
       <span>&copy; 2026 Ujianku</span>
-      <span>Dibuat untuk tugas kolaborasi</span>
+      <span>Proyek ulangan harian sekolah</span>
     </div>
   </footer>
 
 </div>
 
-<script src="landing.js"></script>
 </body>
 </html>
