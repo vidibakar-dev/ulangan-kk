@@ -14,7 +14,6 @@
 (function () {
   "use strict";
 
-  // --- Konfigurasi Supabase ---
   var KONFIG = {
     url: "https://daxzuykbvufbgjhiltxu.supabase.co",
     key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRheHp1eWtidnVmYmdqaGlsdHh1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA1NTQyNjAsImV4cCI6MjEwNjEzMDI2MH0.mFkgXmCFgiBR-NTrUKGcKAMZEE5iHf88A7Ah_6wuQb8"
@@ -47,7 +46,54 @@
     return { ok: false, pesan: "Penyambungan ke database belum dipasang." };
   }
 
+  var halus = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+
+  // --- Efek 1: sorotan titik (spotlight) mengikuti kursor ---
+  function pasangSpotlight() {
+    var simpul = document.querySelector(".bg-spot");
+    if (!simpul || !halus) return;
+    var queued = false;
+    var x = 50, y = 50;
+    window.addEventListener("pointermove", function (e) {
+      x = e.clientX;
+      y = e.clientY;
+      document.body.classList.add("is-pointer");
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        document.documentElement.style.setProperty("--mx", x + "px");
+        document.documentElement.style.setProperty("--my", y + "px");
+        queued = false;
+      });
+    }, { passive: true });
+  }
+
+  // --- Efek 2: tombol magnetik mengikuti kursor ---
+  function pasangMagnet() {
+    if (!halus) return;
+    document.querySelectorAll("[data-magnet]").forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      var ro = new ResizeObserver(function () { rect = el.getBoundingClientRect(); });
+      ro.observe(el);
+      el.addEventListener("pointermove", function (e) {
+        rect = el.getBoundingClientRect();
+        var dx = (e.clientX - (rect.left + rect.width / 2)) / rect.width;
+        var dy = (e.clientY - (rect.top + rect.height / 2)) / rect.height;
+        el.style.setProperty("--tx", (dx * 8).toFixed(2) + "px");
+        el.style.setProperty("--ty", (dy * 6).toFixed(2) + "px");
+      });
+      el.addEventListener("pointerleave", function () {
+        el.style.setProperty("--tx", "0px");
+        el.style.setProperty("--ty", "0px");
+      });
+    });
+  }
+
   function pasangLogikaLogin() {
+    document.body.classList.add("is-ready");
+    pasangSpotlight();
+    pasangMagnet();
+
     var form = document.querySelector("form[data-peran]");
     if (!form) return;
 
@@ -87,14 +133,14 @@
     function tampilPesan(teks, jenis) {
       if (!kotakPesan) return;
       kotakPesan.textContent = teks;
-      kotakPesan.className = "pesan " + (jenis || "");
+      kotakPesan.className = "msg " + (jenis || "");
       kotakPesan.hidden = false;
     }
     function sembunyikanPesan() {
       if (!kotakPesan) return;
       kotakPesan.hidden = true;
       kotakPesan.textContent = "";
-      kotakPesan.className = "pesan";
+      kotakPesan.className = "msg";
     }
 
     // 4. Kirim form
@@ -111,11 +157,10 @@
       var data = Object.fromEntries(new FormData(form).entries());
 
       var tombol = form.querySelector('button[type="submit"]');
-      var labelAsli = tombol ? tombol.textContent : "";
-      if (tombol) {
-        tombol.disabled = true;
-        tombol.textContent = "Memeriksa…";
-      }
+      var isiTombol = tombol && tombol.querySelector(".cta__label");
+      var asal = isiTombol ? isiTombol.textContent : "";
+      if (tombol) tombol.disabled = true;
+      if (isiTombol) isiTombol.textContent = "Memeriksa…";
 
       try {
         var hasil = await login(peran, data);
@@ -131,10 +176,8 @@
         console.error(err);
         tampilPesan("Terjadi kesalahan saat menghubungi database.", "gagal");
       } finally {
-        if (tombol) {
-          tombol.disabled = false;
-          tombol.textContent = labelAsli;
-        }
+        if (tombol) tombol.disabled = false;
+        if (isiTombol) isiTombol.textContent = asal;
       }
     });
   }
