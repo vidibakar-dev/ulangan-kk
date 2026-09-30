@@ -7,8 +7,9 @@
 // Catatan: Tabel "users" di Supabase punya kolom
 //   userid, nama, password, kelas, peran ('guru' | 'siswa')
 // Password disimpan apa adanya (contoh: "guru123"), tanpa hash.
-// Penyambungan ke database belum dipasang; lihat fungsi login()
-// di bawah untuk titik sambungnya.
+// Login mencocokkan peran + nama + password langsung ke tabel "users".
+// Menambah akun: jalankan `npm run seed` (lihat seeds.js) atau
+// tempel seed_users.sql di Supabase SQL Editor.
 // ============================================================
 
 (function () {
