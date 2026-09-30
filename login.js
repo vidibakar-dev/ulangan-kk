@@ -7,7 +7,9 @@
 // Catatan: Tabel "users" di Supabase punya kolom
 //   userid, nama, password, kelas, peran ('guru' | 'siswa')
 // Password disimpan apa adanya (contoh: "guru123"), tanpa hash.
-// Login mencocokkan peran + nama + password langsung ke tabel "users".
+// Login memakai fungsi RPC "login_user" (lihat login_rpc.sql):
+// halaman tidak membaca tabel "users" langsung, jadi password tidak
+// bisa diunduh. Fungsi mengembalikan akun tanpa kolom password.
 // Menambah akun: jalankan `npm run seed` (lihat seeds.js) atau
 // tempel seed_users.sql di Supabase SQL Editor.
 // ============================================================
@@ -30,9 +32,9 @@
     return _klien;
   }
 
-  // --- Sambungan ke database (tabel "users") ---
-  // Mencocokkan nama + password (tanpa hash) sesuai peran.
-  // Untuk siswa, kelas juga harus cocok.
+  // --- Sambungan ke database (fungsi RPC "login_user") ---
+  // Mencocokkan peran + nama + password (tanpa hash); untuk siswa,
+  // kelas juga harus cocok. Tabel "users" tidak dibaca langsung.
   async function login(peran, data) {
     var nama = String(data.nama || "").trim();
     var password = data.password || "";
@@ -40,34 +42,28 @@
       return { ok: false, pesan: "Nama dan password wajib diisi." };
     }
 
+    var kelas = peran === "siswa" ? String(data.kelas || "").trim() : null;
+    if (peran === "siswa" && !kelas) {
+      return { ok: false, pesan: "Kelas wajib diisi untuk siswa." };
+    }
+
     var hasil;
     try {
-      hasil = await getSupabase()
-        .from("users")
-        .select("userid, nama, kelas, peran, password")
-        .eq("peran", peran)
-        .ilike("nama", nama)
-        .limit(10);
+      hasil = await getSupabase().rpc("login_user", {
+        p_peran: peran,
+        p_nama: nama,
+        p_kelas: kelas,
+        p_password: password
+      });
     } catch (err) {
       return { ok: false, pesan: "Tidak bisa menghubungi database. Cek jaringan lalu coba lagi." };
     }
 
     if (hasil.error) {
-      return { ok: false, pesan: "Gagal membaca data: " + hasil.error.message };
+      return { ok: false, pesan: "Gagal memeriksa akun: " + hasil.error.message };
     }
 
-    var daftar = hasil.data || [];
-
-    if (peran === "siswa") {
-      var kelas = String(data.kelas || "").trim().toLowerCase();
-      daftar = daftar.filter(function (a) {
-        return String(a.kelas || "").trim().toLowerCase() === kelas;
-      });
-    }
-
-    var akun = daftar.find(function (a) {
-      return String(a.password) === password;
-    });
+    var akun = (hasil.data || [])[0];
 
     if (!akun) {
       return { ok: false, pesan: "Nama, kelas, atau password salah." };
