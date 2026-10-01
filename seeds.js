@@ -1,18 +1,11 @@
-// ============================================================
-// seeds.js - masukkan akun contoh ke tabel "users" di Supabase.
-// Jalankan:  npm run seed
-//
-// Penting: anon key TIDAK boleh menulis (RLS). Script ini otomatis
-// memakai SUPABASE_SERVICE_KEY kalau ada di .env; kalau tidak ada,
-// ia pakai anon key dan tulis akan ditolak.
-//
-// Aman diulang: hanya menambah user yang belum ada (dicocokkan
-// lewat nama + peran), tidak membuat duplikat.
-// ============================================================
+// isi akun contoh ke tabel users
+// jalanin: npm run seed
+// butuh SUPABASE_SERVICE_KEY di .env, anon ditolak rls
+// aman diulang, yang sudah ada dilewati
 
 import { createClient } from "@supabase/supabase-js";
 
-// --- daftar akun yang mau dipastikan ada ---
+// akunnya
 const AKUN_SEED = [
   { nama: "Bu Suci Miasih", password: "guru123",  kelas: "-",        peran: "guru"  },
   { nama: "Steve",          password: "siswa123", kelas: "XI RPL 2", peran: "siswa" }

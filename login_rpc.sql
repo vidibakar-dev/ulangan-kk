@@ -1,12 +1,5 @@
--- ============================================================
--- RPC login untuk Ujianku
--- Jalankan di Supabase Dashboard > SQL Editor > Run.
---
--- Tujuan: halaman login (anon) TIDAK membaca tabel "users"
--- langsung, sehingga password tidak bisa diunduh siapa pun.
--- Anon hanya boleh memanggil fungsi ini; fungsi yang mencocokkan
--- dan mengembalikan akun tanpa kolom password.
--- ============================================================
+-- fungsi login, jalanin sekali di sql editor
+-- anon cuma bisa panggil ini, tidak bisa baca tabel users
 
 create or replace function login_user(
   p_peran   text,
@@ -31,11 +24,10 @@ as $$
   limit 1;
 $$;
 
--- Anon & user login boleh memanggil fungsi ini.
+-- boleh dipanggil anon
 grant execute on function login_user(text, text, text, text) to anon, authenticated;
 
--- (Opsional, disarankan) Tutup akses baca tabel users dari anon.
--- RLS biasanya sudah memblokir, tapi ini mengunci lebih rapat.
+-- kunci baca tabel users dari anon
 revoke select on table users from anon;
 
 -- Uji cepat setelah dijalankan (harus mengembalikan 1 baris Steve):
