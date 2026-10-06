@@ -69,3 +69,47 @@ function sb_hapus($tabel, $query) {
   curl_close($ch);
   return $kode >= 200 && $kode < 300;
 }
+
+// tambah baris, balikin daftar barisnya. contoh: sb_tambah('soal', [...])
+function sb_tambah($tabel, $baris) {
+  $ch = curl_init(SUPABASE_URL . '/rest/v1/' . $tabel);
+  curl_setopt_array($ch, [
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_POST => true,
+    CURLOPT_POSTFIELDS => json_encode($baris),
+    CURLOPT_HTTPHEADER => [
+      'apikey: ' . SUPABASE_KEY,
+      'Authorization: Bearer ' . SUPABASE_KEY,
+      'Content-Type: application/json',
+      'Prefer: return=representation',
+    ],
+    CURLOPT_TIMEOUT => 15,
+  ]);
+  $jawab = curl_exec($ch);
+  $kode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+  curl_close($ch);
+  if ($jawab === false || $kode < 200 || $kode >= 300) return null;
+  $data = json_decode($jawab, true);
+  if (!is_array($data) || !$data) return null;
+  return $data;
+}
+
+// ubah baris. contoh: sb_ubah('soal', 'soalid=eq.5', ['pertanyaan' => '...'])
+function sb_ubah($tabel, $query, $baris) {
+  $ch = curl_init(SUPABASE_URL . '/rest/v1/' . $tabel . '?' . $query);
+  curl_setopt_array($ch, [
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CUSTOMREQUEST => 'PATCH',
+    CURLOPT_POSTFIELDS => json_encode($baris),
+    CURLOPT_HTTPHEADER => [
+      'apikey: ' . SUPABASE_KEY,
+      'Authorization: Bearer ' . SUPABASE_KEY,
+      'Content-Type: application/json',
+    ],
+    CURLOPT_TIMEOUT => 15,
+  ]);
+  curl_exec($ch);
+  $kode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+  curl_close($ch);
+  return $kode >= 200 && $kode < 300;
+}
