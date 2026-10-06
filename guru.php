@@ -1,7 +1,7 @@
 <?php
 session_start();
 require __DIR__ . '/koneksi.php';
-if (empty($_SESSION['userid'])) {
+if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'guru') {
   header('Location: login-guru.php');
   exit;
 }
@@ -76,10 +76,6 @@ html, body {
 .entry{display:flex;align-items:center;gap:16px;}
 .entry__link{color:var(--ink);text-decoration:none;font-weight:600;font-size:.93rem;}
 .entry__link:hover,.entry__link:focus-visible{text-decoration:underline;text-underline-offset:3px;}
-
-/* =========================
-   DASHBOARD GURU
-========================= */
 
 .dashboard {
     width: 100%;

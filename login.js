@@ -4,7 +4,7 @@
 
   var KONFIG = {
     url: "https://daxzuykbvufbgjhiltxu.supabase.co",
-    key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRheHp1eWtidnVmYmdqaGlsdHh1Iiwicm9sZSI6IkFub24iLCJpYXQiOjE3OTA1NTQyNjAsImV4cCI6MjEwNjEzMDI2MH0.mFkgXmCFgiBR-NTrUKGcKAMZEE5iHf88A7Ah_6wuQb8"
+    key: "sb_publishable_3znzq6GK_DHUiXebpoWeDw_bMSAHF51"
   };
 
   var _klien = null;
@@ -20,7 +20,7 @@
     return _klien;
   }
 
-  // cek akun ke database
+  
   async function login(peran, data) {
     var nama = String(data.nama || "").trim();
     var password = data.password || "";
@@ -343,9 +343,9 @@
             setTimeout(function () {
 
               if (peran === "siswa") {
-                window.location.href = "ujian-siswa.html";
+                window.location.href = "siswa.php";
               } else {
-                window.location.href = "dashboard-guru.html";
+                window.location.href = "guru.php";
               }
 
             }, 800);

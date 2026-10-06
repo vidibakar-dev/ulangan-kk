@@ -43,4 +43,5 @@ $_SESSION['nama'] = $akun['nama'];
 $_SESSION['kelas'] = $akun['kelas'];
 $_SESSION['peran'] = $akun['peran'];
 
-echo 'halo, ' . htmlspecialchars($akun['nama']) . ' (' . htmlspecialchars($akun['peran']) . '). login php berhasil.';
+header('Location: ' . ($akun['peran'] === 'guru' ? 'guru.php' : 'siswa.php'));
+exit;

@@ -34,6 +34,29 @@ function sb_rpc($nama, $param) {
   return $data[0];
 }
 
+// sama kayak sb_rpc tapi balikin semua baris.
+function sb_rpc_semua($nama, $param) {
+  $ch = curl_init(SUPABASE_URL . '/rest/v1/rpc/' . $nama);
+  curl_setopt_array($ch, [
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_POST => true,
+    CURLOPT_POSTFIELDS => json_encode($param),
+    CURLOPT_HTTPHEADER => [
+      'apikey: ' . SUPABASE_KEY,
+      'Authorization: Bearer ' . SUPABASE_KEY,
+      'Content-Type: application/json',
+    ],
+    CURLOPT_TIMEOUT => 15,
+  ]);
+  $jawab = curl_exec($ch);
+  $kode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+  curl_close($ch);
+  if ($jawab === false || $kode < 200 || $kode >= 300) return null;
+  $data = json_decode($jawab, true);
+  if (!is_array($data)) return null;
+  return $data;
+}
+
 // ambil baris tabel. contoh: sb_ambil('mapel', 'select=*')
 function sb_ambil($tabel, $query = 'select=*') {
   $ch = curl_init(SUPABASE_URL . '/rest/v1/' . $tabel . '?' . $query);
