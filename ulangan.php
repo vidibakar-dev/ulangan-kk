@@ -475,64 +475,22 @@
 
     try {
 
-      if (
-        typeof window.getSupabase !==
-        "function"
-      ) {
+      const resSoal = await fetch(
+        `api/ujian.php?aksi=soal&ulanganid=${ulanganid}`
+      );
 
-        throw new Error(
-          "Supabase belum terhubung. Pastikan login.js benar."
-        );
-
-      }
+      const hasilSoal = await resSoal.json();
 
 
-      const supabase =
-        window.getSupabase();
+      if (!hasilSoal.ok) {
 
-
-      // ======================================
-      // AMBIL DATA SOAL
-      // ======================================
-
-      const {
-        data: dataSoal,
-        error: errorSoal
-      } = await supabase
-
-        .from("soal")
-
-        .select(`
-          soalid,
-          ulanganid,
-          pertanyaan,
-          tipe_soal,
-          nomor_soal
-        `)
-
-        .eq(
-          "ulanganid",
-          Number(ulanganid)
-        )
-
-        .eq(
-          "tipe_soal",
-          "pilihan ganda"
-        )
-
-        .order(
-          "nomor_soal",
-          {
-            ascending: true
-          }
-        );
-
-
-      if (errorSoal) {
-
-        throw errorSoal;
+        throw new Error(hasilSoal.pesan);
 
       }
+
+
+      const dataSoal = hasilSoal.soal;
+      const dataJawaban = hasilSoal.jawaban;
 
 
       // ======================================
@@ -553,57 +511,7 @@
       }
 
 
-      // ======================================
-      // AMBIL ID SOAL
-      // ======================================
-
-      const daftarSoalId =
-        dataSoal.map(
-          function (soal) {
-
-            return soal.soalid;
-
-          }
-        );
-
-
-      // ======================================
-      // AMBIL JAWABAN
-      // ======================================
-
-      const {
-        data: dataJawaban,
-        error: errorJawaban
-      } = await supabase
-
-        .from("jawaban")
-
-        .select(`
-          jawabanid,
-          soalid,
-          pilihan,
-          isi_jawaban,
-          benar
-        `)
-
-        .in(
-          "soalid",
-          daftarSoalId
-        )
-
-        .order(
-          "jawabanid",
-          {
-            ascending: true
-          }
-        );
-
-
-      if (errorJawaban) {
-
-        throw errorJawaban;
-
-      }
+      // soal + jawaban sudah dari api
 
 
       // ======================================
@@ -1254,26 +1162,6 @@
 
 
       // ======================================
-      // CEK SUPABASE
-      // ======================================
-
-      if (
-        typeof window.getSupabase !==
-        "function"
-      ) {
-
-        throw new Error(
-          "Supabase belum terhubung."
-        );
-
-      }
-
-
-      const supabase =
-        window.getSupabase();
-
-
-      // ======================================
       // AMBIL USER ID
       // ======================================
 
@@ -1392,118 +1280,27 @@
       );
 
 
-      // ======================================
-      // CEK PENGERJAAN
-      // ======================================
-
-      const {
-        data: pengerjaanLama,
-        error: errorCari
-      } = await supabase
-
-        .from("pengerjaan")
-
-        .select(
-          "pengerjaanid"
-        )
-
-        .eq(
-          "ulanganid",
-          Number(ulanganid)
-        )
-
-        .eq(
-          "userid",
-          Number(userid)
-        )
-
-        .maybeSingle();
-
-
-      if (errorCari) {
-
-        throw errorCari;
-
-      }
-
-
-      // ======================================
-      // KALAU SUDAH ADA
-      // UPDATE
-      // ======================================
-
-      if (pengerjaanLama) {
-
-        const {
-          error: errorUpdate
-        } = await supabase
-
-          .from("pengerjaan")
-
-          .update({
-
-            nilai:
-              nilai,
-
-            status:
-              "selesai"
-
-          })
-
-          .eq(
-            "pengerjaanid",
-            pengerjaanLama.pengerjaanid
-          );
-
-
-        if (errorUpdate) {
-
-          throw errorUpdate;
-
+      const resSimpan = await fetch(
+        "api/ujian.php?aksi=simpan",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            ulanganid: Number(ulanganid),
+            userid: Number(userid),
+            nilai: nilai
+          }),
         }
+      );
 
-      }
-
-
-      // ======================================
-      // KALAU BELUM ADA
-      // INSERT
-      // ======================================
-
-      else {
-
-        const {
-          error: errorInsert
-        } = await supabase
-
-          .from("pengerjaan")
-
-          .insert([
-
-            {
-
-              userid:
-                Number(userid),
-
-              ulanganid:
-                Number(ulanganid),
-
-              nilai:
-                nilai,
-
-              status:
-                "selesai"
-
-            }
-
-          ]);
+      const hasilSimpan = await resSimpan.json();
 
 
-        if (errorInsert) {
+      if (!hasilSimpan.ok) {
 
-          throw errorInsert;
-
-        }
+        throw new Error(hasilSimpan.pesan);
 
       }
 
@@ -1557,7 +1354,7 @@
       // ======================================
 
       window.location.href =
-        "hasil_ulangan.html?ulanganid=" +
+        "hasil_ulangan.php?ulanganid=" +
         encodeURIComponent(
           ulanganid
         );
