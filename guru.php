@@ -611,7 +611,7 @@ html, body {
                         pilihan ganda dan essay.
                     </p>
 
-                    <a href="kelola_soal.html">
+                    <a href="kelola_soal.php">
                         Kelola Soal →
                     </a>
 
@@ -630,7 +630,7 @@ html, body {
                         dan durasi ulangan.
                     </p>
 
-                    <a href="jadwal_ulangan.html">
+                    <a href="jadwal_ulangan.php">
                         Atur Jadwal →
                     </a>
 
@@ -655,7 +655,7 @@ html, body {
 
                 </div>
 
-                <a href="hasil_ulangan.html">
+                <a href="hasil_ulangan.php">
                     Lihat Hasil →
                 </a>
 

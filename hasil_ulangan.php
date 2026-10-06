@@ -1,3 +1,10 @@
+<?php
+if (empty($_GET['ulanganid'])) {
+  $tujuan = 'hasil_ulangan';
+  include __DIR__ . '/pilih_ulangan.php';
+  exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
