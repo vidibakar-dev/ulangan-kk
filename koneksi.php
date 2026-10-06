@@ -51,3 +51,21 @@ function sb_ambil($tabel, $query = 'select=*') {
   if ($jawab === false || $kode < 200 || $kode >= 300) return null;
   return json_decode($jawab, true);
 }
+
+// hapus baris tabel. contoh: sb_hapus('soal', 'soalid=eq.5')
+function sb_hapus($tabel, $query) {
+  $ch = curl_init(SUPABASE_URL . '/rest/v1/' . $tabel . '?' . $query);
+  curl_setopt_array($ch, [
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CUSTOMREQUEST => 'DELETE',
+    CURLOPT_HTTPHEADER => [
+      'apikey: ' . SUPABASE_KEY,
+      'Authorization: Bearer ' . SUPABASE_KEY,
+    ],
+    CURLOPT_TIMEOUT => 15,
+  ]);
+  curl_exec($ch);
+  $kode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+  curl_close($ch);
+  return $kode >= 200 && $kode < 300;
+}
