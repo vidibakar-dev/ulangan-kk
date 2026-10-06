@@ -1,3 +1,31 @@
+<?php
+session_start();
+require __DIR__ . '/koneksi.php';
+if (empty($_SESSION['userid'])) {
+  header('Location: login-guru.php');
+  exit;
+}
+$nama_guru = $_SESSION['nama'] ?? 'Guru';
+
+$daftar_ulangan = sb_ambil('ulangan', 'select=status') ?? [];
+$jml_ulangan = count($daftar_ulangan);
+$aktif = 0;
+foreach ($daftar_ulangan as $u) { if (($u['status'] ?? '') === 'aktif') $aktif++; }
+
+$daftar_soal = sb_ambil('soal', 'select=tipe_soal') ?? [];
+$jml_soal = count($daftar_soal);
+$pg = 0;
+foreach ($daftar_soal as $s) { if (($s['tipe_soal'] ?? '') === 'pilihan ganda') $pg++; }
+
+$daftar_siswa = sb_ambil('users', 'peran=eq.siswa&select=kelas') ?? [];
+$jml_siswa = count($daftar_siswa);
+$kelas_x = 0; $kelas_xi = 0;
+foreach ($daftar_siswa as $sw) {
+  $k = trim($sw['kelas'] ?? '');
+  if (stripos($k, 'XI') === 0) $kelas_xi++;
+  elseif (stripos($k, 'X') === 0) $kelas_x++;
+}
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -479,7 +507,7 @@ html, body {
 
         <p class="eyebrow">Dashboard Guru</p>
 
-        <h1>Selamat Datang, Guru</h1>
+        <h1>Selamat Datang, <?php echo htmlspecialchars($nama_guru); ?></h1>
 
         <p>
             Kelola ulangan, soal, dan hasil siswa
@@ -497,19 +525,19 @@ html, body {
             <h3>Jumlah Ulangan</h3>
 
             <div class="stat-number">
-                3<span>/total</span>
+                <?php echo $jml_ulangan; ?><span>/total</span>
             </div>
 
             <div class="stat-line"></div>
 
             <div class="stat-detail">
                 <span>Aktif</span>
-                <strong>2</strong>
+                <strong><?php echo $aktif; ?></strong>
             </div>
 
             <div class="stat-detail">
                 <span>Selesai</span>
-                <strong>1</strong>
+                <strong><?php echo $jml_ulangan - $aktif; ?></strong>
             </div>
 
         </div>
@@ -521,19 +549,19 @@ html, body {
             <h3>Jumlah Soal</h3>
 
             <div class="stat-number">
-                25<span>/total</span>
+                <?php echo $jml_soal; ?><span>/total</span>
             </div>
 
             <div class="stat-line"></div>
 
             <div class="stat-detail">
                 <span>Pilihan Ganda</span>
-                <strong>18</strong>
+                <strong><?php echo $pg; ?></strong>
             </div>
 
             <div class="stat-detail">
                 <span>Essay</span>
-                <strong>7</strong>
+                <strong><?php echo $jml_soal - $pg; ?></strong>
             </div>
 
         </div>
@@ -543,19 +571,19 @@ html, body {
             <h3>Jumlah Siswa</h3>
 
             <div class="stat-number">
-                40<span>/total</span>
+                <?php echo $jml_siswa; ?><span>/total</span>
             </div>
 
             <div class="stat-line"></div>
 
             <div class="stat-detail">
                 <span>Kelas X</span>
-                <strong>18</strong>
+                <strong><?php echo $kelas_x; ?></strong>
             </div>
 
             <div class="stat-detail">
                 <span>Kelas XI</span>
-                <strong>22</strong>
+                <strong><?php echo $kelas_xi; ?></strong>
             </div>
 
         </div>
