@@ -22,7 +22,7 @@ $kelas = trim($_POST['kelas'] ?? '');
 $pass = $_POST['password'] ?? '';
 
 if ($nama === '' || $pass === '' || ($peran === 'siswa' && $kelas === '')) {
-  echo 'data belum lengkap. <a href="aksi_login.php">kembali</a>';
+  header('Location: login-' . ($peran === 'guru' ? 'guru' : 'siswa') . '.php?salah=1');
   exit;
 }
 
@@ -34,7 +34,7 @@ $akun = sb_rpc('login_user', [
 ]);
 
 if (!$akun) {
-  echo 'nama, kelas, atau password salah. <a href="aksi_login.php">coba lagi</a>';
+  header('Location: login-' . ($peran === 'guru' ? 'guru' : 'siswa') . '.php?salah=1');
   exit;
 }
 
