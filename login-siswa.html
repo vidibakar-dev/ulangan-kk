@@ -61,7 +61,8 @@
       <span class="panel__no">Form&nbsp;02</span>
     </div>
 
-    <form data-peran="siswa" novalidate>
+    <form data-peran="siswa" method="post" action="aksi_login.php" novalidate>
+      <input type="hidden" name="peran" value="siswa">
       <div class="field">
         <label for="nama">Nama siswa</label>
         <div class="wrap-in">

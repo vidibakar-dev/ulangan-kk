@@ -308,6 +308,12 @@
           // kalau berhasil masuk
           if (hasil && hasil.ok) {
 
+            // form versi php: teruskan submit asli biar session php ikut kebuat
+            if (form.getAttribute("action")) {
+              form.submit();
+              return;
+            }
+
             // Simpan data siswa yang sedang login
             if (peran === "siswa") {
 
