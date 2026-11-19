@@ -2,6 +2,8 @@
 // api untuk halaman kelola soal. dipanggil js pakai fetch.
 // butuh login dulu (session dari aksi_login.php).
 session_start();
+// session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
+session_write_close();
 header('Content-Type: application/json');
 require __DIR__ . '/../koneksi.php';
 
@@ -40,7 +42,7 @@ if ($aksi === 'daftar') {
     echo json_encode(['ok' => false, 'pesan' => 'ulanganid kosong']);
     exit;
   }
-  $soal = sb_ambil('soal', 'ulanganid=eq.' . $ulanganid . '&select=soalid,ulanganid,pertanyaan,tipe_soal,nomor_soal&order=nomor_soal') ?? [];
+  $soal = sb_ambil('soal', 'ulanganid=eq.' . $ulanganid . '&select=soalid,ulanganid,pertanyaan,tipe_soal,nomor_soal,gambar&order=nomor_soal') ?? [];
   $jawaban = [];
   $ids = [];
   foreach ($soal as $s) { $ids[] = (int) $s['soalid']; }
@@ -56,10 +58,16 @@ if ($aksi === 'hapus') {
     echo json_encode(['ok' => false, 'pesan' => 'soalid kosong']);
     exit;
   }
+  $ada = sb_ambil('soal', 'soalid=eq.' . $soalid . '&select=gambar');
   sb_hapus('jawaban', 'soalid=eq.' . $soalid);
   if (!sb_hapus('soal', 'soalid=eq.' . $soalid)) {
     echo json_encode(['ok' => false, 'pesan' => 'gagal hapus soal']);
     exit;
+  }
+  // bersihkan foto soal dari penyimpanan (best effort).
+  $g = $ada[0]['gambar'] ?? '';
+  if ($g && preg_match('#^api/gambar\.php\?f=(soal-foto/soal/[A-Za-z0-9._-]+\.(?:jpg|png|webp|gif))$#', $g, $m)) {
+    sb_storage('DELETE', '/object/' . $m[1]);
   }
   echo json_encode(['ok' => true]);
   exit;

@@ -1,5 +1,32 @@
 document.addEventListener("DOMContentLoaded", async () => {
 
+    // ==============================================
+    // Durasi otomatis dari waktu mulai sampai selesai
+    // (masih bisa diubah manual oleh guru)
+    // ==============================================
+    function hitungDurasi() {
+        const mulai = document.getElementById("tanggalMulai").value;
+        const selesai = document.getElementById("tanggalSelesai").value;
+        const inputDurasi = document.getElementById("durasi");
+
+        if (!inputDurasi) return;
+
+        if (!mulai || !selesai) return;
+
+        const menit = Math.round(
+            (new Date(selesai) - new Date(mulai)) / 60000
+        );
+
+        if (menit > 0) inputDurasi.value = menit;
+    }
+
+    ["tanggalMulai", "tanggalSelesai"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("input", hitungDurasi);
+        el.addEventListener("change", hitungDurasi);
+    });
+
     const selectMapel = document.getElementById("mapel");
 
     if (selectMapel) {
@@ -71,27 +98,36 @@ const deskripsi =
 
 
             if (!tanggalDimulai) {
-    alert("Tanggal dimulai belum diisi.");
+    Notifikasi.peringatan("Tanggal dimulai belum diisi.");
     return;
 }
 
 if (!tanggalSelesai) {
-    alert("Tanggal selesai belum diisi.");
+    Notifikasi.peringatan("Tanggal selesai belum diisi.");
     return;
 }
 
-if (!durasi) {
-    alert("Durasi ulangan belum diisi.");
+if (
+    new Date(tanggalSelesai) <= new Date(tanggalDimulai)
+) {
+    Notifikasi.peringatan(
+        "Waktu selesai harus setelah waktu mulai."
+    );
+    return;
+}
+
+if (!durasi || Number(durasi) <= 0) {
+    Notifikasi.peringatan("Durasi ulangan belum diisi.");
     return;
 }
 
             if (!namaUlangan) {
-                alert("Nama ulangan belum diisi.");
+                Notifikasi.peringatan("Nama ulangan belum diisi.");
                 return;
             }
 
             if (!mapelid) {
-                alert("Pilih mata pelajaran terlebih dahulu.");
+                Notifikasi.peringatan("Pilih mata pelajaran terlebih dahulu.");
                 return;
             }
 
@@ -125,7 +161,7 @@ if (!durasi) {
 
             console.error("Error:", error);
 
-            alert(
+            Notifikasi.gagal(
                 "Gagal membuat ulangan:\n" +
                 error.message
             );

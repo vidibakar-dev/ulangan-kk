@@ -1,0 +1,9 @@
+⚠️ SEMUA FILE DI FOLDER INI SUDAH DIGANTIKAN.
+
+Skema database sekarang dibuat sekali jalan lewat file di root project:
+
+    rebuild-database.sql
+
+Jangan jalankan file-file migrasi lama lagi — kalau dijalankan
+setelah rebuild, sebagian bisa error (tabel/kolomnya sudah dibuat)
+dan sebagian tidak perlu (sudah termasuk di rebuild).

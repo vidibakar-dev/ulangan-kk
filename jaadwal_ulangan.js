@@ -3,11 +3,25 @@ document.addEventListener("DOMContentLoaded", async () => {
     const ulanganid = params.get("ulanganid");
 
     if (!ulanganid) {
-        alert("ID ulangan tidak ditemukan.");
+        Notifikasi.gagal("ID ulangan tidak ditemukan.");
         return;
     }
 
     await tampilkanDataUlangan(ulanganid);
+
+    const tombolPreview = document.getElementById("btnPreviewUjian");
+    if (tombolPreview) {
+        tombolPreview.href =
+            `ulangan.php?ulanganid=${ulanganid}&latihan=1`;
+    }
+
+    // hitung ulang durasi setiap waktu mulai/selesai diubah
+    ["tanggalMulai", "jamMulai", "tanggalSelesai", "jamSelesai"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("input", hitungDurasi);
+        el.addEventListener("change", hitungDurasi);
+    });
 
     const tombolSimpan = document.querySelector(".save-btn");
 
@@ -21,75 +35,124 @@ document.addEventListener("DOMContentLoaded", async () => {
         e.preventDefault();
         window.location.href = `kelola_soal.php?ulanganid=${ulanganid}`;
     });
+
+    const inputKode = document.getElementById("kodeRuang");
+    if (inputKode) {
+        inputKode.addEventListener("input", () => {
+            inputKode.value = inputKode.value.replace(/\D/g, "");
+        });
+    }
+
+    const tombolAcakKode = document.getElementById("acakKodeBtn");
+    if (tombolAcakKode) {
+        tombolAcakKode.addEventListener("click", () => {
+            const el = document.getElementById("kodeRuang");
+            if (el) el.value = String(Math.floor(100000 + Math.random() * 900000));
+        });
+    }
+
+    const tombolSalinKode = document.getElementById("salinKodeBtn");
+    if (tombolSalinKode) {
+        tombolSalinKode.addEventListener("click", async () => {
+            const el = document.getElementById("kodeRuang");
+            const nilai = el ? el.value.trim() : "";
+            if (!nilai) {
+                Notifikasi.peringatan("Belum ada kode untuk disalin.");
+                return;
+            }
+            try {
+                await navigator.clipboard.writeText(nilai);
+                Notifikasi.sukses("Kode ruang disalin.");
+            } catch (e) {
+                Notifikasi.peringatan("Gagal menyalin otomatis. Kode: " + nilai);
+            }
+        });
+    }
 });
 
 async function tampilkanDataUlangan(ulanganid) {
-
     try {
-
-        const resAmbil = await fetch(`api/jadwal.php?aksi=ambil&ulanganid=${ulanganid}`);
-        const hasilAmbil = await resAmbil.json();
-
-        if (!hasilAmbil.ok) {
-            throw new Error(hasilAmbil.pesan);
+        // data diambil lewat API PHP (pakai service key), bukan langsung ke Supabase:
+        // kunci anon tidak punya izin baca tabel ulangan, dulu form jadi kosong.
+        const res = await fetch(
+            "api/jadwal.php?aksi=ambil&ulanganid=" + encodeURIComponent(ulanganid),
+            { credentials: "same-origin", cache: "no-store" }
+        );
+        const jawab = await res.json().catch(() => null);
+        if (!jawab || !jawab.ok) {
+            throw new Error((jawab && jawab.pesan) || "data jadwal tidak bisa dimuat");
         }
 
-        const data = hasilAmbil.data;
+        const data = jawab.data;
 
-        console.log("Data ulangan:", data);
-
-        const info = document.querySelectorAll(".jadwal-info .info-item strong");
+        const info = document.querySelectorAll(
+            ".jadwal-info .info-item strong"
+        );
 
         if (info.length >= 2) {
             info[0].textContent = data.nama_ujian || "-";
             info[1].textContent = data.nama_mapel || "-";
         }
 
-        // =========================
-        // ISI DATA JADWAL
-        // =========================
-
-        if (data.tanggal_dimulai) {
-
-            const mulai = new Date(data.tanggal_dimulai);
-
-            document.getElementById("tanggalMulai").value =
-                formatTanggal(mulai);
-
-            document.getElementById("jamMulai").value =
-                formatJam(mulai);
+        const mulai = bagianWaktu(data.tanggal_dimulai);
+        if (mulai) {
+            document.getElementById("tanggalMulai").value = mulai.tanggal;
+            document.getElementById("jamMulai").value = mulai.jam;
         }
 
-        if (data.tanggal_selesai) {
-
-            const selesai = new Date(data.tanggal_selesai);
-
-            document.getElementById("tanggalSelesai").value =
-                formatTanggal(selesai);
-
-            document.getElementById("jamSelesai").value =
-                formatJam(selesai);
+        const selesai = bagianWaktu(data.tanggal_selesai);
+        if (selesai) {
+            document.getElementById("tanggalSelesai").value = selesai.tanggal;
+            document.getElementById("jamSelesai").value = selesai.jam;
         }
 
-        if (data.durasi) {
-            document.getElementById("durasi").value = data.durasi;
-        }
+        const maks = document.getElementById("maksPelanggaran");
+        if (maks) maks.value = data.maks_pelanggaran ?? 5;
 
-        document.getElementById("statusUlangan").checked =
-            data.status === "aktif";
+        const kkm = document.getElementById("kkm");
+        if (kkm) kkm.value = data.kkm ?? 75;
+
+        const status = document.getElementById("statusUlangan");
+        if (status) status.checked = data.status === "aktif";
+
+        const game = document.getElementById("modeGame");
+        if (game) game.checked = !!data.game_aktif;
+
+        const pembahasan = document.getElementById("bukaPembahasan");
+        if (pembahasan) pembahasan.checked = !!data.buka_pembahasan;
+
+        const acak = document.getElementById("acakSoal");
+        if (acak) acak.checked = !!data.acak_soal;
+
+    const acakOpsi = document.getElementById("acakOpsi");
+    if (acakOpsi) acakOpsi.checked = !!data.acak_opsi;
+
+    const kodeRuang = document.getElementById("kodeRuang");
+    if (kodeRuang) kodeRuang.value = data.kode_ruang ?? "";
+
+    // durasi pengerjaan disimpan terpisah dari jendela ujian — jangan dihitung
+    // ulang saat halaman dimuat, nanti nilai 30 menit berubah jadi 7 hari.
+    const durasiEl = document.getElementById("durasi");
+    if (durasiEl && data.durasi) durasiEl.value = data.durasi;
 
     } catch (error) {
-
         console.error("Gagal mengambil data ulangan:", error);
-
-        alert("Gagal mengambil data ulangan:\n" + error.message);
+        Notifikasi.gagal(
+            "Gagal mengambil data ulangan: " + error.message
+        );
     }
 }
 
-
-// ========================================
-// SIMPAN JADWAL
-// ========================================
+// buang bagian zona waktu: DB menyimpan jam apa adanya, jadi tampilkan apa adanya
+// supaya simpan -> muat ulang tidak bergeser beberapa jam.
+function bagianWaktu(teks) {
+    const cocok = String(teks || "").match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);
+    if (!cocok) return null;
+    return {
+        tanggal: `${cocok[1]}-${cocok[2]}-${cocok[3]}`,
+        jam: `${cocok[4]}:${cocok[5]}`,
+    };
+}
 
 async function simpanJadwal(ulanganid) {
 
@@ -110,43 +173,73 @@ async function simpanJadwal(ulanganid) {
         const durasi =
             document.getElementById("durasi").value;
 
+        const maksPelanggaran =
+            Number(
+                document.getElementById("maksPelanggaran").value
+            );
+
         const statusAktif =
             document.getElementById("statusUlangan").checked;
 
+        const kodeRuangEl =
+            document.getElementById("kodeRuang");
 
-        // =========================
-        // VALIDASI
-        // =========================
+        const kodeRuangNilai = kodeRuangEl
+            ? kodeRuangEl.value.replace(/\D/g, "").trim()
+            : "";
+
+        if (kodeRuangNilai && !/^\d{4,8}$/.test(kodeRuangNilai)) {
+            Notifikasi.peringatan(
+                "Kode ruang harus 4-8 digit angka atau dikosongkan."
+            );
+            return;
+        }
 
         if (!tanggalMulai) {
-            alert("Tanggal mulai belum diisi.");
+            Notifikasi.peringatan("Tanggal mulai belum diisi.");
             return;
         }
 
         if (!jamMulai) {
-            alert("Jam mulai belum diisi.");
+            Notifikasi.peringatan("Jam mulai belum diisi.");
             return;
         }
 
         if (!tanggalSelesai) {
-            alert("Tanggal selesai belum diisi.");
+            Notifikasi.peringatan("Tanggal selesai belum diisi.");
             return;
         }
 
         if (!jamSelesai) {
-            alert("Jam selesai belum diisi.");
+            Notifikasi.peringatan("Jam selesai belum diisi.");
             return;
         }
 
         if (!durasi || Number(durasi) <= 0) {
-            alert("Durasi harus lebih dari 0 menit.");
+            Notifikasi.peringatan("Durasi harus lebih dari 0 menit.");
             return;
         }
 
+        if (
+            !maksPelanggaran ||
+            maksPelanggaran < 1 ||
+            maksPelanggaran > 100
+        ) {
+            Notifikasi.peringatan(
+                "Batas pelanggaran harus antara 1 sampai 100."
+            );
+            return;
+        }
 
-        // =========================
-        // GABUNG TANGGAL + JAM
-        // =========================
+        const kkmEl = document.getElementById("kkm");
+        const kkmNilai = kkmEl && kkmEl.value !== ""
+            ? Number(kkmEl.value)
+            : 75;
+
+        if (!Number.isFinite(kkmNilai) || kkmNilai < 0 || kkmNilai > 100) {
+            Notifikasi.peringatan("KKM harus antara 0 sampai 100.");
+            return;
+        }
 
         const tanggalDimulai =
             `${tanggalMulai}T${jamMulai}:00`;
@@ -155,40 +248,48 @@ async function simpanJadwal(ulanganid) {
             `${tanggalSelesai}T${jamSelesai}:00`;
 
 
-        // =========================
-        // CEK WAKTU
-        // =========================
 
         if (
             new Date(tanggalSelesaiFull) <=
             new Date(tanggalDimulai)
         ) {
 
-            alert(
+            Notifikasi.peringatan(
                 "Tanggal dan jam selesai harus setelah waktu mulai."
             );
 
             return;
         }
 
-        const resSimpan = await fetch("api/jadwal.php?aksi=simpan", {
+        const balasan = await fetch("api/jadwal.php?aksi=simpan", {
             method: "POST",
+            credentials: "same-origin",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
                 ulanganid: Number(ulanganid),
                 tanggal_dimulai: tanggalDimulai,
                 tanggal_selesai: tanggalSelesaiFull,
                 durasi: Number(durasi),
-                status: statusAktif ? "aktif" : "nonaktif"
+                status: statusAktif ? "aktif" : "nonaktif",
+                maks_pelanggaran: maksPelanggaran,
+                game_aktif: document.getElementById("modeGame").checked,
+                buka_pembahasan: document.getElementById("bukaPembahasan").checked,
+                acak_soal: document.getElementById("acakSoal").checked,
+                acak_opsi: document.getElementById("acakOpsi").checked,
+                kode_ruang: kodeRuangNilai,
+                kkm: kkmNilai,
             }),
         });
-        const hasilSimpan = await resSimpan.json();
 
-        if (!hasilSimpan.ok) {
-            throw new Error(hasilSimpan.pesan);
+        const hasil = await balasan.json().catch(() => null);
+
+        if (!hasil || !hasil.ok) {
+            throw new Error(
+                (hasil && hasil.pesan) || "server menolak jadwal"
+            );
         }
 
-        alert("Jadwal ulangan berhasil disimpan!");
+        Notifikasi.sukses("Jadwal ulangan berhasil disimpan!");
 
         window.location.href =
             `kelola_soal.php?ulanganid=${ulanganid}`;
@@ -197,7 +298,7 @@ async function simpanJadwal(ulanganid) {
 
         console.error("Gagal menyimpan jadwal:", error);
 
-        alert(
+        Notifikasi.gagal(
             "Gagal menyimpan jadwal:\n" +
             error.message
         );
@@ -226,4 +327,25 @@ function formatJam(date) {
         String(date.getMinutes()).padStart(2, "0");
 
     return `${jam}:${menit}`;
+}
+
+function hitungDurasi() {
+    const tanggalMulai = document.getElementById("tanggalMulai").value;
+    const jamMulai = document.getElementById("jamMulai").value;
+    const tanggalSelesai = document.getElementById("tanggalSelesai").value;
+    const jamSelesai = document.getElementById("jamSelesai").value;
+    const inputDurasi = document.getElementById("durasi");
+
+    if (!tanggalMulai || !jamMulai ||
+        !tanggalSelesai || !jamSelesai) {
+        inputDurasi.value = "";
+        return;
+    }
+
+    const mulai = new Date(`${tanggalMulai}T${jamMulai}`);
+    const selesai = new Date(`${tanggalSelesai}T${jamSelesai}`);
+
+    const menit = Math.round((selesai - mulai) / 60000);
+
+    inputDurasi.value = menit > 0 ? menit : "";
 }

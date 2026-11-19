@@ -1,0 +1,903 @@
+/* ============================================================
+   tema-gelap.css — tema "Gelap" (dark mode) v10
+   Aktif hanya saat <html data-tema="gelap">.
+   Dimuat SETELAH quiziz.css & tema-natural.css di semua halaman.
+
+   Arah rasa: malam biru-arang. Permukaan bertingkat (bukan rata),
+   garis tipis, kuning sekolah tetap jadi identitas, aksen kedua
+   violet/cyan dipakai tipis. Tanpa kabut, tanpa blob kotor.
+
+   Prinsip kerja:
+   - SEMUA token dari tema.css (--yellow…, --purple…, --shadow…)
+     dan quiziz.css (--y…, --ink…) dioverride di sini, supaya tidak
+     ada satu pun aturan lama yang masih memakai warna terang.
+   - Elemen ber-latar aksen (kuning/hijau/violet) WAJIB teks gelap.
+   - Tidak ada `background:#fff` yang lolos.
+   ============================================================ */
+
+/* ---------- 1. token ---------- */
+html[data-tema="gelap"]{
+  color-scheme:dark;
+
+  /* aksen utama: kuning sekolah, disetel untuk latar gelap */
+  --y:#FFD43B;
+  --y-deep:#F2C500;
+  --y-dark:#C79A00;
+  --y-soft:#302912;
+  --y-tint:#241F0F;
+
+  /* aksen pendukung (versi terang, supaya terbaca di atas gelap) */
+  --violet:#A78BFA;
+  --violet-deep:#8B5CF6;
+  --violet-soft:#2A2542;
+  --blue:#7CB2FF;
+  --blue-soft:#1B2436;
+  --green:#4ADE80;
+  --green-deep:#22C55E;
+  --green-soft:#16291F;
+  --rose:#FB7185;
+  --rose-soft:#331D22;
+  --orange:#FBBF24;
+  --orange-soft:#33260F;
+  --sky:#7DD3FC;
+  --sky-soft:#152B36;
+
+  /* teks */
+  --ink:#ECEEF4;
+  --ink-2:#AFB7C6;
+  --ink-3:#78818F;
+
+  /* permukaan */
+  --paper:#171B23;
+  --paper-2:#1E232D;
+  --paper-3:#252B37;
+  --bg:#0E1116;
+  --bg-2:#131820;
+  --line:rgba(255,255,255,.10);
+  --line-strong:rgba(255,255,255,.20);
+  --line-soft:rgba(255,255,255,.06);
+  --grafik-garis:rgba(255,255,255,.18);
+
+  /* token lama tema.css — wajib, kalau tidak, aturan lama masih
+     memakai krem/hijau/violet terang dan teksnya jadi tak terbaca */
+  --ink-soft:var(--ink-2);
+  --ink-mute:var(--ink-3);
+  --yellow:#FFD43B;
+  --yellow-deep:#F2C500;
+  --yellow-soft:#302912;
+  --purple:#A78BFA;
+  --purple-2:#8B5CF6;
+  --purple-soft:#2A2542;
+  --purple-deep:#C4B5FD;
+  --pink:#F472B6;
+  --pink-soft:#331F2A;
+  --teal:#4ADE80;
+  --teal-soft:#16291F;
+
+  /* sudut & bayangan versi gelap */
+  --bd:1px solid var(--line);
+  --bd-soft:1px solid var(--line-soft);
+  --shadow:0 5px 0 rgba(0,0,0,.55);
+  --shadow-sm:0 3px 0 rgba(0,0,0,.55);
+  --shadow-lg:0 7px 0 rgba(0,0,0,.6);
+  --ring:0 0 0 4px rgba(255,212,59,.28);
+  --sh-btn:0 4px 0 rgba(0,0,0,.55);
+  --sh-btn-sm:0 3px 0 rgba(0,0,0,.55);
+  --sh-card:inset 0 1px 0 rgba(255,255,255,.05), 0 20px 44px -32px #000;
+  --sh-pop:inset 0 1px 0 rgba(255,255,255,.06), 0 34px 64px -34px #000;
+
+  /* kontras di atas permukaan aksen */
+  --on-y:#161616;
+  --solid-bg:#0A0C10;
+  --on-solid:var(--y);
+}
+
+/* ---------- 2. latar & dekorasi ---------- */
+/* satu glow tipis di atas, satu di kanan atas. tidak ada kabut tebal. */
+html[data-tema="gelap"] body{
+  background-color:var(--bg) !important;
+  background-image:
+    radial-gradient(760px 420px at 50% -14%, rgba(255,212,59,.06), rgba(255,212,59,0) 68%),
+    radial-gradient(620px 400px at 104% -6%, rgba(139,92,246,.07), rgba(139,92,246,0) 66%) !important;
+}
+/* lapisan gradien pastel bawaan quiziz dimatikan total */
+html[data-tema="gelap"]::before{ display:none !important; background-image:none !important }
+html[data-tema="gelap"] body::before{
+  background-image:radial-gradient(rgba(236,238,244,.55) 1px, transparent 1.1px) !important;
+  opacity:.05 !important;
+}
+/* titik-titik warna melayang: dibikin nyaris tak terlihat */
+html[data-tema="gelap"] body::after{ opacity:.14 !important }
+html[data-tema="gelap"] body .bg-dots,
+html[data-tema="gelap"] body .bg-spot{
+  background-image:radial-gradient(circle, rgba(236,238,244,.5) 1.2px, transparent 1.3px) !important;
+  opacity:.08 !important;
+}
+/* stiker/emoji dekorasi yang menutupi tombol dimatikan */
+html[data-tema="gelap"] body .kartu-kode::after{ display:none !important }
+
+/* ---------- 3. teks & judul ---------- */
+html[data-tema="gelap"] body{ color:var(--ink) }
+html[data-tema="gelap"] body :is(h1,h2,h3,h4,h5,h6){ color:var(--ink) !important }
+html[data-tema="gelap"] body p,
+html[data-tema="gelap"] body li,
+html[data-tema="gelap"] body label,
+html[data-tema="gelap"] body span,
+html[data-tema="gelap"] body td,
+html[data-tema="gelap"] body th,
+html[data-tema="gelap"] body dt,
+html[data-tema="gelap"] body dd{ color:inherit }
+html[data-tema="gelap"] body :is(.muted,.text-muted,.subtitle,.stat-detail,
+ .kartu__sub,.kepala__sub,.panel__sub,.bagian__sub,.hint,.petunjuk,.pgm-hint){
+  color:var(--ink-2) !important;
+}
+
+/* stabilo judul: sapuan emas tipis di dasar teks (bukan blok penuh).
+   Dipaku ke bawah kotak supaya judul 2 baris tidak terpotong garis. */
+html[data-tema="gelap"] body :is(.dashboard-header h1,.hasil-header h1,.bagian__judul,
+ .ulangan-header h1,.soal-header h1,.jadwal-header h1,.panel h2){
+  background-image:linear-gradient(to top, rgba(255,212,59,.16) 0 .38em, rgba(0,0,0,0) .38em) !important;
+  background-repeat:no-repeat !important;
+  background-position:bottom left !important;
+  border-radius:0 !important;
+}
+/* judul besar halaman login: sapuan dipasang di baris kedua (span.role)
+   supaya pas dengan katanya, bukan selebar layar */
+html[data-tema="gelap"] body.hal-login .title{ background-image:none !important }
+html[data-tema="gelap"] body.hal-login .title .role{
+  width:fit-content !important;
+  background-image:linear-gradient(to top, rgba(255,212,59,.16) 0 .34em, rgba(0,0,0,0) .34em) !important;
+  background-repeat:no-repeat !important;
+  background-position:bottom left !important;
+}
+
+/* ---------- 4. topbar & navigasi ---------- */
+html[data-tema="gelap"] body .topbar,
+html[data-tema="gelap"] body .gtop,
+html[data-tema="gelap"] body header:has(.uheader__brand),
+html[data-tema="gelap"] body .topbar__in{
+  background:rgba(14,17,22,.94) !important;
+  border-block-end:1px solid var(--line) !important;
+  box-shadow:0 10px 30px -28px #000 !important;
+}
+html[data-tema="gelap"] body .brand__mark,
+html[data-tema="gelap"] body .gtop__mark,
+html[data-tema="gelap"] body .uheader__mark{
+  background:linear-gradient(150deg,#FFE45C,var(--y) 62%,#E0AE00) !important;
+  color:#161616 !important;
+  border:0 !important;
+  box-shadow:0 3px 0 rgba(0,0,0,.6) !important;
+}
+/* ikon di dalam logo kuning: quiziz.css memaksa var(--ink) → di tema gelap
+   jadi hampir putih di atas kuning. paksa gelap. */
+html[data-tema="gelap"] body :is(.brand__mark,.gtop__mark,.uheader__mark) svg{
+  color:#161616 !important;
+}
+html[data-tema="gelap"] body .brand__name,
+html[data-tema="gelap"] body .gtop__name,
+html[data-tema="gelap"] body .uheader__nama{ color:var(--ink) !important }
+html[data-tema="gelap"] body .nav a,
+html[data-tema="gelap"] body .gtop__nav a{ color:var(--ink-2) !important }
+html[data-tema="gelap"] body .nav a:hover,
+html[data-tema="gelap"] body .gtop__nav a:hover{
+  background:var(--paper-2) !important; color:var(--ink) !important;
+}
+html[data-tema="gelap"] body .gtop__nav a[aria-current="page"]{
+  background:rgba(255,212,59,.14) !important; color:var(--y) !important; box-shadow:none !important;
+}
+html[data-tema="gelap"] body .nav a.nav--keluar,
+html[data-tema="gelap"] body .gtop__out{
+  background:var(--paper-2) !important; color:var(--rose) !important;
+  border:1px solid var(--line) !important; box-shadow:none !important;
+}
+/* tautan "Masuk guru" di topbar landing: bukan tombol keluar */
+html[data-tema="gelap"] body .entry__link{
+  background:transparent !important; color:var(--ink-2) !important;
+  border:1px solid var(--line) !important; box-shadow:none !important;
+}
+html[data-tema="gelap"] body .entry__link:hover{ background:var(--paper-2) !important; color:var(--ink) !important }
+html[data-tema="gelap"] body .nav a.nav--keluar:hover,
+html[data-tema="gelap"] body .gtop__out:hover{
+  background:var(--rose-soft) !important; border-color:var(--rose) !important;
+  color:var(--rose) !important; box-shadow:none !important;
+}
+
+/* ---------- 5. tombol ---------- */
+/* utama: kuning, teks gelap */
+html[data-tema="gelap"] body :is(.btn,.cta,.save-btn,.ruang-btn,.tombol,
+ .primary-btn,.btn-primary,.toko-beli,.koreksi-simpan,.salin-tombol-kecil,.urutkan-tombol,
+ .btn--utama,.tombol-fokus){
+  background:linear-gradient(180deg,#FFE45C,var(--y) 58%,#EFC000) !important;
+  color:#161616 !important;
+  border:0 !important;
+  border-radius:14px !important;
+  box-shadow:0 4px 0 rgba(0,0,0,.6) !important;
+}
+html[data-tema="gelap"] body :is(.btn,.cta,.save-btn,.ruang-btn,.tombol,
+ .primary-btn,.btn-primary,.toko-beli,.koreksi-simpan,.salin-tombol-kecil,.urutkan-tombol,
+ .btn--utama,.tombol-fokus):hover:not(:disabled){
+  filter:brightness(1.05) !important;
+  box-shadow:0 6px 0 rgba(0,0,0,.6) !important;
+}
+/* ikon panah di tombol CTA: jangan kuning di atas kuning */
+html[data-tema="gelap"] body .cta .arrow{
+  background:rgba(22,22,22,.16) !important;
+  color:#161616 !important;
+}
+html[data-tema="gelap"] body .cta:hover:not(:disabled) .arrow{
+  background:#161616 !important;
+  color:var(--y) !important;
+}
+/* tombol berbahaya di ruang ujian (Tutup / Akhiri) tetap merah */
+html[data-tema="gelap"] body .ruang-btn--bahaya{
+  background:var(--rose-soft) !important;
+  color:var(--rose) !important;
+  border:1px solid rgba(251,113,133,.4) !important;
+  box-shadow:none !important;
+}
+html[data-tema="gelap"] body .ruang-btn--bahaya:hover:not(:disabled){
+  background:rgba(251,113,133,.22) !important;
+  border-color:var(--rose) !important;
+  filter:none !important;
+  box-shadow:none !important;
+}
+/* sekunder: permukaan gelap bergaris (Batal / Kembali / Jadwal jangan
+   ikut menyala seperti tombol utama) */
+html[data-tema="gelap"] body :is(.btn--garis,.btn--ghost,.btn-secondary,.mini-btn,.delete-btn,
+ .toko-milik,.foto-hapus,.jenis-btn,.btn--latihan,.btn-back,.jadwal-btn,.cancel-btn){
+  background:var(--paper-2) !important;
+  color:var(--ink) !important;
+  border:1px solid var(--line) !important;
+  box-shadow:0 3px 0 rgba(0,0,0,.5) !important;
+  border-radius:14px !important;
+}
+html[data-tema="gelap"] body :is(.btn--garis,.btn--ghost,.btn-secondary,.mini-btn,.btn--latihan,.btn-back,
+ .delete-btn,.toko-milik,.foto-hapus,.jenis-btn,.jadwal-btn,.cancel-btn):hover:not(:disabled){
+  background:var(--paper-3) !important;
+  border-color:var(--line-strong) !important;
+  box-shadow:0 5px 0 rgba(0,0,0,.5) !important;
+}
+html[data-tema="gelap"] body .delete-btn{ color:var(--rose) !important }
+html[data-tema="gelap"] body .edit-btn{
+  background:var(--blue-soft) !important; color:var(--blue) !important;
+  border:1px solid rgba(124,178,255,.35) !important;
+  box-shadow:0 3px 0 rgba(0,0,0,.5) !important;
+}
+html[data-tema="gelap"] body .jenis-btn.aktif,
+html[data-tema="gelap"] body .jenis-btn.active,
+html[data-tema="gelap"] body .jenis-btn[aria-pressed="true"]{
+  background:rgba(255,212,59,.14) !important; color:var(--y) !important;
+  border-color:rgba(255,212,59,.45) !important;
+  box-shadow:none !important;
+}
+/* tombol keluar: permukaan gelap, teks rose */
+html[data-tema="gelap"] body .btn--keluar{
+  background:var(--paper-2) !important;
+  color:var(--rose) !important;
+  border:1px solid var(--line) !important;
+  box-shadow:0 3px 0 rgba(0,0,0,.5) !important;
+}
+html[data-tema="gelap"] body .btn--keluar:hover:not(:disabled){
+  background:var(--rose-soft) !important;
+  border-color:var(--rose) !important;
+  box-shadow:0 3px 0 rgba(0,0,0,.5) !important;
+}
+/* label kecil berlatar kuning (eyebrow / chip) → teks gelap */
+html[data-tema="gelap"] body .eyebrow{
+  background:var(--y) !important;
+  color:#161616 !important;
+  border-color:rgba(0,0,0,.5) !important;
+  box-shadow:2px 2px 0 rgba(0,0,0,.6) !important;
+}
+
+/* ---------- 6. kartu, panel, form ---------- */
+html[data-tema="gelap"] body :is(.stat-card,.summary-card,.kartu,.fitur,.feature-card,.panel,.form-card,
+ .ulangan-form-card,.jadwal-form-card,.kartu-kode,.soal-item,.panel-salin,.panel-impor,.uji-card,
+ .keamanan,.toko,.progres,.akun-panel,.akun-backup,.info,.catatan,.flow__item,.pgm-item,.item,
+ .question-box,.info-card,.list-item,.soal-card,.ruang-kartu,.tunggu-kartu,.analitik-kartu,
+ .koreksi-kartu,.toko-baris,.ujian-info,.salin-item,.papan__baris,.banner-latihan,.profil-inti,
+ .stat,.paper,.akun-form,.papan,.roles > .role,.end,.kartu-kode){
+  background:linear-gradient(180deg,var(--paper-2),var(--paper)) !important;
+  color:var(--ink) !important;
+  border:1px solid var(--line) !important;
+  border-radius:18px !important;
+  box-shadow:var(--sh-card) !important;
+}
+html[data-tema="gelap"] body :is(.kartu,.feature-card,.soal-card,.item,.pgm-item):hover{
+  border-color:var(--line-strong) !important;
+  box-shadow:0 24px 50px -34px #000 !important;
+}
+/* kepala kartu/form: sheen emas tipis, bukan coklat keruh */
+html[data-tema="gelap"] body .form-card-top,
+html[data-tema="gelap"] body .time-section,
+html[data-tema="gelap"] body .status-section{
+  background:linear-gradient(120deg,rgba(255,212,59,.10),rgba(255,212,59,.03)) !important;
+  border:1px solid var(--line) !important;
+  color:var(--ink) !important;
+}
+html[data-tema="gelap"] body .form-footer{
+  border-block-start:1px dashed var(--line) !important;
+  background:rgba(0,0,0,.18) !important;
+}
+/* kartu statistik: permukaan gelap + garis aksen kiri */
+html[data-tema="gelap"] body .dashboard-stats > .stat-card:nth-child(n),
+html[data-tema="gelap"] body .hasil-summary > .summary-card:nth-child(n){
+  background:linear-gradient(180deg,var(--paper-2),var(--paper)) !important;
+  color:var(--ink) !important;
+  border:1px solid var(--line) !important;
+}
+/* blob putih bawaan quiziz → dimatikan; garis aksen kiri sudah cukup */
+html[data-tema="gelap"] body .dashboard-stats > .stat-card::after{
+  display:none !important;
+}
+html[data-tema="gelap"] body .dashboard-stats > .stat-card:nth-child(1){ border-left:3px solid var(--y) !important }
+html[data-tema="gelap"] body .dashboard-stats > .stat-card:nth-child(2){ border-left:3px solid var(--violet) !important }
+html[data-tema="gelap"] body .dashboard-stats > .stat-card:nth-child(3){ border-left:3px solid var(--green) !important }
+html[data-tema="gelap"] body .hasil-summary > .summary-card:nth-child(1){ border-left:3px solid var(--y) !important }
+html[data-tema="gelap"] body .hasil-summary > .summary-card:nth-child(2){ border-left:3px solid var(--violet) !important }
+html[data-tema="gelap"] body .hasil-summary > .summary-card:nth-child(3){ border-left:3px solid var(--green) !important }
+html[data-tema="gelap"] body .hasil-summary > .summary-card:nth-child(n+4){ border-left:3px solid var(--orange) !important }
+
+/* angka besar di kartu statistik: versi terang dari warna aslinya */
+html[data-tema="gelap"] body .dashboard-stats > .stat-card:nth-child(1) .stat-number{ color:var(--y) !important }
+html[data-tema="gelap"] body .dashboard-stats > .stat-card:nth-child(2) .stat-number{ color:var(--violet) !important }
+html[data-tema="gelap"] body .dashboard-stats > .stat-card:nth-child(3) .stat-number{ color:var(--green) !important }
+html[data-tema="gelap"] body .stat-number,
+html[data-tema="gelap"] body .stat-number span{ color:inherit }
+html[data-tema="gelap"] body .stat-card h3{ color:var(--ink-2) !important; opacity:1 !important }
+html[data-tema="gelap"] body .stat-detail{ border-color:var(--line) !important }
+html[data-tema="gelap"] body .hasil-summary > .summary-card:nth-child(4) strong{ color:var(--blue) !important }
+html[data-tema="gelap"] body .hasil-summary > .summary-card:nth-child(5) strong{ color:var(--orange) !important }
+
+/* input */
+html[data-tema="gelap"] body :is(input,select,textarea):not([type="checkbox"]):not([type="radio"]):not([type="file"]){
+  background:var(--bg-2) !important;
+  color:var(--ink) !important;
+  border:1px solid var(--line) !important;
+  border-radius:12px !important;
+  box-shadow:none !important;
+}
+html[data-tema="gelap"] body :is(input,select,textarea)::placeholder{ color:var(--ink-3) !important }
+html[data-tema="gelap"] body :is(input,select,textarea):focus-visible,
+html[data-tema="gelap"] body :is(input,select,textarea):focus{
+  border-color:var(--y) !important;
+  box-shadow:0 0 0 3px rgba(255,212,59,.22) !important;
+  outline:none !important;
+}
+html[data-tema="gelap"] body .switch .slider{
+  background:var(--paper-3) !important; border-color:var(--line) !important;
+}
+html[data-tema="gelap"] body .switch input:checked + .slider{ background:var(--y) !important }
+/* meter kekuatan password (disuntik password.js) */
+html[data-tema="gelap"] body .pm-garis{
+  background:var(--bg-2) !important; border:1px solid var(--line) !important;
+}
+html[data-tema="gelap"] body .pm-label{ color:var(--ink-2) !important }
+
+/* ---------- 7. tabel, chip, lencana ---------- */
+html[data-tema="gelap"] body .hasil-table-wrapper{
+  border:1px solid var(--line) !important;
+  box-shadow:var(--sh-card) !important;
+}
+html[data-tema="gelap"] body .hasil-table thead{
+  background:var(--paper-2) !important; color:var(--ink) !important;
+}
+html[data-tema="gelap"] body .hasil-table th{ color:var(--ink-2) !important }
+html[data-tema="gelap"] body .hasil-table tbody tr:nth-child(even){ background:rgba(255,255,255,.02) !important }
+html[data-tema="gelap"] body .hasil-table :is(td,th){ border-color:var(--line-soft) !important }
+html[data-tema="gelap"] body .akun-daftar table :is(td,th){ border-color:var(--line-soft) !important }
+html[data-tema="gelap"] body .akun-daftar thead th{ color:var(--ink-2) !important }
+
+html[data-tema="gelap"] body :is(.chip,.badge,.pildot,.chip-status){
+  border-color:var(--line) !important;
+}
+html[data-tema="gelap"] body .chip.is-selesai{ background:var(--green-soft) !important; color:var(--green) !important }
+html[data-tema="gelap"] body .chip.is-mengerjakan{ background:var(--y-soft) !important; color:var(--y) !important }
+html[data-tema="gelap"] body .chip-status--siap{
+  background:var(--y) !important; color:#161616 !important; border-color:rgba(0,0,0,.4) !important;
+}
+html[data-tema="gelap"] body .chip-status--selesai{
+  background:var(--green) !important; color:#0B1A12 !important; border-color:rgba(0,0,0,.4) !important;
+}
+html[data-tema="gelap"] body .chip-kelas{
+  background:rgba(255,212,59,.16) !important; color:var(--y) !important;
+  border:1px solid rgba(255,212,59,.35) !important;
+}
+html[data-tema="gelap"] body .chip-game{ background:var(--violet-soft) !important; color:var(--violet) !important }
+/* elemen kecil berlatar kuning penuh → tetap teks gelap */
+html[data-tema="gelap"] body :is(.bagian__jumlah,.question-badge,.feature-icon,.soal-number,
+ .chip-koin,.flow__no,.hero-points li b,.badge.on,.avatar,.karakter,.maskot,.ilustrasi,.hero-blob){
+  color:#161616 !important;
+}
+html[data-tema="gelap"] body .hero-points li{
+  background:var(--paper-2) !important; color:var(--ink) !important;
+  border:1px solid var(--line) !important; box-shadow:none !important;
+}
+html[data-tema="gelap"] body .hero-points li svg{ color:var(--y) !important }
+
+/* status kelulusan: tint gelap, bukan pastel terang */
+html[data-tema="gelap"] body .status.selesai,
+html[data-tema="gelap"] body .status.lulus{
+  background:var(--green-soft) !important; color:var(--green) !important;
+}
+html[data-tema="gelap"] body .status.tidak{
+  background:var(--rose-soft) !important; color:var(--rose) !important;
+}
+html[data-tema="gelap"] body .status.belum{
+  background:var(--paper-3) !important; color:var(--ink-2) !important;
+}
+
+/* ---------- 7b. analitik soal + koreksi essay (hasil ulangan) ---------- */
+html[data-tema="gelap"] body :is(.an-soal,.koreksi,.sebaran){
+  background:var(--paper) !important;
+  color:var(--ink) !important;
+  border:1px solid var(--line) !important;
+  border-radius:16px !important;
+  box-shadow:var(--sh-card) !important;
+}
+html[data-tema="gelap"] body .an-soal-kepala{ border-color:var(--line-soft) !important }
+html[data-tema="gelap"] body .an-nomor{
+  background:var(--y) !important; color:#161616 !important;
+  border-color:rgba(0,0,0,.45) !important;
+}
+html[data-tema="gelap"] body .an-persen{
+  background:var(--green-soft) !important; color:var(--green) !important;
+  border-color:rgba(74,222,128,.32) !important;
+}
+html[data-tema="gelap"] body .an-teks{ color:var(--ink) !important }
+html[data-tema="gelap"] body .an-detik{ color:var(--ink-3) !important }
+html[data-tema="gelap"] body .an-huruf{
+  background:var(--paper-3) !important; color:var(--ink) !important;
+  border-color:var(--line) !important;
+}
+html[data-tema="gelap"] body .an-bar-luar{
+  background:var(--bg-2) !important; border-color:var(--line) !important;
+}
+html[data-tema="gelap"] body .an-bar{ background:var(--paper-3) !important }
+html[data-tema="gelap"] body .an-opsi.kunci{
+  background:rgba(74,222,128,.10) !important;
+  border-color:rgba(74,222,128,.45) !important;
+}
+html[data-tema="gelap"] body .an-opsi.kunci .an-bar{ background:var(--green) !important }
+html[data-tema="gelap"] body .an-opsi.kunci .an-huruf{
+  background:var(--y) !important; color:#161616 !important;
+}
+html[data-tema="gelap"] body .an-jumlah{ color:var(--ink-2) !important }
+html[data-tema="gelap"] body .an-pengecoh{
+  background:var(--y-soft) !important; color:var(--y) !important;
+  border-color:rgba(255,212,59,.35) !important;
+}
+
+/* koreksi essay: panel + kartu + kotak jawaban ikut gelap */
+html[data-tema="gelap"] body .koreksi-sub{ color:var(--ink-2) !important }
+html[data-tema="gelap"] body .koreksi-daftar .koreksi-kartu{
+  background:var(--paper-2) !important; color:var(--ink) !important;
+  border-color:var(--line) !important;
+}
+html[data-tema="gelap"] body .koreksi-chip{
+  background:var(--y-soft) !important; color:var(--y) !important;
+  border-color:rgba(255,212,59,.35) !important;
+}
+html[data-tema="gelap"] body .koreksi-chip--sudah{
+  background:var(--green-soft) !important; color:var(--green) !important;
+  border-color:rgba(74,222,128,.35) !important;
+}
+html[data-tema="gelap"] body .koreksi-jawaban{
+  background:var(--bg-2) !important; color:var(--ink) !important;
+  border-color:var(--line-strong) !important;
+}
+html[data-tema="gelap"] body .koreksi-kosong{ color:var(--ink-3) !important }
+html[data-tema="gelap"] body .koreksi-isi :is(input,textarea,select){
+  background:var(--bg-2) !important; color:var(--ink) !important;
+  border-color:var(--line) !important;
+}
+html[data-tema="gelap"] body .koreksi-isi :is(input,textarea)::placeholder{
+  color:var(--ink-3) !important;
+}
+
+/* grafik sebaran nilai */
+html[data-tema="gelap"] body .sebaran-jumlah{ color:var(--ink) !important }
+html[data-tema="gelap"] body .sebaran-label{ color:var(--ink-3) !important }
+html[data-tema="gelap"] body .sebaran-batang{
+  background:var(--y) !important; border-color:rgba(0,0,0,.5) !important;
+}
+
+/* ---------- 7c. kartu soal di halaman Susun Soal ---------- */
+/* dulu: krem putih + `color:var(--ink)` (di tema gelap jadi teks terang di atas putih) */
+html[data-tema="gelap"] body .option{
+  background:var(--paper-2) !important;
+  color:var(--ink-2) !important;
+  border:1px solid var(--line) !important;
+}
+html[data-tema="gelap"] body .option span{
+  background:var(--paper-3) !important;
+  color:var(--ink) !important;
+  border:1px solid var(--line) !important;
+}
+html[data-tema="gelap"] body .option.correct{
+  background:var(--y) !important;
+  color:#161616 !important;
+  border-color:rgba(0,0,0,.5) !important;
+}
+html[data-tema="gelap"] body .option.correct span{
+  background:#161616 !important;
+  color:var(--y) !important;
+  border-color:#161616 !important;
+}
+html[data-tema="gelap"] body .option.correct b{ color:#161616 !important }
+html[data-tema="gelap"] body .soal-type{
+  background:var(--y) !important;
+  color:#161616 !important;
+  border-color:rgba(0,0,0,.5) !important;
+}
+html[data-tema="gelap"] body .soal-type.essay{
+  background:var(--paper-3) !important;
+  color:var(--ink) !important;
+  border-color:var(--line) !important;
+}
+html[data-tema="gelap"] body .essay-answer{
+  background:var(--paper-2) !important;
+  color:var(--ink-2) !important;
+  border:1px dashed var(--line-strong) !important;
+}
+html[data-tema="gelap"] body .soal-footer{ border-top-color:var(--line) !important }
+
+/* ---------- 8. kartu jawaban ujian ---------- */
+/* permukaan gelap + huruf aksen: lebih enak dilihat daripada kartu putih */
+html[data-tema="gelap"] body :is(label.jawaban,.pilihan > label.jawaban){
+  background:var(--paper-2) !important;
+  color:var(--ink) !important;
+  border:1px solid var(--line) !important;
+  border-radius:14px !important;
+  box-shadow:0 3px 0 rgba(0,0,0,.45) !important;
+}
+html[data-tema="gelap"] body :is(label.jawaban,.pilihan > label.jawaban):hover{
+  background:var(--paper-3) !important;
+  border-color:rgba(255,212,59,.45) !important;
+  box-shadow:0 5px 0 rgba(0,0,0,.45) !important;
+  transform:none !important;
+}
+html[data-tema="gelap"] body :is(label.jawaban,.pilihan > label.jawaban).selected,
+html[data-tema="gelap"] body :is(label.jawaban,.pilihan > label.jawaban):has(input:checked){
+  background:rgba(255,212,59,.13) !important;
+  border-color:var(--y) !important;
+  box-shadow:0 0 0 1px var(--y), 0 3px 0 rgba(0,0,0,.45) !important;
+  color:var(--ink) !important;
+}
+html[data-tema="gelap"] body .pilihan > label.jawaban strong{
+  background:rgba(255,212,59,.16) !important;
+  border:0 !important;
+  color:var(--y) !important;
+  border-radius:9px !important;
+}
+html[data-tema="gelap"] body .pilihan > label.jawaban.selected::after{
+  background:var(--y) !important; border-color:var(--y) !important; color:#161616 !important;
+}
+html[data-tema="gelap"] body .pilihan > label.jawaban::after{ border-color:var(--line) !important }
+
+/* ---------- 8b. form soal (tambah/edit soal) ---------- */
+/* lencana huruf & tombol file berlatar kuning: teks WAJIB gelap */
+html[data-tema="gelap"] body .question-badge{
+  background:var(--y) !important;
+  color:#161616 !important;
+  border-color:rgba(0,0,0,.5) !important;
+  box-shadow:3px 3px 0 rgba(0,0,0,.55) !important;
+}
+html[data-tema="gelap"] body :is(.answer-input,.form-group) > span{
+  background:#0D1015 !important;
+  color:var(--y) !important;
+  border:1px solid var(--line) !important;
+}
+html[data-tema="gelap"] body .answer-input input[type="radio"],
+html[data-tema="gelap"] body .answer-input input[type="checkbox"]{
+  accent-color:var(--y) !important;
+}
+html[data-tema="gelap"] body .form-group input[type="file"]::file-selector-button{
+  background:var(--y) !important;
+  color:#161616 !important;
+  border-color:rgba(0,0,0,.5) !important;
+}
+html[data-tema="gelap"] body .form-group small{ color:var(--ink-2) !important }
+html[data-tema="gelap"] body .form-card-top{ border-bottom-color:var(--line) !important }
+
+/* ---------- 9. halaman khusus ---------- */
+/* login */
+html[data-tema="gelap"] body.hal-login{ background-color:var(--bg) !important }
+html[data-tema="gelap"] body.hal-login .panel,
+html[data-tema="gelap"] body .login-panel{
+  background:linear-gradient(180deg,var(--paper-2),var(--paper)) !important;
+  color:var(--ink) !important;
+  border:1px solid var(--line) !important;
+  box-shadow:var(--sh-pop) !important;
+}
+html[data-tema="gelap"] body.hal-login .panel__no,
+html[data-tema="gelap"] body .panel__no{ color:var(--ink-3) !important }
+html[data-tema="gelap"] body .lede,
+html[data-tema="gelap"] body .hero__point{ color:var(--ink-2) !important }
+
+/* landing: hero & section — dulu putih, judul jadi tak terbaca */
+html[data-tema="gelap"] body .hero > .wrap,
+html[data-tema="gelap"] body .section > .wrap{
+  background:linear-gradient(160deg,#1B2029 0%,#151A22 58%,#1F1A10 100%) !important;
+  border:1px solid var(--line) !important;
+  box-shadow:var(--sh-pop) !important;
+}
+html[data-tema="gelap"] body .hero > .wrap::before{
+  background:radial-gradient(circle at 38% 34%, rgba(255,212,59,.20) 0%, rgba(255,212,59,.06) 46%, rgba(255,212,59,0) 72%) !important;
+  opacity:1 !important;
+}
+html[data-tema="gelap"] body .hero > .wrap::after{
+  background-image:radial-gradient(rgba(167,139,250,.75) 2px, transparent 2.1px) !important;
+  opacity:.20 !important;
+}
+html[data-tema="gelap"] body .hero__kicker{
+  background:rgba(167,139,250,.14) !important;
+  color:#CDBBFF !important;
+  border:1px solid rgba(167,139,250,.45) !important;
+}
+html[data-tema="gelap"] body .head h2{ color:var(--ink) !important }
+html[data-tema="gelap"] body .demo .paper{
+  background:var(--paper) !important; border:1px solid var(--line) !important;
+  box-shadow:none !important;
+}
+html[data-tema="gelap"] body .demo .opt{
+  background:var(--paper-2) !important; color:var(--ink) !important;
+  border:1px solid var(--line) !important;
+}
+html[data-tema="gelap"] body .demo .opt:hover{ background:var(--paper-3) !important }
+html[data-tema="gelap"] body .paper__head{ border-block-end-color:var(--line) !important }
+html[data-tema="gelap"] body .paper__sub{ color:var(--ink-2) !important }
+html[data-tema="gelap"] body .result{ box-shadow:0 20px 46px -30px #000 !important }
+html[data-tema="gelap"] body .result__score{ color:var(--y) !important }
+html[data-tema="gelap"] body .foot{
+  background:var(--paper) !important; color:var(--ink-2) !important;
+  border-top:1px solid var(--line) !important;
+}
+html[data-tema="gelap"] body .foot :is(p,a,span,small,b,strong){ color:var(--ink-2) !important }
+html[data-tema="gelap"] body .foot .brand__name{ color:var(--ink) !important }
+html[data-tema="gelap"] body .qz-marquee{
+  background:#0A0C10 !important; border-block:1px solid var(--line) !important;
+}
+html[data-tema="gelap"] body .qz-marquee__track span{ color:var(--ink-3) !important }
+
+/* ruang / kode PIN */
+html[data-tema="gelap"] body .kartu-kode{
+  background:linear-gradient(160deg,var(--paper-2),var(--paper)) !important;
+}
+html[data-tema="gelap"] body .kode-pin{ background:#080A0E !important; color:var(--y) !important }
+html[data-tema="gelap"] body .ruang-kode{
+  background:#080A0E !important; color:var(--y) !important;
+  border:1px solid var(--line) !important;
+}
+html[data-tema="gelap"] body .tunggu-kembali{
+  background:var(--paper-3) !important; color:var(--ink) !important;
+  border-color:var(--line-strong) !important;
+  box-shadow:4px 4px 0 rgba(0,0,0,.55) !important;
+}
+html[data-tema="gelap"] body .tunggu-kembali:hover{
+  box-shadow:2px 2px 0 rgba(0,0,0,.55) !important;
+}
+html[data-tema="gelap"] body .tunggu-keluar{ color:var(--rose) !important }
+html[data-tema="gelap"] body .tunggu-keluar:hover{ color:#FFA0AE !important }
+html[data-tema="gelap"] body .tunggu-pin{
+  background:var(--y) !important; color:#161616 !important;
+  border:0 !important; box-shadow:0 6px 0 rgba(0,0,0,.55) !important;
+}
+html[data-tema="gelap"] body .ujian-info > div:nth-child(1){
+  background:linear-gradient(150deg,rgba(255,212,59,.16),rgba(255,212,59,.04)) !important;
+  border-color:var(--line) !important;
+}
+html[data-tema="gelap"] body .ujian-info > div:nth-child(2){
+  background:linear-gradient(150deg,rgba(167,139,250,.18),rgba(167,139,250,.05)) !important;
+  border-color:var(--line) !important;
+}
+html[data-tema="gelap"] body .ujian-info > div:nth-child(3){
+  background:linear-gradient(150deg,rgba(74,222,128,.16),rgba(74,222,128,.04)) !important;
+  border-color:var(--line) !important;
+}
+html[data-tema="gelap"] body .ujian-info > div:nth-child(n){
+  border:1px solid var(--line) !important;
+  box-shadow:var(--sh-card) !important;
+}
+html[data-tema="gelap"] body .ujian-info :is(span,h2){ color:var(--ink) !important }
+html[data-tema="gelap"] body .ujian-info span{ color:var(--ink-2) !important }
+html[data-tema="gelap"] body .uji-info > div:nth-child(2),
+html[data-tema="gelap"] body .uji-info > div:nth-child(3){
+  background:var(--paper-2) !important; border-color:var(--line) !important;
+}
+
+/* bar navigasi soal */
+html[data-tema="gelap"] body .navigasi{
+  background:var(--paper) !important; border:1px solid var(--line) !important;
+}
+html[data-tema="gelap"] body .navigasi button{
+  background:var(--paper-2) !important; color:var(--ink) !important;
+  border:1px solid var(--line) !important;
+}
+html[data-tema="gelap"] body .navigasi button.aktif{
+  background:var(--y) !important; color:#161616 !important; border-color:var(--y) !important;
+}
+html[data-tema="gelap"] body .navigasi button.ragu.aktif{
+  background:var(--orange) !important; color:#10131A !important;
+}
+/* tombol ujian (ulangan.php pakai <button> polos) */
+html[data-tema="gelap"] body :is(#btnSebelumnya,#btnRagu,.ragu){
+  background:var(--paper-2) !important;
+  color:var(--ink) !important;
+  border:1px solid var(--line) !important;
+  box-shadow:0 3px 0 rgba(0,0,0,.5) !important;
+}
+html[data-tema="gelap"] body :is(#btnSelanjutnya,#btnSelesai){
+  background:linear-gradient(180deg,#FFE45C,var(--y) 58%,#EFC000) !important;
+  color:#161616 !important;
+  border:0 !important;
+  box-shadow:0 4px 0 rgba(0,0,0,.6) !important;
+}
+html[data-tema="gelap"] body .ragu.aktif{
+  background:var(--orange) !important; color:#10131A !important;
+  border-color:var(--orange) !important;
+}
+html[data-tema="gelap"] body .nomor-soal{
+  background:var(--paper) !important;
+  border:1px solid var(--line) !important;
+  box-shadow:none !important;
+}
+html[data-tema="gelap"] body .nomor-btn{
+  background:var(--paper-2) !important; color:var(--ink) !important;
+  border:1px solid var(--line) !important;
+}
+html[data-tema="gelap"] body .nomor-btn.dijawab{
+  background:rgba(255,212,59,.16) !important; color:var(--y) !important;
+  border-color:rgba(255,212,59,.45) !important;
+}
+html[data-tema="gelap"] body .nomor-btn.ragu-btn{
+  border-color:var(--orange) !important; color:var(--orange) !important;
+}
+html[data-tema="gelap"] body .nomor-btn.active,
+html[data-tema="gelap"] body .nomor-btn[aria-current="true"]{
+  background:var(--y) !important; color:#161616 !important; border-color:var(--y) !important;
+}
+/* kotak grafik progres (profil.php) — ini container, bukan bar isi */
+html[data-tema="gelap"] body .progres__isi{
+  background:var(--paper) !important;
+  border:1px solid var(--line) !important;
+  box-shadow:none !important;
+}
+html[data-tema="gelap"] body .progres__kosong{ color:var(--ink-2) !important }
+html[data-tema="gelap"] body .progres__isi .progres__kosong{ color:var(--ink-2) !important }
+html[data-tema="gelap"] body .progres__sub{ color:var(--ink-2) !important }
+html[data-tema="gelap"] body .timer{ border-color:var(--line) !important; color:var(--y) !important }
+
+/* 404 */
+html[data-tema="gelap"] body .hilang__kode span{
+  background:var(--y) !important; color:#161616 !important;
+  border-color:rgba(0,0,0,.35) !important;
+  box-shadow:0 8px 0 rgba(0,0,0,.5) !important;
+}
+html[data-tema="gelap"] body .hilang__teks{ color:var(--ink-2) !important }
+html[data-tema="gelap"] body .hilang__btn{
+  background:var(--paper-2) !important; color:var(--ink) !important;
+  border-color:var(--line) !important; box-shadow:0 4px 0 rgba(0,0,0,.5) !important;
+}
+html[data-tema="gelap"] body .hilang__btn--utama{
+  background:linear-gradient(180deg,#FFE45C,var(--y) 60%,#EFC000) !important;
+  color:#161616 !important; border-color:transparent !important;
+}
+
+/* ---------- 10. sisa permukaan terang ---------- */
+html[data-tema="gelap"] body :is(.ruang-kosong,.kosong,.catatan,.papan__kosong,
+ .salin-kosong,.pantau-kosong,.ragu-kosong){
+  background:rgba(255,255,255,.025) !important;
+  border:1px dashed var(--line-strong) !important;
+  color:var(--ink-2) !important;
+}
+html[data-tema="gelap"] body :is(.ruang-kosong,.kosong,.catatan) p{ color:var(--ink-2) !important }
+html[data-tema="gelap"] body .akun-backup{
+  background:linear-gradient(150deg,rgba(255,212,59,.09),rgba(255,212,59,.02)) !important;
+  border:1px solid rgba(255,212,59,.20) !important;
+  color:var(--ink) !important;
+}
+html[data-tema="gelap"] body .akun-backup :is(h3,p){ color:var(--ink) !important }
+html[data-tema="gelap"] body .banner-latihan{
+  background:rgba(167,139,250,.12) !important;
+  border:1px solid rgba(167,139,250,.4) !important;
+  color:#CDBBFF !important;
+}
+html[data-tema="gelap"] body .banner-latihan strong{
+  background:rgba(167,139,250,.22) !important; color:#E3D9FF !important;
+}
+html[data-tema="gelap"] body :is(.error,.galat){
+  background:var(--rose-soft) !important;
+  border:1px solid rgba(251,113,133,.45) !important;
+  color:var(--rose) !important;
+}
+html[data-tema="gelap"] body .kartu--selesai{ background:var(--paper-2) !important }
+html[data-tema="gelap"] body .kartu--aktif{
+  background:linear-gradient(160deg,rgba(255,212,59,.10),var(--paper)) !important;
+  border-color:rgba(255,212,59,.30) !important;
+}
+/* dosen: baris papan peringkat */
+html[data-tema="gelap"] body .papan__baris{ border-color:var(--line) !important }
+html[data-tema="gelap"] body .papan__baris--saya{
+  background:rgba(255,212,59,.10) !important; border-color:rgba(255,212,59,.3) !important;
+}
+html[data-tema="gelap"] body .papan__medali--1{ background:var(--y) !important; color:#161616 !important }
+html[data-tema="gelap"] body .papan__medali--2{ background:#CBD2DC !important; color:#161616 !important }
+html[data-tema="gelap"] body .papan__medali--3{ background:#D9A06A !important; color:#161616 !important }
+/* durasi / info blok */
+html[data-tema="gelap"] body :is(.duration-input,.info-item,.kkm-blok,.kode-ruang-blok){
+  background:var(--paper-2) !important; border-color:var(--line) !important;
+}
+/* satuan "Menit" di kanan input durasi: dulu var(--ink)/var(--paper) jadi kotak putih */
+html[data-tema="gelap"] body .duration-input span{
+  background:var(--paper-3) !important;
+  color:var(--ink) !important;
+  border-color:var(--line) !important;
+}
+html[data-tema="gelap"] body .duration-group{ border-top-color:var(--line) !important }
+html[data-tema="gelap"] body .duration-group small{ color:var(--ink-2) !important }
+html[data-tema="gelap"] body .kkm-blok span{ color:var(--ink-2) !important }
+
+/* garis pemisah yang dulu hardcode #ddd → terlalu terang di latar gelap */
+html[data-tema="gelap"] body :is(.time-section,.status-section,.jadwal-form-card .form-footer,
+ .buat-ulangan .form-footer,.soal-toolbar,.form-footer){
+  border-top-color:var(--line) !important;
+}
+html[data-tema="gelap"] body .hasil-table td{ border-bottom-color:var(--line-soft) !important }
+/* tombol pratinjau avatar */
+html[data-tema="gelap"] body .pratinjau{
+  background:var(--paper-2) !important; color:var(--ink) !important;
+  border-color:var(--line) !important;
+}
+html[data-tema="gelap"] body .pratinjau :is(.pratinjau__nama,.pratinjau__kelas){ color:var(--ink) !important }
+/* bayangan kartu profil: jangan pakai var(--ink) yang terang (jadi putih) */
+html[data-tema="gelap"] body .pratinjau,
+html[data-tema="gelap"] body .keamanan__form{
+  box-shadow:var(--sh-card) !important;
+}
+html[data-tema="gelap"] body .kembali-inline{
+  box-shadow:0 2px 0 rgba(0,0,0,.55) !important;
+}
+html[data-tema="gelap"] body .progres-garis{ stroke:var(--grafik-garis) !important }
+html[data-tema="gelap"] body .progres-line{ stroke:var(--ink) !important }
+html[data-tema="gelap"] body .pilih .pilihan{ color:var(--ink) !important }
+html[data-tema="gelap"] body .pilih .pilihan:hover{ background:var(--paper-2) !important }
+html[data-tema="gelap"] body .pilih .pilihan:has(input:checked){ color:#161616 !important }
+/* tombol profil & stiker dekoratif */
+html[data-tema="gelap"] body .btn--profil{ color:#161616 !important }
+html[data-tema="gelap"] body .qz-sticker{ color:#161616 !important }
+html[data-tema="gelap"] body .qz-sticker--2{ color:#E3D9FF !important }
+html[data-tema="gelap"] body .qz-emoji{ color:#161616 !important }
+html[data-tema="gelap"] body .skip{
+  background:var(--solid-bg) !important; color:var(--on-solid) !important;
+}
+
+/* ---------- 11. pengatur tema ---------- */
+html[data-tema="gelap"] .pengatur-tema__tombol{
+  background:var(--paper-2); color:var(--ink);
+  border:1px solid var(--line);
+  box-shadow:0 3px 0 rgba(0,0,0,.6);
+}
+html[data-tema="gelap"] .pengatur-tema__menu{
+  background:var(--paper-2); color:var(--ink);
+  border:1px solid var(--line); border-radius:18px;
+  box-shadow:0 4px 0 rgba(0,0,0,.6), 0 24px 50px -24px #000;
+}
+html[data-tema="gelap"] .pengatur-tema__pilih:hover{ background:var(--paper-3) }
+html[data-tema="gelap"] .pengatur-tema__pilih[aria-pressed="true"]{ background:rgba(255,212,59,.14) }
+html[data-tema="gelap"] .pengatur-tema__swatch{ border-color:rgba(236,238,244,.3) }
+.pengatur-tema__swatch--gelap{ background:linear-gradient(135deg,#20242C 55%,#FFD43B 55%) }
+
+/* ---------- 12. halaman lama (murid.php) ---------- */
+html[data-tema="gelap"] body .container > .card{
+  background:linear-gradient(180deg,var(--paper-2),var(--paper)) !important;
+  border:1px solid var(--line) !important;
+  color:var(--ink) !important;
+  box-shadow:var(--sh-card) !important;
+}
+html[data-tema="gelap"] body .info-box{
+  background:rgba(255,255,255,.03) !important;
+  border-color:var(--line) !important;
+}
+html[data-tema="gelap"] body .info-box :is(h1,h2,p){ color:var(--ink) !important }
+html[data-tema="gelap"] body .subtitle{ color:var(--ink-2) !important }

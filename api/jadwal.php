@@ -1,6 +1,8 @@
 <?php
 // api untuk halaman jadwal. dipanggil js pakai fetch.
 session_start();
+// session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
+session_write_close();
 header('Content-Type: application/json');
 require __DIR__ . '/../koneksi.php';
 
@@ -17,7 +19,7 @@ if ($aksi === 'ambil') {
     echo json_encode(['ok' => false, 'pesan' => 'ulanganid kosong']);
     exit;
   }
-  $r = sb_ambil('ulangan', 'ulanganid=eq.' . $ulanganid . '&select=ulanganid,nama_ujian,tanggal_dimulai,tanggal_selesai,durasi,status,mapel(nama_mapel)');
+  $r = sb_ambil('ulangan', 'ulanganid=eq.' . $ulanganid . '&select=*,mapel(nama_mapel)');
   if (!$r) {
     echo json_encode(['ok' => false, 'pesan' => 'ulangan tidak ketemu']);
     exit;
@@ -30,6 +32,13 @@ if ($aksi === 'ambil') {
     'tanggal_selesai' => $u['tanggal_selesai'],
     'durasi' => $u['durasi'],
     'status' => $u['status'],
+    'maks_pelanggaran' => isset($u['maks_pelanggaran']) ? (int) $u['maks_pelanggaran'] : 5,
+    'game_aktif' => !empty($u['game_aktif']),
+    'buka_pembahasan' => !empty($u['buka_pembahasan']),
+    'acak_soal' => !empty($u['acak_soal']),
+    'acak_opsi' => !empty($u['acak_opsi']),
+    'kode_ruang' => $u['kode_ruang'] ?? null,
+    'kkm' => isset($u['kkm']) ? (int) $u['kkm'] : 75,
     'nama_mapel' => $u['mapel']['nama_mapel'] ?? '-',
   ]]);
   exit;
@@ -54,14 +63,55 @@ if ($aksi === 'simpan') {
     echo json_encode(['ok' => false, 'pesan' => 'waktu selesai harus setelah mulai']);
     exit;
   }
-  if (!sb_ubah('ulangan', 'ulanganid=eq.' . $ulanganid, [
+  $data = [
     'tanggal_dimulai' => $mulai,
     'tanggal_selesai' => $selesai,
     'durasi' => $durasi,
     'status' => $status,
-  ])) {
-    echo json_encode(['ok' => false, 'pesan' => 'gagal simpan jadwal']);
-    exit;
+  ];
+  $opsional = [];
+  if (isset($masuk['maks_pelanggaran']) && $masuk['maks_pelanggaran'] !== '') {
+    $maks = (int) $masuk['maks_pelanggaran'];
+    if ($maks < 1 || $maks > 100) {
+      echo json_encode(['ok' => false, 'pesan' => 'batas pelanggaran harus 1-100']);
+      exit;
+    }
+    $opsional['maks_pelanggaran'] = $maks;
+  }
+  if (array_key_exists('game_aktif', $masuk)) {
+    $opsional['game_aktif'] = !empty($masuk['game_aktif']);
+  }
+  if (array_key_exists('buka_pembahasan', $masuk)) {
+    $opsional['buka_pembahasan'] = !empty($masuk['buka_pembahasan']);
+  }
+  if (array_key_exists('acak_soal', $masuk)) {
+    $opsional['acak_soal'] = !empty($masuk['acak_soal']);
+  }
+  if (array_key_exists('acak_opsi', $masuk)) {
+    $opsional['acak_opsi'] = !empty($masuk['acak_opsi']);
+  }
+  if (array_key_exists('kode_ruang', $masuk)) {
+    $nilaiKode = trim((string) ($masuk['kode_ruang'] ?? ''));
+    if ($nilaiKode !== '' && !preg_match('/^\d{4,8}$/', $nilaiKode)) {
+      echo json_encode(['ok' => false, 'pesan' => 'Kode ruang harus 4-8 digit angka atau kosong.']);
+      exit;
+    }
+    $opsional['kode_ruang'] = $nilaiKode === '' ? null : $nilaiKode;
+  }
+  if (array_key_exists('kkm', $masuk)) {
+    $kkm = (int) $masuk['kkm'];
+    if ($kkm < 0 || $kkm > 100) {
+      echo json_encode(['ok' => false, 'pesan' => 'KKM harus 0-100.']);
+      exit;
+    }
+    $opsional['kkm'] = $kkm;
+  }
+  if (!sb_ubah('ulangan', 'ulanganid=eq.' . $ulanganid, $data + $opsional)) {
+    // kolom opsional mungkin belum dibuat (migrasi belum jalan) — coba simpan inti saja.
+    if (!sb_ubah('ulangan', 'ulanganid=eq.' . $ulanganid, $data)) {
+      echo json_encode(['ok' => false, 'pesan' => 'gagal simpan jadwal']);
+      exit;
+    }
   }
   echo json_encode(['ok' => true]);
   exit;

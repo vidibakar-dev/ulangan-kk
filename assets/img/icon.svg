@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ujianku">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#FFD60A"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#111111" stroke-width="4"/>
+  <g fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 14 L10 24 L32 34 L54 24 Z" fill="#111111"/>
+    <path d="M18 28.5 V38 C18 38 24 43 32 43 C40 43 46 38 46 38 V28.5"/>
+    <path d="M54 24 V36"/>
+  </g>
+</svg>

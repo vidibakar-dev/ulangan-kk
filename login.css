@@ -90,6 +90,7 @@ body.is-pointer .bg-spot{--spot:130px;}
   border-block-start:2px solid var(--ink);
   overflow:hidden;
   padding-block:9px;
+  pointer-events:none;
 }
 .ticker__track{
   display:flex;
@@ -442,6 +443,14 @@ input:user-invalid:focus-visible{box-shadow:5px 5px 0 var(--red);}
   font-size:.86rem;
   color:var(--ink-soft);
 }
+/* baris kedua: tautan admin, tanpa garis pemisah */
+.footer--admin{
+  margin-block-start:14px;
+  padding-block-start:0;
+  border-block-start:0;
+  font-size:.8rem;
+}
+.footer--admin .switch{font-size:.8rem}
 .switch{
   color:var(--ink);
   font-weight:700;
@@ -474,6 +483,11 @@ input:user-invalid:focus-visible{box-shadow:5px 5px 0 var(--red);}
   .stage{place-content:start center;align-content:start;justify-items:stretch;padding-block-start:clamp(96px,22vw,140px);}
   .title{font-size:clamp(3rem,17vw,4.6rem);}
   .seal{width:64px;}
+  /* panel tinggi (daftar ulangan) tidak boleh miring: sudut & bayangan keluar layar */
+  .panel{transform:none;}
+  .panel:hover,.panel:focus-within{transform:none;box-shadow:var(--shadow);}
+  /* pita berjalan menutupi form saat layar sempit */
+  .ticker{display:none;}
 }
 
 @media (prefers-reduced-motion:reduce){

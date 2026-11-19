@@ -1,3 +1,9 @@
+﻿<?php
+$og_host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+$og_skema = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+$og_url = $og_skema . '://' . $og_host . '/landing.php';
+$og_gambar = $og_skema . '://' . $og_host . '/assets/img/icon-512.png';
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -5,10 +11,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FFD60A">
 <meta name="description" content="Ujianku - guru menyusun soal pilihan ganda atau essay, siswa mengerjakan lewat browser, nilai dihitung otomatis dan tersimpan di satu database.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ujianku">
+<meta property="og:title" content="Ujianku - Ulangan Harian Online">
+<meta property="og:description" content="Guru menyusun soal, siswa mengerjakan lewat browser, nilai dihitung otomatis. Mulai ulangan online hanya dengan browser.">
+<meta property="og:url" content="<?php echo htmlspecialchars($og_url); ?>">
+<meta property="og:image" content="<?php echo htmlspecialchars($og_gambar); ?>">
+<meta name="twitter:card" content="summary">
 <title>Ujianku &middot; Ulangan Harian Online</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="landing.css">
+<link rel="stylesheet" href="landing.css?v=3">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="manifest" href="manifest.json">
+<script src="assets/js/tema.js?v=2"></script>
+<link rel="stylesheet" href="assets/css/tema.css">
+<link rel="stylesheet" href="assets/css/quiziz.css?v=12">
+<link rel="stylesheet" href="assets/css/tema-natural.css?v=14">
+<link rel="stylesheet" href="assets/css/tema-gelap.css?v=19">
 </head>
 <body>
 
@@ -36,15 +57,31 @@
       </nav>
 
       <div class="entry">
+        <a class="entry__link" href="login-admin.php">Admin</a>
         <a class="entry__link" href="login-guru.php">Masuk guru</a>
         <a class="btn" href="login-siswa.php">Masuk siswa</a>
       </div>
     </div>
   </header>
 
+  <div class="qz-marquee" aria-hidden="true">
+    <div class="qz-marquee__track">
+      <span>★ Ulangan harian</span><span>★ Nilai otomatis</span><span>★ Pilihan ganda &amp; essay</span><span>★ Tanpa bagi-bagi file</span><span>★ Rekap langsung</span><span>★ Ramah HP</span>
+      <span>★ Ulangan harian</span><span>★ Nilai otomatis</span><span>★ Pilihan ganda &amp; essay</span><span>★ Tanpa bagi-bagi file</span><span>★ Rekap langsung</span><span>★ Ramah HP</span>
+    </div>
+  </div>
+
   <main id="utama">
 
     <section class="hero">
+      <div class="qz-hero-art" aria-hidden="true">
+        <span class="qz-blob qz-blob--1"></span>
+        <span class="qz-blob qz-blob--2"></span>
+        <span class="qz-emoji qz-emoji--1">📚</span>
+        <span class="qz-emoji qz-emoji--2">🏆</span>
+        <span class="qz-sticker qz-sticker--1">✨ Gratis!</span>
+        <span class="qz-sticker qz-sticker--2">🎯 Nilai otomatis</span>
+      </div>
       <div class="wrap">
         <p class="hero__kicker">Sistem ulangan harian</p>
         <h1>Ulangan harian,<br>tanpa <span class="nb">bagi-bagi</span> file.</h1>
@@ -54,6 +91,7 @@
           <a class="btn" href="login-siswa.php">Masuk sebagai siswa</a>
           <a class="btn btn--ghost" href="login-guru.php">Masuk sebagai guru</a>
         </div>
+        <p class="cta-note">Pengelola sistem? <a href="login-admin.php">Login admin</a></p>
 
         <ul class="facts">
           <li>
@@ -183,6 +221,7 @@
           <div class="cta-row">
             <a class="btn" href="login-siswa.php">Masuk sebagai siswa</a>
             <a class="btn btn--ghost" href="login-guru.php">Masuk sebagai guru</a>
+            <a class="btn btn--ghost" href="login-admin.php">Masuk sebagai admin</a>
           </div>
         </div>
       </div>
@@ -204,10 +243,11 @@
       <nav class="foot__links" aria-label="Tautan footer">
         <a href="login-siswa.php">Login siswa</a>
         <a href="login-guru.php">Login guru</a>
+        <a href="login-admin.php">Login admin</a>
       </nav>
     </div>
     <div class="wrap foot__base">
-      <span>&copy; 2026 Ujianku</span>
+      <span>&copy; 2026 Ujianku|Kelompok 8| DEBBY FRANSURYA S.Kom</span>
       <span>Proyek ulangan harian sekolah</span>
     </div>
   </footer>

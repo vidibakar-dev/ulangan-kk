@@ -1,5 +1,8 @@
--- fungsi login, jalanin sekali di sql editor
--- anon cuma bisa panggil ini, tidak bisa baca tabel users
+-- fungsi login, jalanin sekali di sql editor.
+-- CATATAN: versi terbaru pakai hash bcrypt (aman). Kalau database kamu
+-- masih versi lama (password teks biasa), jalankan
+-- migrations/tambah-password-hash.sql — file itu sudah berisi
+-- login_user versi hash + migrasi data + fungsi buat_siswa/ubah_password.
 
 create or replace function login_user(
   p_peran   text,
@@ -16,7 +19,11 @@ as $$
   from users u
   where u.peran::text = p_peran
     and lower(u.nama) = lower(trim(p_nama))
-    and u.password = p_password
+    and (
+      (u.password_hash is not null and u.password_hash <> ''
+        and u.password_hash = crypt(p_password, u.password_hash))
+      or (coalesce(u.password_hash, '') = '' and u.password = p_password)
+    )
     and (
       p_peran <> 'siswa'
       or lower(trim(coalesce(u.kelas, ''))) = lower(trim(coalesce(p_kelas, '')))

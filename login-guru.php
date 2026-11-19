@@ -1,4 +1,4 @@
-<?php $salah = !empty($_GET['salah']); ?>
+﻿<?php $salah = !empty($_GET['salah']); $terkunci = !empty($_GET['terkunci']); ?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -8,9 +8,17 @@
 <title>Masuk Guru &middot; Ujianku</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="login.css">
+<link rel="stylesheet" href="login.css?v=4">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="manifest" href="manifest.json">
+<script src="assets/js/tema.js?v=2"></script>
+<link rel="stylesheet" href="assets/css/tema.css">
+<link rel="stylesheet" href="assets/css/quiziz.css?v=12">
+<link rel="stylesheet" href="assets/css/tema-natural.css?v=14">
+<link rel="stylesheet" href="assets/css/tema-gelap.css?v=19">
 </head>
-<body>
+<body class="hal-login">
 
 <div class="bg-dots" aria-hidden="true"></div>
 <div class="bg-spot" aria-hidden="true"></div>
@@ -54,6 +62,11 @@
       <span class="ln"><span class="role">Guru</span></span>
     </h1>
     <p class="lede">Kelola ulangan, soal, dan nilai siswa dari satu tempat.</p>
+    <ul class="hero-points">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Susun soal pilihan ganda</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Buka ruang dengan PIN</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Nilai dihitung otomatis</li>
+    </ul>
   </div>
 
   <section class="panel" aria-label="Form login guru">
@@ -105,13 +118,24 @@
         </span>
       </button>
 
-      <p class="msg gagal" data-pesan role="status" aria-live="polite"<?php if (!$salah) echo ' hidden'; ?>>Nama, kelas, atau password salah.</p>
+      <p class="msg gagal" data-pesan role="status" aria-live="polite"<?php if (!$salah && !$terkunci) echo ' hidden'; ?>><?php echo $terkunci ? 'Terlalu banyak percobaan gagal. Tunggu beberapa menit lalu coba lagi.' : 'Nama atau password salah.'; ?></p>
     </form>
 
     <p class="footer">
       <span>Kamu siswa?</span>
       <a class="switch" href="login-siswa.php">
         <span>Masuk di sini</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 7h10v10"/>
+          <path d="M7 17 17 7"/>
+        </svg>
+      </a>
+    </p>
+
+    <p class="footer footer--admin">
+      <span>Pengelola sistem?</span>
+      <a class="switch" href="login-admin.php">
+        <span>Login admin</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M7 7h10v10"/>
           <path d="M7 17 17 7"/>
@@ -148,6 +172,6 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"></script>
-<script src="login.js"></script>
+<script src="login.js?v=2"></script>
 </body>
 </html>

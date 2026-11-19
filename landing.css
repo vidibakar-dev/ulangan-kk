@@ -48,7 +48,7 @@ body{
   position:sticky;inset-block-start:0;z-index:20;
   border-block-end:var(--bd);
   background:color-mix(in oklab, var(--yellow) 90%, white 10%);
-  backdrop-filter:blur(8px);
+  /* backdrop-filter dibuang: blur di elemen sticky bikin scroll berat */
 }
 .topbar__in{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-block:14px;}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);}
@@ -113,6 +113,9 @@ body{
   text-wrap:pretty;
 }
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-block-start:30px;}
+.cta-note{margin:16px 0 0;font-size:.9rem;font-weight:600;color:var(--ink-soft);}
+.cta-note a{color:var(--ink);font-weight:800;text-decoration:none;border-block-end:2px solid var(--yellow);}
+.cta-note a:hover{background:var(--yellow);}
 .facts{list-style:none;margin:34px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 26px;}
 .facts li{display:flex;align-items:center;gap:9px;font-size:.92rem;font-weight:600;color:var(--ink-soft);}
 .facts svg{inline-size:17px;block-size:17px;color:var(--green);flex:none;}

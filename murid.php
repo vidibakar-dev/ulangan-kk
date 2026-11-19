@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -98,6 +98,11 @@
             box-shadow: 5px 5px 0 var(--ink);
         }
 
+        .icon svg {
+            width: 34px;
+            height: 34px;
+        }
+
         h1 {
             font-family: var(--display);
             font-size: 36px;
@@ -189,6 +194,14 @@
         }
 
     </style>
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="manifest" href="manifest.json">
+<script src="assets/js/tema.js?v=2"></script>
+<link rel="stylesheet" href="assets/css/tema.css">
+<link rel="stylesheet" href="assets/css/quiziz.css?v=12">
+<link rel="stylesheet" href="assets/css/tema-natural.css?v=14">
+<link rel="stylesheet" href="assets/css/tema-gelap.css?v=19">
 </head>
 
 <body>
@@ -198,7 +211,9 @@
         <div class="card">
 
             <div class="icon">
-                📝
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
+                </svg>
             </div>
 
             <h1>Ujianku</h1>

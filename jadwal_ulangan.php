@@ -1,4 +1,11 @@
-<?php
+﻿<?php
+session_start();
+// session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
+session_write_close();
+if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'guru') {
+  header('Location: login-guru.php');
+  exit;
+}
 if (empty($_GET['ulanganid'])) {
   $tujuan = 'jadwal_ulangan';
   include __DIR__ . '/pilih_ulangan.php';
@@ -6,8 +13,9 @@ if (empty($_GET['ulanganid'])) {
 }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
+<meta charset="UTF-8">
 <style>
 :root{
   --yellow:#FFD60A;
@@ -60,6 +68,13 @@ if (empty($_GET['ulanganid'])) {
     line-height: 1.6;
     max-width: 650px;
 }
+.jadwal-header-aksi {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
 .jadwal-info {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -90,6 +105,8 @@ if (empty($_GET['ulanganid'])) {
     border-radius: var(--radius);
     padding: 35px;
     box-shadow: 7px 8px 0 var(--line);
+    overflow-x: hidden;
+    overflow-x: clip;
 }
 .jadwal-form-card .form-card-top {
     display: flex;
@@ -108,6 +125,26 @@ if (empty($_GET['ulanganid'])) {
     font-size: 28px;
     margin: 4px 0 0;
 }
+.jadwal-form-card .question-badge {
+    width: 56px;
+    height: 56px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--yellow);
+    color: var(--ink);
+
+    border: var(--bd);
+    border-radius: 14px;
+}
+.jadwal-form-card .question-badge svg {
+    width: 26px;
+    height: 26px;
+}
 .time-section {
     padding: 25px 0;
     border-top: 1px solid #ddd;
@@ -125,8 +162,11 @@ if (empty($_GET['ulanganid'])) {
 }
 .time-inputs {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 20px;
+}
+.time-inputs .form-group {
+    min-width: 0;
 }
 .jadwal-ulangan .form-group {
     margin-bottom: 20px;
@@ -160,6 +200,20 @@ if (empty($_GET['ulanganid'])) {
 .jadwal-ulangan input:focus {
     border-color: var(--yellow-deep);
     box-shadow: 4px 4px 0 var(--yellow);
+}
+.jadwal-ulangan input[type="date"],
+.jadwal-ulangan input[type="time"] {
+    height: auto;
+    min-height: 52px;
+    min-width: 0;
+    max-width: 100%;
+}
+.jadwal-ulangan input[type="date"]::-webkit-datetime-edit,
+.jadwal-ulangan input[type="time"]::-webkit-datetime-edit {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
 }
 .duration-group {
     padding: 25px 0;
@@ -267,6 +321,60 @@ if (empty($_GET['ulanganid'])) {
     transform: translateX(26px);
     background: var(--ink);
 }
+.kode-ruang-blok {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+}
+.kode-ruang-blok input {
+    width: 170px;
+    letter-spacing: .14em;
+    font-weight: 700;
+}
+.mini-btn {
+    height: 40px;
+    padding: 0 14px;
+    border: var(--bd);
+    border-radius: 10px;
+    background: var(--yellow);
+    color: var(--ink);
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: translate .15s, box-shadow .15s;
+}
+.mini-btn:hover {
+    translate: -1px -1px;
+    box-shadow: 3px 3px 0 var(--line);
+}
+.mini-btn:active {
+    translate: 0 0;
+    box-shadow: none;
+}
+.mini-btn--link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+.kkm-blok {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+.kkm-blok input {
+    width: 110px;
+}
+.kkm-blok span {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    white-space: nowrap;
+}
 .jadwal-form-card .form-footer {
     display: flex;
     justify-content: flex-end;
@@ -319,12 +427,22 @@ if (empty($_GET['ulanganid'])) {
     }
 
     .time-inputs {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 0;
     }
 
     .jadwal-form-card {
         padding: 25px;
+    }
+
+    .jadwal-ulangan input[type="date"],
+    .jadwal-ulangan input[type="time"] {
+        padding: 12px 8px;
+    }
+
+    .jadwal-ulangan input[type="date"]::-webkit-calendar-picker-indicator,
+    .jadwal-ulangan input[type="time"]::-webkit-calendar-picker-indicator {
+        display: none;
     }
 }
 @media (max-width: 600px) {
@@ -370,11 +488,23 @@ if (empty($_GET['ulanganid'])) {
     box-shadow: 2px 2px 0 var(--line);
 }
 </style>
-    <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Atur Jadwal · Ujianku</title>
+    <link rel="stylesheet" href="assets/css/notifikasi.css">
+    <link rel="stylesheet" href="assets/css/topbar-guru.css">
+    <style>.jadwal-ulangan{padding-top:28px;min-height:calc(100dvh - 60px);box-sizing:border-box}</style>
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="manifest" href="manifest.json">
+<script src="assets/js/tema.js?v=2"></script>
+<link rel="stylesheet" href="assets/css/tema.css">
+<link rel="stylesheet" href="assets/css/quiziz.css?v=12">
+<link rel="stylesheet" href="assets/css/tema-natural.css?v=14">
+<link rel="stylesheet" href="assets/css/tema-gelap.css?v=19">
 </head>
 <body>
+    <?php $gtop_sorot = 'jadwal'; include __DIR__ . '/topbar-guru.php'; ?>
     <section class="jadwal-ulangan">
 
     <div class="jadwal-header">
@@ -390,9 +520,23 @@ if (empty($_GET['ulanganid'])) {
             </p>
         </div>
 
-        <a href="guru.php" class="btn-back">
-            ← Kembali
-        </a>
+        <div class="jadwal-header-aksi">
+
+            <a
+                href="#"
+                id="btnPreviewUjian"
+                class="btn-back"
+                target="_blank"
+                rel="noopener"
+                title="Lihat ujian seperti siswa (tanpa menyimpan jawaban)">
+                Preview Ujian ↗
+            </a>
+
+            <a href="guru.php" class="btn-back">
+                ← Kembali
+            </a>
+
+        </div>
 
     </div>
 
@@ -414,7 +558,10 @@ if (empty($_GET['ulanganid'])) {
         <div class="form-card-top">
 
             <div class="question-badge">
-                ⏰
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                </svg>
             </div>
 
             <div>
@@ -449,7 +596,6 @@ if (empty($_GET['ulanganid'])) {
                     >
 
                 </div>
-
 
                 <div class="form-group">
 
@@ -515,27 +661,241 @@ if (empty($_GET['ulanganid'])) {
         </div>
 
         <div class="form-group duration-group">
+    <label for="durasi">Durasi Pengerjaan</label>
 
-            <label for="durasi">
-                Durasi Pengerjaan
+    <div class="duration-input">
+        <input
+            type="number"
+            id="durasi"
+            placeholder="Otomatis dihitung"
+            min="1"
+        >
+        <span>Menit</span>
+    </div>
+
+    <small>
+        Otomatis dihitung dari waktu mulai sampai waktu selesai.
+        Bisa diubah manual bila perlu, misal jendela ujian 1 jam
+        tapi durasi pengerjaan 45 menit.
+    </small>
+</div>
+
+        <div class="form-group duration-group">
+
+            <label for="maksPelanggaran">
+                Batas Pelanggaran Anti-Curang
             </label>
 
             <div class="duration-input">
 
                 <input
                     type="number"
-                    id="durasi"
-                    placeholder="Contoh: 60"
+                    id="maksPelanggaran"
+                    placeholder="Contoh: 5"
                     min="1"
+                    max="100"
                 >
 
-                <span>Menit</span>
+                <span>Kali</span>
 
             </div>
 
             <small>
-                Durasi dihitung sejak siswa mulai mengerjakan ulangan.
+                Tiap pelanggaran (pindah jendela, salin teks, screenshot, buka DevTools)
+                memberi siswa peringatan. Setelah mencapai batas ini, ujian otomatis selesai.
+                Isi 1-100, misalnya 5.
             </small>
+
+        </div>
+
+        <div class="status-section">
+
+            <div>
+
+                <h3>KKM Kelulusan</h3>
+
+                <p>
+                    Batas nilai minimum kelulusan. Nilai siswa dibandingkan
+                    dengan KKM ini untuk menentukan status Lulus / Tidak Lulus.
+                </p>
+
+            </div>
+
+            <div class="kkm-blok">
+
+                <input
+                    type="number"
+                    id="kkm"
+                    placeholder="75"
+                    min="0"
+                    max="100"
+                    aria-label="KKM kelulusan"
+                >
+
+                <span>0-100</span>
+
+            </div>
+
+        </div>
+
+        <div class="status-section">
+
+            <div>
+
+                <h3>Mode Game (Quizizz)</h3>
+
+                <p>
+                    Satu soal per layar dengan timer, poin kecepatan, streak,
+                    power-up, dan leaderboard antar siswa.
+                    Saat aktif, nilai ujian dihitung dari poin game.
+                </p>
+
+            </div>
+
+            <label class="switch">
+
+                <input
+                    type="checkbox"
+                    id="modeGame"
+                >
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+        <div class="status-section">
+
+            <div>
+
+                <h3>Buka Pembahasan</h3>
+
+                <p>
+                    Siswa bisa membuka cek pembahasan (soal, jawaban
+                    mereka, dan kunci) di halaman hasil.
+                    Jika mati, siswa hanya melihat nilai tanpa rincian soal.
+                </p>
+
+            </div>
+
+            <label class="switch">
+
+                <input
+                    type="checkbox"
+                    id="bukaPembahasan"
+                >
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+        <div class="status-section">
+
+            <div>
+
+                <h3>Acak Urutan Soal</h3>
+
+                <p>
+                    Urutan soal diacak berbeda tiap siswa (anti-contek).
+                    Saat aktif, opsi jawaban ikut teracak juga.
+                </p>
+
+            </div>
+
+            <label class="switch">
+
+                <input
+                    type="checkbox"
+                    id="acakSoal"
+                >
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+        <div class="status-section">
+
+            <div>
+
+                <h3>Acak Opsi Jawaban</h3>
+
+                <p>
+                    Hanya urutan pilihan jawaban (A, B, C, ...) yang diacak
+                    per siswa; nomor soal tetap. Bisa aktif tanpa acak soal.
+                </p>
+
+            </div>
+
+            <label class="switch">
+
+                <input
+                    type="checkbox"
+                    id="acakOpsi"
+                >
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+        <div class="status-section">
+
+            <div>
+
+                <h3>Kode Ruang</h3>
+
+                <p>
+                    Isi kode (angka) lalu simpan agar ujian ini masuk mode
+                    ruang kelas: siswa hanya bisa masuk lewat PIN sesi yang
+                    kamu buka. Kosongkan lalu simpan untuk mematikan.
+                </p>
+
+            </div>
+
+            <div class="kode-ruang-blok">
+
+                <input
+                    type="text"
+                    id="kodeRuang"
+                    inputmode="numeric"
+                    maxlength="8"
+                    autocomplete="off"
+                    placeholder="cth: 835192"
+                    aria-label="Kode ruang"
+                >
+
+                <button
+                    type="button"
+                    class="mini-btn"
+                    id="acakKodeBtn"
+                >
+                    Acak Kode
+                </button>
+
+                <button
+                    type="button"
+                    class="mini-btn"
+                    id="salinKodeBtn"
+                >
+                    Salin
+                </button>
+
+                <a
+                    class="mini-btn mini-btn--link"
+                    href="ruang.php?ulanganid=<?php echo (int) $_GET['ulanganid']; ?>"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    Buka Ruang Kelas &#8599;
+                </a>
+
+            </div>
 
         </div>
 
@@ -584,6 +944,7 @@ if (empty($_GET['ulanganid'])) {
 </section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="login.js"></script>
-<script src="jaadwal_ulangan.js"></script>
+<script src="assets/js/notifikasi.js"></script>
+<script src="jaadwal_ulangan.js?v=2"></script>
 </body>
 </html>

@@ -1,0 +1,7 @@
+# skema database & RPC. hanya untuk dijalankan di SQL editor, bukan diakses web.
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Deny from all
+</IfModule>

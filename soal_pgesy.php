@@ -1,6 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
+﻿<!DOCTYPE html>
+<html lang="id">
 <head>
+<meta charset="UTF-8">
 <style>
 :root{
   --yellow:#FFD60A;
@@ -214,7 +215,8 @@
 .answer-input input[type="text"] {
     flex: 1;
 }
-.answer-input input[type="radio"] {
+.answer-input input[type="radio"],
+.answer-input input[type="checkbox"] {
 
     width: 20px;
     height: 20px;
@@ -232,6 +234,78 @@
     font-size: 12px;
 
     margin-top: 9px;
+}
+.form-group input[type="file"] {
+    display: block;
+
+    width: 100%;
+
+    font-family: var(--ui);
+    font-size: 14px;
+
+    color: var(--ink-soft);
+}
+.form-group input[type="file"]::file-selector-button {
+    border: var(--bd);
+
+    border-radius: 10px;
+
+    background: var(--yellow);
+
+    color: var(--ink);
+
+    font-family: var(--ui);
+    font-weight: 700;
+    font-size: 13px;
+
+    padding: 8px 14px;
+
+    margin-right: 12px;
+
+    cursor: pointer;
+}
+.foto-preview {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    margin-top: 12px;
+}
+.foto-preview[hidden] {
+    display: none;
+}
+.foto-preview img {
+    max-width: min(320px, 100%);
+
+    max-height: 200px;
+
+    border: var(--bd);
+
+    border-radius: 12px;
+
+    display: block;
+}
+.foto-hapus {
+    border: var(--bd);
+
+    border-radius: 10px;
+
+    background: var(--paper);
+
+    color: #B3261E;
+
+    font-family: var(--ui);
+    font-weight: 700;
+    font-size: 13px;
+
+    padding: 8px 14px;
+
+    cursor: pointer;
+}
+.foto-hapus:hover {
+    background: #FDECEA;
 }
 .form-row {
     display: grid;
@@ -273,7 +347,7 @@
 
     text-decoration: none;
 
-    transition: .2s ease;
+    transition: transform .2s ease, box-shadow .2s ease;
 }
 .cancel-btn {
 
@@ -297,6 +371,14 @@
 .save-btn:hover {
 
     box-shadow: 2px 2px 0 var(--line);
+}
+.save-btn:disabled,
+.save-btn:disabled:hover {
+
+    opacity: .65;
+    cursor: progress;
+    transform: none;
+    box-shadow: 4px 4px 0 var(--line);
 }
 @media (max-width: 650px) {
 
@@ -363,6 +445,7 @@
 }
 .jenis-soal {
     display: flex;
+    flex-wrap: wrap;
     gap: 12px;
     margin-top: 10px;
 }
@@ -395,12 +478,86 @@
 #formPG {
     margin-top: 25px;
 }
+#formIsian {
+    margin-top: 25px;
+}
+#formBS {
+    margin-top: 25px;
+}
+#formMatching {
+    margin-top: 25px;
+}
+#formUrutkan {
+    margin-top: 25px;
+}
+.pasangan-daftar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.pasangan-baris {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.pasangan-baris > span {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: var(--bd, 2px solid var(--ink, #141414));
+    border-radius: 8px;
+    font-weight: 800;
+    background: var(--yellow, #FFD60A);
+    color: var(--ink, #141414);
+}
+.pasangan-baris input {
+    flex: 1;
+    min-width: 0;
+}
+.pasangan-baris .pasangan-hapus {
+    flex-shrink: 0;
+    border: var(--bd, 2px solid var(--ink, #141414));
+    background: #FDE2E1;
+    color: #C0392B;
+    border-radius: 8px;
+    font-weight: 800;
+    padding: 6px 10px;
+    cursor: pointer;
+}
+.mini-btn {
+    border: var(--bd, 2px solid var(--ink, #141414));
+    background: var(--paper, #fff);
+    color: var(--ink, #141414);
+    border-radius: 8px;
+    font-weight: 800;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+.mini-btn:hover {
+    background: var(--yellow, #FFD60A);
+}
+.hidden {
+    display: none;
+}
 </style>
-    <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Tambah Soal · Ujianku</title>
+    <link rel="stylesheet" href="assets/css/notifikasi.css">
+    <link rel="stylesheet" href="assets/css/topbar-guru.css">
+    <style>.form-soal{padding-top:28px;min-height:calc(100dvh - 60px);box-sizing:border-box}</style>
+<script src="assets/js/tema.js?v=2"></script>
+<link rel="stylesheet" href="assets/css/tema.css">
+<link rel="stylesheet" href="assets/css/quiziz.css?v=12">
+<link rel="stylesheet" href="assets/css/tema-natural.css?v=14">
+<link rel="stylesheet" href="assets/css/tema-gelap.css?v=19">
 </head>
 <body>
+  <?php $gtop_sorot = 'soal'; include __DIR__ . '/topbar-guru.php'; ?>
   <section class="form-soal">
 
     <div class="form-header">
@@ -410,7 +567,8 @@
             <p>Buat soal pilihan ganda atau essay untuk ulangan siswa.</p>
         </div>
 
-        <a href="#" class="btn-back" id="btnKembali">← Kembali</a>
+        <?php $uid_back = (int) ($_GET['ulanganid'] ?? 0); ?>
+        <a href="kelola_soal.php<?php echo $uid_back ? '?ulanganid=' . $uid_back : ''; ?>" class="btn-back">&larr; Kembali</a>
     </div>
 
     <div class="form-card">
@@ -429,20 +587,79 @@
                 <button
                     type="button"
                     class="jenis-btn"
+                    onclick="pilihJenis('kompleks', this)">
+                    Kompleks
+                </button>
+
+                <button
+                    type="button"
+                    class="jenis-btn"
+                    onclick="pilihJenis('isian', this)">
+                    Isian
+                </button>
+
+                <button
+                    type="button"
+                    class="jenis-btn"
+                    onclick="pilihJenis('bs', this)">
+                    Benar-Salah
+                </button>
+
+                <button
+                    type="button"
+                    class="jenis-btn"
                     onclick="pilihJenis('essay', this)">
                     Essay
                 </button>
+
+                <button
+                    type="button"
+                    class="jenis-btn"
+                    onclick="pilihJenis('matching', this)">
+                    Matching
+                </button>
+
+                <button
+                    type="button"
+                    class="jenis-btn"
+                    onclick="pilihJenis('urutkan', this)">
+                    Urutkan
+                </button>
             </div>
+        </div>
+
+        <div class="form-group">
+            <label for="fotoSoal">Foto Soal (opsional)</label>
+
+            <input
+                type="file"
+                id="fotoSoal"
+                accept="image/jpeg,image/png,image/webp,image/gif">
+
+            <input type="hidden" id="gambarSoal" value="">
+
+            <div class="foto-preview" id="fotoPreview" hidden>
+                <img id="fotoPreviewImg" alt="Pratinjau foto soal">
+                <button type="button" class="foto-hapus" id="fotoHapus">
+                    Hapus Foto
+                </button>
+            </div>
+
+            <small>
+                Pilih file, atau tempel gambar langsung dengan
+                Ctrl+V dari clipboard (screenshot / copy gambar).
+                Maksimal 5 MB &mdash; format JPG, PNG, WebP, atau GIF.
+            </small>
         </div>
 
         <div id="formPG">
 
             <div class="form-card-top">
-                <div class="question-badge">PG</div>
+                <div class="question-badge" id="badgePG">PG</div>
 
                 <div>
                     <span>Jenis Soal</span>
-                    <h2>Pilihan Ganda</h2>
+                    <h2 id="judulPG">Pilihan Ganda</h2>
                 </div>
             </div>
 
@@ -520,10 +737,113 @@
 
                 </div>
 
-                <small>
+                <small id="hintPG">
                     Pilih lingkaran di sebelah kanan untuk menentukan
                     jawaban yang benar.
                 </small>
+
+            </div>
+
+        </div>
+
+        <div id="formIsian" class="hidden">
+
+            <div class="form-card-top">
+                <div class="question-badge">IS</div>
+
+                <div>
+                    <span>Jenis Soal</span>
+                    <h2>Isian Singkat</h2>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="pertanyaanIsian">Pertanyaan</label>
+
+                <textarea
+                    id="pertanyaanIsian"
+                    rows="5"
+                    placeholder="Tulis pertanyaan soal di sini...">
+                </textarea>
+            </div>
+
+            <div class="form-group">
+
+                <label for="jawabanIsian">Jawaban yang diterima</label>
+
+                <textarea
+                    id="jawabanIsian"
+                    rows="4"
+                    placeholder="Satu jawaban per baris, misal:&#10;jakarta&#10;DKI Jakarta">
+                </textarea>
+
+                <small>
+                    Satu jawaban benar per baris (maks 10).
+                    Perbandingan tidak peka huruf besar/kecil dan spasi berlebih.
+                </small>
+
+            </div>
+
+        </div>
+
+        <div id="formBS" class="hidden">
+
+            <div class="form-card-top">
+                <div class="question-badge">BS</div>
+
+                <div>
+                    <span>Jenis Soal</span>
+                    <h2>Benar-Salah</h2>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="pertanyaanBS">Pernyataan</label>
+
+                <textarea
+                    id="pertanyaanBS"
+                    rows="5"
+                    placeholder="Tulis pernyataan yang dinilai benar atau salah...">
+                </textarea>
+            </div>
+
+            <div class="form-group">
+
+                <label>Kunci jawaban</label>
+
+                <div class="answer-list">
+
+                    <div class="answer-input">
+                        <span>B</span>
+
+                        <input
+                            type="text"
+                            value="Benar"
+                            disabled>
+
+                        <input
+                            type="radio"
+                            name="kunci-bs"
+                            value="B"
+                            title="Jawaban benar">
+                    </div>
+
+                    <div class="answer-input">
+                        <span>S</span>
+
+                        <input
+                            type="text"
+                            value="Salah"
+                            disabled>
+
+                        <input
+                            type="radio"
+                            name="kunci-bs"
+                            value="S"
+                            title="Jawaban benar">
+                    </div>
+
+                </div>
 
             </div>
 
@@ -574,6 +894,86 @@
 
         </div>
 
+        <div id="formMatching" class="hidden">
+
+            <div class="form-card-top">
+                <div class="question-badge">MT</div>
+
+                <div>
+                    <span>Jenis Soal</span>
+                    <h2>Matching</h2>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="pertanyaanMatching">Pertanyaan</label>
+
+                <textarea
+                    id="pertanyaanMatching"
+                    rows="4"
+                    placeholder="Tulis instruksi, misal: Cocokkan ibu kota dengan provinsinya...">
+                </textarea>
+            </div>
+
+            <div class="form-group">
+
+                <label>Pasangan (kiri dicocokkan dengan kanan)</label>
+
+                <div id="matchingDaftar" class="pasangan-daftar"></div>
+
+                <button type="button" class="mini-btn" id="matchingTambah">
+                    + Tambah Pasangan
+                </button>
+
+                <small>
+                    Minimal 2, maksimal 6 pasangan.
+                    Urutan kolom kanan akan diacak otomatis untuk siswa.
+                </small>
+
+            </div>
+
+        </div>
+
+        <div id="formUrutkan" class="hidden">
+
+            <div class="form-card-top">
+                <div class="question-badge">UR</div>
+
+                <div>
+                    <span>Jenis Soal</span>
+                    <h2>Urutkan</h2>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="pertanyaanUrutkan">Pertanyaan</label>
+
+                <textarea
+                    id="pertanyaanUrutkan"
+                    rows="4"
+                    placeholder="Tulis instruksi, misal: Urutkan tahapan berikut dari awal sampai akhir...">
+                </textarea>
+            </div>
+
+            <div class="form-group">
+
+                <label>Item (urutan ini = jawaban benar)</label>
+
+                <div id="urutkanDaftar" class="pasangan-daftar"></div>
+
+                <button type="button" class="mini-btn" id="urutkanTambah">
+                    + Tambah Item
+                </button>
+
+                <small>
+                    Minimal 2, maksimal 8 item.
+                    Tampilan urutan untuk siswa diacak otomatis.
+                </small>
+
+            </div>
+
+        </div>
+
         <div class="form-row">
 
             <div class="form-group">
@@ -594,7 +994,7 @@
 
         <div class="form-footer">
 
-            <a href="#" class="cancel-btn">
+            <a href="kelola_soal.php<?php echo $uid_back ? '?ulanganid=' . $uid_back : ''; ?>" class="cancel-btn">
                 Batal
             </a>
 
@@ -611,6 +1011,7 @@
 </section>  
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="login.js"></script>
+<script src="assets/js/notifikasi.js"></script>
 <script src="soal.js"></script>
 </body>
 </html>

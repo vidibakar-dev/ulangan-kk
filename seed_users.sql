@@ -1,9 +1,3 @@
--- ============================================================
--- Akun login Ujianku (tabel "users")
--- Jalankan di Supabase Dashboard > SQL Editor > Run.
--- Password disimpan apa adanya (tanpa hash), sesuai permintaan.
--- ============================================================
-
 INSERT INTO users (nama, password, kelas, peran)
 VALUES
   ('Bu Suci Miasih', 'guru123',  '-',         'guru'),

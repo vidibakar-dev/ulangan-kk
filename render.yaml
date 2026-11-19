@@ -1,0 +1,20 @@
+# Blueprint Render.com — deploy sekali klik (New > Blueprint).
+# Kalau tidak mau pakai blueprint, buat Web Service biasa dengan:
+#   Runtime : Docker
+#   Plan    : Free
+#   Dockerfile: ./Dockerfile
+services:
+  - type: web
+    name: ujianku
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /landing.php
+    autoDeploy: true
+    envVars:
+      # diisi manual di dashboard Render (jangan di-commit)
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false

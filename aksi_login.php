@@ -21,8 +21,40 @@ $nama = trim($_POST['nama'] ?? '');
 $kelas = trim($_POST['kelas'] ?? '');
 $pass = $_POST['password'] ?? '';
 
+// peran yang dikenal + halaman login pasangannya + halaman tujuan setelah masuk.
+$petaPeran = [
+  'siswa' => ['login' => 'login-siswa.php', 'masuk' => 'siswa.php'],
+  'guru'  => ['login' => 'login-guru.php',  'masuk' => 'guru.php'],
+  'admin' => ['login' => 'login-admin.php', 'masuk' => 'admin.php'],
+];
+if (!isset($petaPeran[$peran])) $peran = 'siswa';
+$halLogin = $petaPeran[$peran]['login'];
+
 if ($nama === '' || $pass === '' || ($peran === 'siswa' && $kelas === '')) {
-  header('Location: login-' . ($peran === 'guru' ? 'guru' : 'siswa') . '.php?salah=1');
+  header('Location: ' . $halLogin . '?salah=1');
+  exit;
+}
+
+// ---------------------------------------------
+// rate limit: maksimal 5 percobaan gagal per akun dalam 15 menit.
+// ---------------------------------------------
+$dirData = __DIR__ . '/data';
+if (!is_dir($dirData)) @mkdir($dirData, 0775, true);
+$berkasCoba = $dirData . '/coba_login.json';
+$catatan = json_decode(@file_get_contents($berkasCoba) ?: '[]', true);
+if (!is_array($catatan)) $catatan = [];
+
+$kunciCoba = $peran . '|' . $nama . '|' . $kelas;
+$sekarang = time();
+$rentang = 900; // 15 menit
+$maksCoba = 5;
+
+$catatan[$kunciCoba] = array_values(array_filter($catatan[$kunciCoba] ?? [], function ($t) use ($sekarang, $rentang) {
+  return ((int) $t) > $sekarang - $rentang;
+}));
+
+if (count($catatan[$kunciCoba]) >= $maksCoba) {
+  header('Location: ' . $halLogin . '?terkunci=1');
   exit;
 }
 
@@ -34,14 +66,21 @@ $akun = sb_rpc('login_user', [
 ]);
 
 if (!$akun) {
-  header('Location: login-' . ($peran === 'guru' ? 'guru' : 'siswa') . '.php?salah=1');
+  $catatan[$kunciCoba][] = $sekarang;
+  @file_put_contents($berkasCoba, json_encode($catatan), LOCK_EX);
+  header('Location: ' . $halLogin . '?salah=1');
   exit;
 }
+
+// login berhasil: hapus catatan gagal untuk akun ini.
+unset($catatan[$kunciCoba]);
+@file_put_contents($berkasCoba, json_encode($catatan), LOCK_EX);
 
 $_SESSION['userid'] = $akun['userid'];
 $_SESSION['nama'] = $akun['nama'];
 $_SESSION['kelas'] = $akun['kelas'];
 $_SESSION['peran'] = $akun['peran'];
 
-header('Location: ' . ($akun['peran'] === 'guru' ? 'guru.php' : 'siswa.php'));
+$tujuan = $petaPeran[$akun['peran']]['masuk'] ?? 'siswa.php';
+header('Location: ' . $tujuan);
 exit;

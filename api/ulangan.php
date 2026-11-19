@@ -1,6 +1,8 @@
 <?php
 // api untuk halaman buat ulangan. dipanggil js pakai fetch.
 session_start();
+// session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
+session_write_close();
 header('Content-Type: application/json');
 require __DIR__ . '/../koneksi.php';
 
@@ -42,6 +44,92 @@ if ($aksi === 'tambah') {
     exit;
   }
   echo json_encode(['ok' => true, 'ulanganid' => (int) $baru[0]['ulanganid']]);
+  exit;
+}
+
+if ($aksi === 'daftar') {
+  $daftar = sb_ambil('ulangan', 'select=ulanganid,nama_ujian,status,tanggal_dimulai&order=tanggal_dimulai.desc') ?? [];
+  echo json_encode(['ok' => true, 'daftar' => $daftar]);
+  exit;
+}
+
+if ($aksi === 'duplikat') {
+  if (($_SESSION['peran'] ?? '') !== 'guru') {
+    echo json_encode(['ok' => false, 'pesan' => 'hanya guru']);
+    exit;
+  }
+  $masuk = json_decode(file_get_contents('php://input'), true) ?? [];
+  $asalId = (int) ($masuk['ulanganid'] ?? 0);
+  if (!$asalId) {
+    echo json_encode(['ok' => false, 'pesan' => 'ulanganid kosong']);
+    exit;
+  }
+  $asal = sb_ambil('ulangan', 'ulanganid=eq.' . $asalId . '&select=*');
+  if (!is_array($asal) || !$asal) {
+    echo json_encode(['ok' => false, 'pesan' => 'ulangan asal tidak ditemukan']);
+    exit;
+  }
+  $asal = $asal[0];
+  $kolomSalin = ['mapelid', 'deskripsi', 'tanggal_dimulai', 'tanggal_selesai', 'durasi', 'status', 'game_aktif', 'acak_soal', 'acak_opsi', 'buka_pembahasan', 'maks_pelanggaran', 'kkm'];
+  $barisBaru = ['nama_ujian' => (string) $asal['nama_ujian'] . ' (Salinan)'];
+  foreach ($kolomSalin as $k) {
+    if (array_key_exists($k, $asal)) $barisBaru[$k] = $asal[$k];
+  }
+  $baru = sb_tambah('ulangan', $barisBaru);
+  if (!$baru) {
+    echo json_encode(['ok' => false, 'pesan' => 'gagal menyalin ulangan']);
+    exit;
+  }
+  $idBaru = (int) $baru[0]['ulanganid'];
+
+  // salin soal + kunci jawaban
+  $soalAsal = sb_ambil('soal', 'ulanganid=eq.' . $asalId . '&select=soalid,pertanyaan,tipe_soal,nomor_soal,gambar,bobot&order=nomor_soal');
+  if (!is_array($soalAsal)) {
+    // migrasi bobot belum jalan: ulangi tanpa kolom itu.
+    $soalAsal = sb_ambil('soal', 'ulanganid=eq.' . $asalId . '&select=soalid,pertanyaan,tipe_soal,nomor_soal,gambar&order=nomor_soal');
+  }
+  $soalAsal = $soalAsal ?? [];
+  $petaId = [];
+  $sisipSoal = [];
+  foreach ($soalAsal as $s) {
+    $barisSoal = [
+      'ulanganid' => $idBaru,
+      'pertanyaan' => $s['pertanyaan'],
+      'tipe_soal' => $s['tipe_soal'],
+      'nomor_soal' => $s['nomor_soal'],
+      'gambar' => $s['gambar'] ?? null,
+    ];
+    if (array_key_exists('bobot', $s)) {
+      $barisSoal['bobot'] = max(1, (int) $s['bobot']);
+    }
+    $sisipSoal[] = $barisSoal;
+    $petaId[] = (int) $s['soalid'];
+  }
+  $idSoalBaru = [];
+  if ($sisipSoal) {
+    $hasil = sb_tambah('soal', $sisipSoal);
+    if (!$hasil) {
+      echo json_encode(['ok' => false, 'pesan' => 'gagal menyalin soal', 'ulanganid' => $idBaru]);
+      exit;
+    }
+    foreach ($hasil as $i => $r) { $idSoalBaru[$petaId[$i]] = (int) $r['soalid']; }
+  }
+  if ($petaId) {
+    $opsiAsal = sb_ambil('jawaban', 'soalid=in.(' . implode(',', $petaId) . ')&select=soalid,pilihan,isi_jawaban,benar') ?? [];
+    $sisipOpsi = [];
+    foreach ($opsiAsal as $o) {
+      $asalSid = (int) $o['soalid'];
+      if (!isset($idSoalBaru[$asalSid])) continue;
+      $sisipOpsi[] = [
+        'soalid' => $idSoalBaru[$asalSid],
+        'pilihan' => $o['pilihan'],
+        'isi_jawaban' => $o['isi_jawaban'],
+        'benar' => $o['benar'],
+      ];
+    }
+    if ($sisipOpsi) sb_tambah('jawaban', $sisipOpsi);
+  }
+  echo json_encode(['ok' => true, 'ulanganid' => $idBaru, 'jumlah_soal' => count($sisipSoal)]);
   exit;
 }
 

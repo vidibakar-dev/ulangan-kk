@@ -1,3 +1,8 @@
 .env
 node_modules/
 config.php
+
+# catatan lokal, tidak perlu ikut repo
+data/coba_login.json
+url-publik.txt
+*.log

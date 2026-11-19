@@ -1,6 +1,16 @@
+﻿<?php
+session_start();
+// session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
+session_write_close();
+if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'guru') {
+  header('Location: login-guru.php');
+  exit;
+}
+?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
+<meta charset="UTF-8">
 <style>
 :root{
   --yellow:#FFD60A;
@@ -59,6 +69,8 @@
     border-radius: var(--radius);
     padding: 35px;
     box-shadow: 7px 8px 0 var(--line);
+    overflow-x: hidden;
+    overflow-x: clip;
 }
 .ulangan-form-card .form-card-top {
     display: flex;
@@ -130,6 +142,22 @@
 }
 .buat-ulangan input {
     height: 52px;
+}
+.buat-ulangan input[type="datetime-local"],
+.buat-ulangan input[type="date"],
+.buat-ulangan input[type="time"] {
+    height: auto;
+    min-height: 52px;
+    min-width: 0;
+    max-width: 100%;
+}
+.buat-ulangan input[type="datetime-local"]::-webkit-datetime-edit,
+.buat-ulangan input[type="date"]::-webkit-datetime-edit,
+.buat-ulangan input[type="time"]::-webkit-datetime-edit {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
 }
 .buat-ulangan select {
     height: 52px;
@@ -206,6 +234,19 @@
         padding: 25px;
     }
 
+    .buat-ulangan input[type="datetime-local"],
+    .buat-ulangan input[type="date"],
+    .buat-ulangan input[type="time"] {
+        padding: 12px 8px;
+    }
+
+    .buat-ulangan input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+    .buat-ulangan input[type="date"]::-webkit-calendar-picker-indicator,
+    .buat-ulangan input[type="time"]::-webkit-calendar-picker-indicator {
+        display: none;
+    }
+}
+
     .buat-ulangan .form-footer {
         flex-direction: column-reverse;
         align-items: stretch;
@@ -242,12 +283,24 @@
     transform: translate(2px, 2px);
     box-shadow: 2px 2px 0 var(--line);
 }
-</style>    
-    <meta charset="UTF-8">
+</style>
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Buat Ulangan · Ujianku</title>
+    <link rel="stylesheet" href="assets/css/notifikasi.css">
+    <link rel="stylesheet" href="assets/css/topbar-guru.css">
+    <style>.buat-ulangan{padding-top:28px;min-height:calc(100dvh - 60px);box-sizing:border-box}</style>
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="manifest" href="manifest.json">
+<script src="assets/js/tema.js?v=2"></script>
+<link rel="stylesheet" href="assets/css/tema.css">
+<link rel="stylesheet" href="assets/css/quiziz.css?v=12">
+<link rel="stylesheet" href="assets/css/tema-natural.css?v=14">
+<link rel="stylesheet" href="assets/css/tema-gelap.css?v=19">
 </head>
 <body>
+    <?php include __DIR__ . '/topbar-guru.php'; ?>
     <section class="buat-ulangan">
 
     <div class="ulangan-header">
@@ -323,10 +376,14 @@
     <input
         type="number"
         id="durasi"
-        placeholder="Contoh: 60"
+        placeholder="Otomatis dihitung"
         min="1"
     >
-    <small>Masukkan durasi dalam menit.</small>
+    <small>
+        Otomatis dihitung dari waktu mulai sampai selesai (menit).
+        Bisa diubah manual bila perlu, misal jendela ujian 1 jam
+        tapi durasi pengerjaan 45 menit.
+    </small>
 </div>
 
         <div class="form-group">
@@ -380,7 +437,6 @@
             <button
                 type="button"
                 class="save-btn"
-                a href="soal_pgesy.php"
             >
                 Buat Ulangan →
             </button>
@@ -392,6 +448,7 @@
 </section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="login.js"></script>
+<script src="assets/js/notifikasi.js"></script>
 <script src="buat_ulangan.js"></script>
 </body>
 </html>
