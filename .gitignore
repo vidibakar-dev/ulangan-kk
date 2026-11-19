@@ -2,7 +2,9 @@
 node_modules/
 config.php
 
-# catatan lokal, tidak perlu ikut repo
+# rahasia & catatan lokal, jangan ikut repo
+.secrets/
+.render-api-key
 data/coba_login.json
 url-publik.txt
 *.log

@@ -15,8 +15,10 @@ audit2
 _*.mjs
 *.md
 jalankan-publik.ps1
+deploy-render.ps1
 tunnel-cloudflare-http2.mjs
 url-publik.txt
+.secrets
 
 # skema database tidak perlu di server web
 *.sql
