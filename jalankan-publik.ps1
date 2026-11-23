@@ -101,7 +101,7 @@ function Coba-QuickTunnel([string]$protocol) {
   if ($protocol) { $argumen += @('--protocol', $protocol) }
   $p = Start-Process -FilePath $cloudflared -ArgumentList $argumen `
     -RedirectStandardError $log -PassThru -WindowStyle Hidden
-  $u = Tunggu-Url $p $polaUrl 25
+  $u = Tunggu-Url $p $polaUrl 40
   if ($u) { return @{ proses = $p; url = $u } }
   Matikan $p
   return $null
@@ -136,9 +136,15 @@ function Coba-TokenTunnel {
 }
 
 function Nyalakan-Tunnel {
-  $hasil = Coba-QuickTunnel 'http2'
-  if ($hasil) { return $hasil }
-  Write-Host 'http2 gagal, coba protokol default (quic) ...' -ForegroundColor Yellow
+  # QUIC (UDP 7844) sering diblokir jaringan Indonesia -> putus-nyambung.
+  # Selalu utamakan http2 (TCP 443), coba 2x dengan waktu tunggu lega.
+  for ($c = 1; $c -le 2; $c++) {
+    Write-Host "mencoba quick tunnel via http2 (percobaan $c/2) ..." -ForegroundColor DarkGray
+    $hasil = Coba-QuickTunnel 'http2'
+    if ($hasil) { return $hasil }
+    Start-Sleep -Seconds 3
+  }
+  Write-Host 'http2 gagal 2x, coba protokol default (quic) ...' -ForegroundColor Yellow
   $hasil = Coba-QuickTunnel $null
   if ($hasil) { return $hasil }
   return Coba-TokenTunnel
