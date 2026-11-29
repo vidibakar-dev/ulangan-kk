@@ -5,6 +5,7 @@ config.php
 # skrip bantu & tangkapan layar audit (alat kerja, bukan bagian aplikasi)
 _dev/
 audit*/
+dist/
 
 # rahasia & catatan lokal, jangan ikut repo
 .secrets/
