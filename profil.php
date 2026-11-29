@@ -18,15 +18,15 @@ $nama = $_SESSION['nama'] ?? 'Siswa';
 <title>Profilku &middot; Ujianku</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="login.css?v=4">
-<link rel="stylesheet" href="assets/css/notifikasi.css">
+<link rel="stylesheet" href="login.css?v=5">
+<link rel="stylesheet" href="assets/css/notifikasi.css?v=2">
 <style>
 .lewati{
   position:absolute;inset-block-start:-64px;inset-inline-start:16px;z-index:40;
   background:var(--solid-bg,#161616);color:var(--on-solid,var(--yellow));font-family:var(--display);font-weight:700;font-size:.9rem;
   padding:11px 17px;border:var(--bd);border-radius:10px;text-decoration:none;
 }
-.lewati:focus-visible{inset-block-start:12px;outline:3px solid var(--ink);outline-offset:3px}
+.lewati:focus-visible{inset-block-start:12px;outline:3px solid var(--ink-line,var(--ink));outline-offset:3px}
 
 .stage--lebar{max-inline-size:min(100%,760px);align-content:start;padding-block-start:clamp(72px,9vw,104px)}
 .panel--datar{transform:none;width:100%;margin-block-start:0}
@@ -41,14 +41,14 @@ $nama = $_SESSION['nama'] ?? 'Siswa';
   margin-block-end:12px;padding:8px 15px;
   border:var(--bd);border-radius:999px;background:var(--paper);
   font-family:var(--display);font-weight:700;font-size:.86rem;
-  color:var(--ink);text-decoration:none;box-shadow:2px 2px 0 var(--ink);
+  color:var(--ink);text-decoration:none;box-shadow:2px 2px 0 var(--ink-shade,var(--ink));
   touch-action:manipulation;
 }
 .kembali-inline svg{width:15px;height:15px;flex:none}
 .kembali-inline:active{transform:translate(2px,2px);box-shadow:none}
 
 .profil-inti{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}
-.pratinjau{background:var(--cream);border:var(--bd);border-radius:16px;padding:22px 16px;text-align:center;box-shadow:5px 5px 0 var(--ink)}
+.pratinjau{background:var(--cream);border:var(--bd);border-radius:16px;padding:22px 16px;text-align:center;box-shadow:5px 5px 0 var(--ink-shade,var(--ink))}
 .pratinjau svg{width:min(100%,190px);height:auto}
 .pratinjau__nama{font-family:var(--display);font-weight:800;font-size:1.2rem;margin:12px 0 2px;overflow-wrap:anywhere}
 .pratinjau__kelas{color:var(--ink-soft);font-size:.88rem;font-weight:600}
@@ -65,9 +65,9 @@ fieldset.pilih legend{font-family:var(--display);font-weight:800;font-size:1.05r
 .pilihan{position:relative;display:inline-flex;align-items:center;gap:9px;min-block-size:44px;padding:8px 14px 8px 10px;border:var(--bd);border-radius:12px;background:var(--paper);cursor:pointer;font-weight:700;font-size:.9rem;touch-action:manipulation}
 .pilihan input{position:absolute;opacity:0;inline-size:1px;block-size:1px}
 .pilihan:hover{background:var(--cream)}
-.pilihan:has(input:checked){background:var(--yellow);box-shadow:3px 3px 0 var(--ink)}
-.pilihan:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
-.titik{flex:none;width:26px;height:26px;border-radius:999px;border:2px solid var(--ink)}
+.pilihan:has(input:checked){background:var(--yellow);box-shadow:3px 3px 0 var(--ink-shade,var(--ink))}
+.pilihan:has(input:focus-visible){outline:3px solid var(--ink-line,var(--ink));outline-offset:2px}
+.titik{flex:none;width:26px;height:26px;border-radius:999px;border:2px solid var(--ink-line,var(--ink))}
 .mini{flex:none;width:44px;line-height:0}
 .mini svg{width:100%;height:auto}
 
@@ -76,7 +76,7 @@ fieldset.pilih legend{font-family:var(--display);font-weight:800;font-size:1.05r
   flex:none;display:inline-flex;align-items:center;gap:8px;
   font-family:var(--display);font-weight:800;font-size:1rem;
   background:var(--paper);border:var(--bd);border-radius:999px;padding:8px 16px;white-space:nowrap;
-  box-shadow:3px 3px 0 var(--ink);font-variant-numeric:tabular-nums;
+  box-shadow:3px 3px 0 var(--ink-shade,var(--ink));font-variant-numeric:tabular-nums;
 }
 
 .chip-koin span[aria-hidden="true"]{color:#B8860B;font-size:1.1em;line-height:1}
@@ -96,7 +96,7 @@ fieldset.pilih legend{font-family:var(--display);font-weight:800;font-size:1.05r
 .progres__sub{margin:6px 0 0;color:var(--ink-soft);font-size:.92rem}
 .progres__isi{
   background:var(--paper);border:var(--bd);border-radius:16px;
-  padding:16px 12px 10px;box-shadow:5px 5px 0 var(--ink);
+  padding:16px 12px 10px;box-shadow:5px 5px 0 var(--ink-shade,var(--ink));
   overflow-x:auto;
 }
 .progres__isi svg{display:block;min-width:0;width:auto;max-width:none;height:auto}
@@ -107,7 +107,7 @@ fieldset.pilih legend{font-family:var(--display);font-weight:800;font-size:1.05r
 }
 .progres-legenda{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:12px;padding:0 4px 6px}
 .progres-legenda span{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;color:var(--ink-soft)}
-.progres-legenda i{width:11px;height:11px;border-radius:4px;border:1.5px solid var(--ink)}
+.progres-legenda i{width:11px;height:11px;border-radius:4px;border:1.5px solid var(--ink-line,var(--ink))}
 .progres-titik{stroke:var(--ink);stroke-width:2}
 .progres-label{font-family:var(--ui);font-size:11px;font-weight:700;fill:var(--ink-soft)}
 .progres-skor{font-family:var(--display);font-size:12px;font-weight:800;fill:var(--ink)}
@@ -129,10 +129,10 @@ fieldset.pilih legend{font-family:var(--display);font-weight:800;font-size:1.05r
   min-block-size:44px;padding:0 20px;border:var(--bd);border-radius:12px;
   font-family:var(--display);font-weight:700;font-size:.9rem;white-space:nowrap;
   background:var(--yellow);color:var(--ink);cursor:pointer;touch-action:manipulation;
-  box-shadow:3px 3px 0 var(--ink);
+  box-shadow:3px 3px 0 var(--ink-shade,var(--ink));
 }
 .toko-beli:active{transform:translate(2px,2px);box-shadow:none}
-.toko-beli:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.toko-beli:focus-visible{outline:3px solid var(--ink-line,var(--ink));outline-offset:2px}
 
 .keamanan{margin-top:26px}
 .keamanan__kepala{margin-bottom:14px}
@@ -140,7 +140,7 @@ fieldset.pilih legend{font-family:var(--display);font-weight:800;font-size:1.05r
 .keamanan__sub{margin:6px 0 0;color:var(--ink-soft);font-size:.92rem}
 .keamanan__form{
   background:var(--paper);border:var(--bd);border-radius:16px;
-  padding:20px 18px 6px;box-shadow:5px 5px 0 var(--ink);
+  padding:20px 18px 6px;box-shadow:5px 5px 0 var(--ink-shade,var(--ink));
 }
 .keamanan__form .field:last-of-type{margin-block-end:14px}
 .keamanan__form .aksi{margin-top:0;margin-block-end:20px}
@@ -156,9 +156,9 @@ fieldset.pilih legend{font-family:var(--display);font-weight:800;font-size:1.05r
   background:var(--solid-bg,#161616);color:var(--on-solid,var(--yellow));
   cursor:pointer;touch-action:manipulation;white-space:nowrap;text-decoration:none;
 }
-.btn--kuning{background:var(--yellow);color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.btn--kuning{background:var(--yellow);color:var(--ink);box-shadow:5px 5px 0 var(--ink-shade,var(--ink))}
 .btn:active{transform:translate(2px,2px);box-shadow:none}
-.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn:focus-visible{outline:3px solid var(--ink-line,var(--ink));outline-offset:3px}
 
 @media (max-width:640px){
   .profil-inti{grid-template-columns:1fr}
@@ -171,10 +171,10 @@ fieldset.pilih legend{font-family:var(--display);font-weight:800;font-size:1.05r
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="manifest.json">
 <script src="assets/js/tema.js?v=2"></script>
-<link rel="stylesheet" href="assets/css/tema.css">
-<link rel="stylesheet" href="assets/css/quiziz.css?v=12">
+<link rel="stylesheet" href="assets/css/tema.css?v=6">
+<link rel="stylesheet" href="assets/css/quiziz.css?v=13">
 <link rel="stylesheet" href="assets/css/tema-natural.css?v=14">
-<link rel="stylesheet" href="assets/css/tema-gelap.css?v=19">
+<link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 </head>
 <body>
 

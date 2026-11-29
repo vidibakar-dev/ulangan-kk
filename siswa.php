@@ -96,14 +96,14 @@ foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
 <title>Ulangan Aktif &middot; Ujianku</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="login.css?v=4">
+<link rel="stylesheet" href="login.css?v=5">
 <style>
 .lewati{
   position:absolute;inset-block-start:-64px;inset-inline-start:16px;z-index:40;
   background:var(--solid-bg,#161616);color:var(--on-solid,var(--yellow));font-family:var(--display);font-weight:700;font-size:.9rem;
   padding:11px 17px;border:var(--bd);border-radius:10px;text-decoration:none;
 }
-.lewati:focus-visible{inset-block-start:12px;outline:3px solid var(--ink);outline-offset:3px}
+.lewati:focus-visible{inset-block-start:12px;outline:3px solid var(--ink-line,var(--ink));outline-offset:3px}
 
 .stage--lebar{max-inline-size:min(100%,760px);align-content:start;padding-block-start:clamp(72px,9vw,104px)}
 .panel--datar{transform:none;width:100%;margin-block-start:0}
@@ -111,13 +111,13 @@ foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
 
 .kepala{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-block-end:28px}
 .kepala__aksi{display:flex;align-items:center;gap:10px;flex:none;flex-wrap:wrap;justify-content:flex-end}
-.btn--profil{min-block-size:38px;padding:0 16px;font-size:.82rem;box-shadow:3px 3px 0 var(--ink)}
+.btn--profil{min-block-size:38px;padding:0 16px;font-size:.82rem;box-shadow:3px 3px 0 var(--ink-shade,var(--ink))}
 .kepala__nama{font-family:var(--display);font-weight:800;font-size:clamp(1.75rem,4.5vw,2.3rem);line-height:1.02;letter-spacing:-.03em;margin:0;text-wrap:balance}
 .kepala__sub{margin:9px 0 0;color:var(--ink-soft);font-size:.95rem;line-height:1.5;max-width:46ch;text-wrap:pretty}
 .chip-kelas{
   flex:none;font-family:var(--display);font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
   background:var(--yellow);border:var(--bd);border-radius:999px;padding:8px 15px;white-space:nowrap;
-  box-shadow:3px 3px 0 var(--ink);
+  box-shadow:3px 3px 0 var(--ink-shade,var(--ink));
 }
 
 .bagian__kepala{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-block-end:14px}
@@ -125,7 +125,7 @@ foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
 .bagian__jumlah{
   font-family:var(--display);font-weight:700;font-size:.8rem;line-height:1;
   background:var(--yellow);border:var(--bd);border-radius:999px;padding:7px 13px;
-  box-shadow:3px 3px 0 var(--ink);font-variant-numeric:tabular-nums;
+  box-shadow:3px 3px 0 var(--ink-shade,var(--ink));font-variant-numeric:tabular-nums;
 }
 
 .daftar{list-style:none;margin:0;padding:0;display:grid;gap:13px}
@@ -133,7 +133,7 @@ foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
   display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
   border:var(--bd);border-radius:14px;padding:17px 19px;background:var(--cream);
 }
-.kartu--aktif{background:var(--paper);box-shadow:5px 5px 0 var(--ink)}
+.kartu--aktif{background:var(--paper);box-shadow:5px 5px 0 var(--ink-shade,var(--ink))}
 .kartu__teks{flex:1 1 230px;min-inline-size:0}
 .kartu__nama{
   font-family:var(--display);font-weight:700;font-size:1.05rem;line-height:1.3;letter-spacing:-.015em;
@@ -147,15 +147,15 @@ foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
 .chip-status{
   display:inline-flex;align-items:center;
   font-family:var(--display);font-weight:700;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;
-  border:2px solid var(--ink);border-radius:999px;padding:4px 10px;white-space:nowrap;
+  border:2px solid var(--ink-line,var(--ink));border-radius:999px;padding:4px 10px;white-space:nowrap;
 }
 .chip-status--siap{background:var(--yellow);color:var(--ink)}
 .chip-status--selesai{background:var(--green-bg);border-color:var(--green);color:#0F5A32}
 .chip-game{
   display:inline-flex;align-items:center;
   font-family:var(--display);font-weight:700;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;
-  border:2px solid var(--ink);border-radius:999px;padding:3px 9px;white-space:nowrap;
-  background:var(--paper);color:var(--ink);box-shadow:2px 2px 0 var(--ink);
+  border:2px solid var(--ink-line,var(--ink));border-radius:999px;padding:3px 9px;white-space:nowrap;
+  background:var(--paper);color:var(--ink);box-shadow:2px 2px 0 var(--ink-shade,var(--ink));
 }
 
 .btn{
@@ -167,9 +167,9 @@ foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
   text-decoration:none;cursor:pointer;touch-action:manipulation;white-space:nowrap;
   transition:translate .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s ease;
 }
-.btn:hover{translate:-2px -2px;box-shadow:6px 6px 0 var(--ink)}
+.btn:hover{translate:-2px -2px;box-shadow:6px 6px 0 var(--ink-shade,var(--ink))}
 .btn:active{translate:0 0;box-shadow:none}
-.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn:focus-visible{outline:3px solid var(--ink-line,var(--ink));outline-offset:3px}
 
 .skor{display:flex;align-items:baseline;gap:9px;justify-content:flex-end;margin:0;white-space:nowrap}
 .skor__label{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
@@ -182,7 +182,7 @@ foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
 .kartu__latihan{display:flex;flex-direction:column;align-items:flex-end;gap:7px;min-inline-size:0}
 .btn--latihan{
   min-block-size:40px;padding:0 16px;font-size:.85rem;
-  background:var(--paper);color:var(--ink);box-shadow:3px 3px 0 var(--ink);
+  background:var(--paper);color:var(--ink);box-shadow:3px 3px 0 var(--ink-shade,var(--ink));
 }
 .kartu__hint{
   font-size:.75rem;font-weight:600;line-height:1.35;color:var(--ink-soft);
@@ -234,7 +234,7 @@ foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
   font-family:var(--display);font-weight:800;font-size:1.15rem;letter-spacing:.14em;
 }
 .input-kode::placeholder{font-family:var(--ui);font-weight:600;font-size:.85rem;letter-spacing:0;color:var(--ink-soft)}
-.input-kode:focus{outline:3px solid var(--ink);outline-offset:2px}
+.input-kode:focus{outline:3px solid var(--ink-line,var(--ink));outline-offset:2px}
 .btn--kode{min-block-size:44px;padding:0 22px}
 .pesan-kode{
   flex:1 1 100%;margin:0;font-size:.88rem;font-weight:600;line-height:1.45;
@@ -259,10 +259,10 @@ foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="manifest.json">
 <script src="assets/js/tema.js?v=2"></script>
-<link rel="stylesheet" href="assets/css/tema.css">
-<link rel="stylesheet" href="assets/css/quiziz.css?v=12">
+<link rel="stylesheet" href="assets/css/tema.css?v=6">
+<link rel="stylesheet" href="assets/css/quiziz.css?v=13">
 <link rel="stylesheet" href="assets/css/tema-natural.css?v=14">
-<link rel="stylesheet" href="assets/css/tema-gelap.css?v=19">
+<link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 </head>
 <body>
 

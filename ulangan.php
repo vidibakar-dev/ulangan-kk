@@ -602,16 +602,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="assets/css/notifikasi.css">
-  <link id="gm-css" rel="stylesheet" href="assets/css/game.css">
+  <link rel="stylesheet" href="assets/css/notifikasi.css?v=2">
+  <link id="gm-css" rel="stylesheet" href="assets/css/game.css?v=2">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="manifest.json">
 <script src="assets/js/tema.js?v=2"></script>
-<link rel="stylesheet" href="assets/css/tema.css">
-<link rel="stylesheet" href="assets/css/quiziz.css?v=12">
+<link rel="stylesheet" href="assets/css/tema.css?v=6">
+<link rel="stylesheet" href="assets/css/quiziz.css?v=13">
 <link rel="stylesheet" href="assets/css/tema-natural.css?v=14">
-<link rel="stylesheet" href="assets/css/tema-gelap.css?v=19">
+<link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 </head>
 
 <body>

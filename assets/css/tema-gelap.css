@@ -47,6 +47,16 @@ html[data-tema="gelap"]{
   --ink-2:#AFB7C6;
   --ink-3:#78818F;
 
+  /* WARNA GARIS & BAYANGAN — dipisah dari --ink.
+     Di tema terang, --ink dipakai untuk teks SEKALIGUS garis tebal.
+     Di tema gelap --ink jadi hampir putih, jadi kalau garis masih pakai
+     --ink semua border/bayangan berubah putih (bug "kotak putih").
+     Semua halaman sekarang menulis var(--ink-line,var(--ink)) untuk garis
+     dan var(--ink-shade,var(--ink)) untuk bayangan; di sini diarahkan ke
+     warna garis tipis versi gelap. */
+  --ink-line:rgba(255,255,255,.18);
+  --ink-shade:rgba(0,0,0,.6);
+
   /* permukaan */
   --paper:#171B23;
   --paper-2:#1E232D;
@@ -901,3 +911,98 @@ html[data-tema="gelap"] body .info-box{
 }
 html[data-tema="gelap"] body .info-box :is(h1,h2,p){ color:var(--ink) !important }
 html[data-tema="gelap"] body .subtitle{ color:var(--ink-2) !important }
+
+/* ============================================================
+   ---------- 13. permukaan yang cuma muncul saat dipakai ----------
+   Skeleton "memuat", kartu & modal notifikasi, lapisan anti-curang,
+   dan mode game. Semuanya dulu hardcode putih/krem, jadi di tema
+   gelap muncul sebagai blok terang.
+   ============================================================ */
+
+/* 13a. skeleton memuat — penyebab "baris putih" di tabel hasil */
+html[data-tema="gelap"] body .sk-blok{
+  background:linear-gradient(180deg,var(--paper-3),var(--paper-2)) !important;
+  border:1px solid var(--line) !important;
+  border-radius:14px !important;
+}
+html[data-tema="gelap"] body .sk-blok::after{
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent) !important;
+}
+
+/* 13b. notifikasi (notifikasi.css) — kartu, ikon, tombol, modal */
+html[data-tema="gelap"] body .nt-kartu{
+  background:linear-gradient(180deg,var(--paper-2),var(--paper)) !important;
+  color:var(--ink) !important;
+  border:1px solid var(--line) !important;
+  box-shadow:0 4px 0 rgba(0,0,0,.6), 0 24px 48px -28px #000 !important;
+}
+html[data-tema="gelap"] body .nt-tutup{ color:var(--ink-2) !important }
+html[data-tema="gelap"] body .nt-tutup:hover{ background:var(--paper-3) !important; color:var(--ink) !important }
+html[data-tema="gelap"] body .nt-tutup:focus-visible{ outline:3px solid var(--y) !important; outline-offset:2px !important }
+html[data-tema="gelap"] body .nt-ikon{ border-color:var(--line) !important }
+html[data-tema="gelap"] body .nt-sukses .nt-ikon{ background:var(--green-soft) !important; color:var(--green) !important }
+html[data-tema="gelap"] body .nt-gagal .nt-ikon{ background:var(--rose-soft) !important; color:var(--rose) !important }
+html[data-tema="gelap"] body .nt-peringatan .nt-ikon{ background:var(--y-soft) !important; color:var(--y) !important }
+html[data-tema="gelap"] body .nt-info .nt-ikon{ background:var(--y) !important; color:#161616 !important }
+html[data-tema="gelap"] body .nt-modal-lapis{ background:rgba(0,0,0,.6) !important }
+html[data-tema="gelap"] body .nt-modal{
+  background:linear-gradient(180deg,var(--paper-2),var(--paper)) !important;
+  color:var(--ink) !important;
+  border:1px solid var(--line) !important;
+  box-shadow:0 6px 0 rgba(0,0,0,.6), 0 40px 70px -36px #000 !important;
+}
+html[data-tema="gelap"] body .nt-modal-pesan{ color:var(--ink-2) !important }
+html[data-tema="gelap"] body .nt-modal-btn{
+  background:var(--paper-3) !important; color:var(--ink) !important;
+  border:1px solid var(--line) !important;
+  box-shadow:0 3px 0 rgba(0,0,0,.55) !important;
+}
+html[data-tema="gelap"] body .nt-modal-btn--ya{
+  background:linear-gradient(180deg,#FFE45C,var(--y) 58%,#EFC000) !important;
+  color:#161616 !important; border-color:transparent !important;
+}
+
+/* 13c. lapisan anti-curang (disuntik anti-curang.js saat ujian) */
+html[data-tema="gelap"] body #ac-tutup{ background:var(--bg) !important }
+html[data-tema="gelap"] body #ac-modal .ac-kartu{
+  background:linear-gradient(180deg,var(--paper-2),var(--paper)) !important;
+  border:1px solid var(--line) !important;
+  box-shadow:0 6px 0 rgba(0,0,0,.6), 0 40px 70px -36px #000 !important;
+}
+html[data-tema="gelap"] body #ac-modal h3{ color:var(--ink) !important }
+html[data-tema="gelap"] body #ac-modal .ac-jenis{ color:var(--rose) !important }
+html[data-tema="gelap"] body #ac-modal .ac-pesan{ color:var(--ink-2) !important }
+html[data-tema="gelap"] body #ac-modal .ac-nomor{
+  background:var(--y) !important; color:#161616 !important; border-color:rgba(0,0,0,.5) !important;
+}
+html[data-tema="gelap"] body #ac-modal .ac-ok{
+  background:linear-gradient(180deg,#FFE45C,var(--y) 58%,#EFC000) !important;
+  color:#161616 !important; border-color:transparent !important;
+}
+html[data-tema="gelap"] body #ac-berhenti{ background:#080A0E !important }
+html[data-tema="gelap"] body #ac-badge{ background:#0A0C10 !important }
+
+/* 13d. mode game (game.css) — punya palet sendiri yang serba terang.
+   Token-nya diarahkan ke versi gelap; garis/bayangan sudah dipisah
+   ke --gm-ink-line/--gm-ink-shade di game.css. */
+html[data-tema="gelap"]{
+  --gm-paper:#1A1F28;
+  --gm-cream:#242A35;
+  --gm-ink:#ECEEF4;
+  --gm-ink-line:rgba(255,255,255,.18);
+  --gm-ink-shade:rgba(0,0,0,.6);
+  --gm-ink-solid:#0A0C10;
+  --gm-green:#4ADE80;
+  --gm-green-bg:#16291F;
+  --gm-red:#FB7185;
+  --gm-red-bg:#331D22;
+}
+html[data-tema="gelap"] body #areaGame{ color:var(--ink) }
+/* semua yang berlatar kuning/oranye: teksnya wajib gelap, bukan putih */
+html[data-tema="gelap"] body :is(.gm-pill--poin,.gm-pill--streak,.gm-waktu-isi,
+ .gm-jawab:hover,.gm-jawab.gm-dipilih,.gm-jawab-kirim,.gm-huruf,.gm-power-btn:hover,
+ .gm-power-btn.gm-aktif,.gm-umpan-ganda,.gm-rank,.gm-mulai-chip,.gm-aturan-ikon--api,
+ .gm-mulai-btn,.gm-juara--saya .gm-juara-nama){ color:#161616 !important }
+html[data-tema="gelap"] body .gm-juara--saya .gm-juara-nama{
+  background:var(--y) !important; border-color:rgba(0,0,0,.5) !important;
+}

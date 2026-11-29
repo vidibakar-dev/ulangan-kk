@@ -95,7 +95,7 @@
 
             font-size: 32px;
 
-            box-shadow: 5px 5px 0 var(--ink);
+            box-shadow: 5px 5px 0 var(--ink-shade,var(--ink));
         }
 
         .icon svg {
@@ -167,7 +167,7 @@
             border: var(--bd);
             border-radius: 12px;
 
-            box-shadow: 5px 5px 0 var(--ink);
+            box-shadow: 5px 5px 0 var(--ink-shade,var(--ink));
 
             text-decoration: none;
 
@@ -182,7 +182,7 @@
 
             transform: translate(3px, 3px);
 
-            box-shadow: 2px 2px 0 var(--ink);
+            box-shadow: 2px 2px 0 var(--ink-shade,var(--ink));
         }
 
         .footer-text {
@@ -198,10 +198,10 @@
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="manifest.json">
 <script src="assets/js/tema.js?v=2"></script>
-<link rel="stylesheet" href="assets/css/tema.css">
-<link rel="stylesheet" href="assets/css/quiziz.css?v=12">
+<link rel="stylesheet" href="assets/css/tema.css?v=6">
+<link rel="stylesheet" href="assets/css/quiziz.css?v=13">
 <link rel="stylesheet" href="assets/css/tema-natural.css?v=14">
-<link rel="stylesheet" href="assets/css/tema-gelap.css?v=19">
+<link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 </head>
 
 <body>

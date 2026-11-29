@@ -32,7 +32,7 @@
   display:inline-flex;
   align-items:center;
   gap:7px;
-  border:2px solid var(--gm-ink);
+  border:2px solid var(--gm-ink-line,var(--gm-ink));
   border-radius:999px;
   padding:8px 14px;
   font-weight:bold;
@@ -42,12 +42,12 @@
 
 .gm-pill--poin{background:var(--gm-yellow)}
 .gm-pill--streak{background:#FF9F43}
-.gm-pill--ganda{background:var(--gm-ink);color:var(--gm-yellow)}
+.gm-pill--ganda{background:var(--gm-ink-solid,#111);color:var(--gm-yellow)}
 .gm-pill b{font-variant-numeric:tabular-nums}
 
 .gm-suara{
   margin-left:auto;
-  border:2px solid var(--gm-ink);
+  border:2px solid var(--gm-ink-line,var(--gm-ink));
   border-radius:10px;
   background:var(--gm-paper);
   padding:8px 12px;
@@ -68,7 +68,7 @@
 .gm-waktu-track{
   flex:1;
   height:16px;
-  border:2px solid var(--gm-ink);
+  border:2px solid var(--gm-ink-line,var(--gm-ink));
   border-radius:999px;
   background:var(--gm-paper);
   overflow:hidden;
@@ -94,9 +94,9 @@
 
 .gm-kartu{
   background:var(--gm-paper);
-  border:2px solid var(--gm-ink);
+  border:2px solid var(--gm-ink-line,var(--gm-ink));
   border-radius:15px;
-  box-shadow:7px 7px 0 var(--gm-ink);
+  box-shadow:7px 7px 0 var(--gm-ink-shade,var(--gm-ink));
   padding:26px;
 }
 
@@ -117,7 +117,7 @@
 .gm-foto{
   display:block;
   max-width:min(520px,100%);
-  border:2px solid var(--gm-ink);
+  border:2px solid var(--gm-ink-line,var(--gm-ink));
   border-radius:12px;
   margin:0 0 18px;
 }
@@ -133,7 +133,7 @@
   align-items:center;
   gap:12px;
   text-align:left;
-  border:2px solid var(--gm-ink);
+  border:2px solid var(--gm-ink-line,var(--gm-ink));
   border-radius:12px;
   background:var(--gm-paper);
   padding:15px 16px;
@@ -147,7 +147,7 @@
 .gm-jawab:hover:not(:disabled){
   background:var(--gm-yellow);
   transform:translate(-2px,-2px);
-  box-shadow:5px 5px 0 var(--gm-ink);
+  box-shadow:5px 5px 0 var(--gm-ink-shade,var(--gm-ink));
 }
 
 .gm-jawab:disabled{
@@ -158,11 +158,11 @@
 
 .gm-jawab.gm-dipilih{
   background:var(--gm-yellow);
-  box-shadow:5px 5px 0 var(--gm-ink);
+  box-shadow:5px 5px 0 var(--gm-ink-shade,var(--gm-ink));
 }
 
 .gm-jawab:focus-visible,.gm-jawab-kirim:focus-visible,.gm-isian:focus-visible{
-  outline:3px solid var(--gm-ink);
+  outline:3px solid var(--gm-ink-line,var(--gm-ink));
   outline-offset:2px;
 }
 
@@ -183,7 +183,7 @@
 
 .gm-isian{
   grid-column:1/-1;
-  border:2px solid var(--gm-ink);
+  border:2px solid var(--gm-ink-line,var(--gm-ink));
   border-radius:12px;
   padding:15px 16px;
   font-size:17px;
@@ -197,7 +197,7 @@
 
 .gm-jawab-kirim{
   grid-column:1/-1;
-  border:2px solid var(--gm-ink);
+  border:2px solid var(--gm-ink-line,var(--gm-ink));
   border-radius:12px;
   background:var(--gm-yellow);
   padding:15px 16px;
@@ -207,11 +207,11 @@
   cursor:pointer;
   min-height:56px;
   touch-action:manipulation;
-  box-shadow:5px 5px 0 var(--gm-ink);
+  box-shadow:5px 5px 0 var(--gm-ink-shade,var(--gm-ink));
 }
 
 .gm-jawab-kirim:hover{background:#f0c400}
-.gm-jawab-kirim:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--gm-ink)}
+.gm-jawab-kirim:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--gm-ink-shade,var(--gm-ink))}
 
 .gm-huruf{
   flex:none;
@@ -220,7 +220,7 @@
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  border:2px solid var(--gm-ink);
+  border:2px solid var(--gm-ink-line,var(--gm-ink));
   border-radius:8px;
   background:var(--gm-yellow);
   font-size:14px;
@@ -234,7 +234,7 @@
 }
 
 .gm-power-btn{
-  border:2px solid var(--gm-ink);
+  border:2px solid var(--gm-ink-line,var(--gm-ink));
   border-radius:10px;
   background:var(--gm-paper);
   padding:10px 14px;
@@ -244,13 +244,13 @@
   font-family:var(--gm-ui);
   cursor:pointer;
   touch-action:manipulation;
-  box-shadow:3px 3px 0 var(--gm-ink);
+  box-shadow:3px 3px 0 var(--gm-ink-shade,var(--gm-ink));
 }
 
 .gm-power-btn:hover:not(:disabled){background:var(--gm-yellow)}
 .gm-power-btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
-.gm-power-btn.gm-aktif{opacity:1;background:var(--gm-yellow);box-shadow:3px 3px 0 var(--gm-ink)}
-.gm-power-btn:focus-visible{outline:3px solid var(--gm-ink);outline-offset:2px}
+.gm-power-btn.gm-aktif{opacity:1;background:var(--gm-yellow);box-shadow:3px 3px 0 var(--gm-ink-shade,var(--gm-ink))}
+.gm-power-btn:focus-visible{outline:3px solid var(--gm-ink-line,var(--gm-ink));outline-offset:2px}
 
 .gm-umpan{
   position:fixed;
@@ -337,7 +337,7 @@
   margin-top:14px;
   padding:8px 28px;
   border-radius:18px;
-  background:#fff;
+  background:var(--gm-paper);
   color:var(--gm-ink);
   font-family:var(--gm-display);
   font-size:clamp(30px,6vw,38px);
@@ -393,7 +393,7 @@
   padding:0 52px;
   border:none;
   border-radius:16px;
-  background:#fff;
+  background:var(--gm-paper);
   color:var(--gm-ink);
   font-family:var(--gm-ui);
   font-weight:800;
@@ -483,9 +483,9 @@
 
 .gm-board{
   background:var(--gm-paper);
-  border:2px solid var(--gm-ink);
+  border:2px solid var(--gm-ink-line,var(--gm-ink));
   border-radius:15px;
-  box-shadow:7px 7px 0 var(--gm-ink);
+  box-shadow:7px 7px 0 var(--gm-ink-shade,var(--gm-ink));
   padding:22px;
 }
 
@@ -504,7 +504,7 @@
 
 .gm-baris:last-child{border-bottom:none}
 
-.gm-baris.gm-saya{background:var(--gm-cream);border:2px solid var(--gm-ink);border-radius:10px}
+.gm-baris.gm-saya{background:var(--gm-cream);border:2px solid var(--gm-ink-line,var(--gm-ink));border-radius:10px}
 
 .gm-rank{
   flex:none;
@@ -513,7 +513,7 @@
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  border:2px solid var(--gm-ink);
+  border:2px solid var(--gm-ink-line,var(--gm-ink));
   border-radius:999px;
   background:var(--gm-yellow);
   font-weight:bold;
@@ -531,16 +531,16 @@
   display:grid;
   grid-template-columns:minmax(0,5fr) minmax(0,7fr);
   background:var(--gm-paper);
-  border:2px solid var(--gm-ink);
+  border:2px solid var(--gm-ink-line,var(--gm-ink));
   border-radius:15px;
-  box-shadow:7px 7px 0 var(--gm-ink);
+  box-shadow:7px 7px 0 var(--gm-ink-shade,var(--gm-ink));
   overflow:hidden;
   text-align:left;
 }
 
 .gm-mulai-kiri{
   position:relative;
-  background:var(--gm-ink);
+  background:var(--gm-ink-solid,#111);
   color:#fff;
   padding:30px 26px;
   display:flex;
@@ -557,7 +557,7 @@
   left:0;
   right:0;
   height:12px;
-  background-color:var(--gm-ink);
+  background-color:var(--gm-ink-solid,#111);
   background-image:
     linear-gradient(45deg,#FFD60A 25%,transparent 25%,transparent 75%,#FFD60A 75%),
     linear-gradient(45deg,#FFD60A 25%,transparent 25%,transparent 75%,#FFD60A 75%);
@@ -656,7 +656,7 @@
   height:36px;
   display:grid;
   place-items:center;
-  background:var(--gm-ink);
+  background:var(--gm-ink-solid,#111);
   border-radius:9px;
   color:var(--gm-yellow);
 }
@@ -673,7 +673,7 @@
   align-items:center;
   justify-content:center;
   gap:9px;
-  border:2px solid var(--gm-ink);
+  border:2px solid var(--gm-ink-line,var(--gm-ink));
   border-radius:12px;
   background:var(--gm-yellow);
   color:var(--gm-ink);
@@ -681,13 +681,13 @@
   font-size:18px;
   font-weight:900;
   cursor:pointer;
-  box-shadow:5px 5px 0 var(--gm-ink);
+  box-shadow:5px 5px 0 var(--gm-ink-shade,var(--gm-ink));
 }
 
 .gm-mulai-main{width:19px;height:19px;flex-shrink:0}
 
-.gm-mulai-btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--gm-ink)}
-.gm-mulai-btn:focus-visible{outline:3px solid var(--gm-ink);outline-offset:3px}
+.gm-mulai-btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--gm-ink-shade,var(--gm-ink))}
+.gm-mulai-btn:focus-visible{outline:3px solid var(--gm-ink-line,var(--gm-ink));outline-offset:3px}
 
 .gm-hitung{
   grid-column:1/-1;
@@ -699,9 +699,9 @@
 
 .gm-rangkum{
   background:var(--gm-paper);
-  border:2px solid var(--gm-ink);
+  border:2px solid var(--gm-ink-line,var(--gm-ink));
   border-radius:15px;
-  box-shadow:7px 7px 0 var(--gm-ink);
+  box-shadow:7px 7px 0 var(--gm-ink-shade,var(--gm-ink));
   padding:34px 26px;
   text-align:center;
 }
@@ -717,7 +717,7 @@
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  border:2px solid var(--gm-ink);
+  border:2px solid var(--gm-ink-line,var(--gm-ink));
   border-radius:12px;
   background:var(--gm-paper);
   color:var(--gm-ink);
@@ -727,19 +727,19 @@
   font-family:var(--gm-ui);
   cursor:pointer;
   touch-action:manipulation;
-  box-shadow:5px 5px 0 var(--gm-ink);
+  box-shadow:5px 5px 0 var(--gm-ink-shade,var(--gm-ink));
 }
 
 .gm-rangkum-btn:hover{background:var(--gm-cream)}
 .gm-rangkum-btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
-.gm-rangkum-btn:focus-visible{outline:3px solid var(--gm-ink);outline-offset:3px}
+.gm-rangkum-btn:focus-visible{outline:3px solid var(--gm-ink-line,var(--gm-ink));outline-offset:3px}
 
 /* podium juara akhir */
 .gm-podium{
   background:var(--gm-paper);
-  border:2px solid var(--gm-ink);
+  border:2px solid var(--gm-ink-line,var(--gm-ink));
   border-radius:15px;
-  box-shadow:7px 7px 0 var(--gm-ink);
+  box-shadow:7px 7px 0 var(--gm-ink-shade,var(--gm-ink));
   padding:26px 18px 0;
   text-align:center;
   margin-bottom:18px;
@@ -751,7 +751,7 @@
   display:flex;flex-direction:column;align-items:center;gap:2px;
   flex:1;min-width:0;max-width:150px;
 }
-.gm-juara--saya .gm-juara-nama{background:#FFE98A;border:2px solid var(--gm-ink);border-radius:8px}
+.gm-juara--saya .gm-juara-nama{background:#FFE98A;border:2px solid var(--gm-ink-line,var(--gm-ink));border-radius:8px}
 .gm-medali{line-height:0;margin-bottom:2px}
 .gm-medali-svg{width:28px;height:40px}
 .gm-juara--1 .gm-medali-svg{width:34px;height:48px}
@@ -764,7 +764,7 @@
 }
 .gm-juara-poin{font-weight:800;font-size:12px;color:#555;margin-bottom:8px}
 .gm-juara-bangku{
-  width:100%;border:2px solid var(--gm-ink);border-bottom:0;
+  width:100%;border:2px solid var(--gm-ink-line,var(--gm-ink));border-bottom:0;
   border-radius:10px 10px 0 0;
   font-weight:900;font-size:26px;color:var(--gm-ink);
   display:flex;align-items:flex-end;justify-content:center;
@@ -782,7 +782,7 @@
   .gm-mulai-kiri{padding:26px 22px}
   .gm-ghost{display:none}
   .gm-hitung{padding:44px 16px;font-size:72px}
-  .gm-podium{padding:20px 10px 0;border-radius:13px;box-shadow:5px 5px 0 var(--gm-ink)}
+  .gm-podium{padding:20px 10px 0;border-radius:13px;box-shadow:5px 5px 0 var(--gm-ink-shade,var(--gm-ink))}
   .gm-podium-judul{font-size:18px}
   .gm-juara-nama{font-size:12px}
   .gm-juara-poin{font-size:11px}

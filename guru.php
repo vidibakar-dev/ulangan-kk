@@ -46,7 +46,7 @@ $hitung_kelas = array_slice($hitung_kelas, 0, 4, true);
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<link rel="stylesheet" href="assets/css/notifikasi.css">
+<link rel="stylesheet" href="assets/css/notifikasi.css?v=2">
 <style>
 html, body {
     margin: 0;
@@ -95,14 +95,14 @@ html, body {
   padding-block-end:3px;transition:background-size .28s ease;
 }
 .nav a:hover,.nav a:focus-visible{background-size:100% 2px;}
-.nav a:focus-visible{outline:3px solid var(--ink);outline-offset:4px;}
+.nav a:focus-visible{outline:3px solid var(--ink-line,var(--ink));outline-offset:4px;}
 .nav a.nav--keluar{
   border:var(--bd);border-radius:999px;
   padding:8px 18px;background:var(--paper);
-  box-shadow:2px 2px 0 var(--ink);
+  box-shadow:2px 2px 0 var(--ink-shade,var(--ink));
   transition:transform .15s ease, box-shadow .15s ease;
 }
-.nav a.nav--keluar:hover{background:var(--paper);transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink);}
+.nav a.nav--keluar:hover{background:var(--paper);transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink-shade,var(--ink));}
 .nav a.nav--keluar:active{transform:none;box-shadow:none;}
 .entry{display:flex;align-items:center;gap:16px;}
 .entry__link{color:var(--ink);text-decoration:none;font-weight:600;font-size:.93rem;}
@@ -382,11 +382,11 @@ html, body {
     transition: .2s ease;
 }
 .feature-card a:hover {
-    border-color: var(--ink);
+    border-color: var(--ink-line,var(--ink));
     transform: translateX(4px);
 }
 .feature-card a:focus-visible {
-    outline: 3px solid var(--ink);
+    outline: 3px solid var(--ink-line,var(--ink));
     outline-offset: 4px;
 }
 @media (max-width: 900px) {
@@ -518,7 +518,7 @@ html, body {
     transition: border-color .15s ease;
 }
 .akun-field input:focus-visible {
-    outline: 3px solid var(--ink);
+    outline: 3px solid var(--ink-line,var(--ink));
     outline-offset: 3px;
 }
 .akun-field input[aria-invalid="true"] {
@@ -583,7 +583,7 @@ html, body {
     box-shadow: none;
 }
 .btn--utama:focus-visible {
-    outline: 3px solid var(--ink);
+    outline: 3px solid var(--ink-line,var(--ink));
     outline-offset: 4px;
 }
 .btn--garis {
@@ -597,7 +597,7 @@ html, body {
     box-shadow: 2px 2px 0 var(--line);
 }
 .btn--garis:focus-visible {
-    outline: 3px solid var(--ink);
+    outline: 3px solid var(--ink-line,var(--ink));
     outline-offset: 4px;
 }
 .akun-backup {
@@ -707,10 +707,10 @@ html, body {
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="manifest.json">
 <script src="assets/js/tema.js?v=2"></script>
-<link rel="stylesheet" href="assets/css/tema.css">
-<link rel="stylesheet" href="assets/css/quiziz.css?v=12">
+<link rel="stylesheet" href="assets/css/tema.css?v=6">
+<link rel="stylesheet" href="assets/css/quiziz.css?v=13">
 <link rel="stylesheet" href="assets/css/tema-natural.css?v=14">
-<link rel="stylesheet" href="assets/css/tema-gelap.css?v=19">
+<link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 </head>
 
 <body>

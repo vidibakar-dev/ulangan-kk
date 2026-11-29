@@ -249,7 +249,7 @@ $gtop_sorot = 'soal';
     cursor: pointer;
 }
 .salin-field select:focus-visible {
-    outline: 3px solid var(--ink);
+    outline: 3px solid var(--ink-line,var(--ink));
     outline-offset: 3px;
 }
 .salin-tujuan {
@@ -295,7 +295,7 @@ $gtop_sorot = 'soal';
     box-shadow: 1px 1px 0 var(--line);
 }
 .salin-tombol-kecil:focus-visible {
-    outline: 3px solid var(--ink);
+    outline: 3px solid var(--ink-line,var(--ink));
     outline-offset: 3px;
 }
 .salin-daftar {
@@ -324,7 +324,7 @@ $gtop_sorot = 'soal';
     border-color: var(--line);
 }
 .salin-item:focus-within {
-    outline: 3px solid var(--ink);
+    outline: 3px solid var(--ink-line,var(--ink));
     outline-offset: 2px;
 }
 .salin-item input[type="checkbox"] {
@@ -391,7 +391,7 @@ $gtop_sorot = 'soal';
     box-shadow: 2px 2px 0 var(--line);
 }
 .panel-salin-aksi button:focus-visible {
-    outline: 3px solid var(--ink);
+    outline: 3px solid var(--ink-line,var(--ink));
     outline-offset: 3px;
 }
 .panel-salin-aksi button:disabled {
@@ -695,18 +695,18 @@ $gtop_sorot = 'soal';
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Susun Soal · Ujianku</title>
-    <link rel="stylesheet" href="assets/css/notifikasi.css">
-    <link rel="stylesheet" href="assets/css/skeleton.css">
+    <link rel="stylesheet" href="assets/css/notifikasi.css?v=2">
+    <link rel="stylesheet" href="assets/css/skeleton.css?v=2">
     <link rel="stylesheet" href="assets/css/topbar-guru.css">
     <style>.susun-soal{padding-top:28px;min-height:calc(100dvh - 60px);box-sizing:border-box}</style>
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="manifest.json">
 <script src="assets/js/tema.js?v=2"></script>
-<link rel="stylesheet" href="assets/css/tema.css">
-<link rel="stylesheet" href="assets/css/quiziz.css?v=12">
+<link rel="stylesheet" href="assets/css/tema.css?v=6">
+<link rel="stylesheet" href="assets/css/quiziz.css?v=13">
 <link rel="stylesheet" href="assets/css/tema-natural.css?v=14">
-<link rel="stylesheet" href="assets/css/tema-gelap.css?v=19">
+<link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 </head>
 <body>
     <?php include __DIR__ . '/topbar-guru.php'; ?>

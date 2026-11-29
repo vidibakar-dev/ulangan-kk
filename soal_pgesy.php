@@ -547,14 +547,14 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tambah Soal · Ujianku</title>
-    <link rel="stylesheet" href="assets/css/notifikasi.css">
+    <link rel="stylesheet" href="assets/css/notifikasi.css?v=2">
     <link rel="stylesheet" href="assets/css/topbar-guru.css">
     <style>.form-soal{padding-top:28px;min-height:calc(100dvh - 60px);box-sizing:border-box}</style>
 <script src="assets/js/tema.js?v=2"></script>
-<link rel="stylesheet" href="assets/css/tema.css">
-<link rel="stylesheet" href="assets/css/quiziz.css?v=12">
+<link rel="stylesheet" href="assets/css/tema.css?v=6">
+<link rel="stylesheet" href="assets/css/quiziz.css?v=13">
 <link rel="stylesheet" href="assets/css/tema-natural.css?v=14">
-<link rel="stylesheet" href="assets/css/tema-gelap.css?v=19">
+<link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 </head>
 <body>
   <?php $gtop_sorot = 'soal'; include __DIR__ . '/topbar-guru.php'; ?>
