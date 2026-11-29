@@ -75,8 +75,6 @@ $lama = $daftar | Where-Object { $_.service.name -eq $Nama } | Select-Object -Fi
 if ($lama) {
   $svcId = $lama.service.id
   Write-Host "Service '$Nama' sudah ada ($svcId) -> update env var + redeploy."
-  Panggil PUT "/services/$svcId" @{ serviceDetails = @{ env = 'docker'; plan = $Plan; region = $Region
-      healthCheckPath = $HealthCheck; envSpecificDetails = @{ dockerfilePath = './Dockerfile' } } } | Out-Null
 } else {
   Write-Host "Bikin service baru '$Nama'..."
   $body = @{

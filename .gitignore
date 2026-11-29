@@ -2,6 +2,10 @@
 node_modules/
 config.php
 
+# skrip bantu & tangkapan layar audit (alat kerja, bukan bagian aplikasi)
+_dev/
+audit*/
+
 # rahasia & catatan lokal, jangan ikut repo
 .secrets/
 .render-api-key

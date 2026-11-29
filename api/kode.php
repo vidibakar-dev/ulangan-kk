@@ -2,7 +2,7 @@
 // api/kode.php: cek PIN ruang kelas (dipakai form siswa "Masuk dengan Kode").
 // PIN berlaku = sesi ruang_sesi terbuka/berjalan. Kehadiran dicatat ke ruang_peserta
 // (lobby). Balas status sesi agar halaman tunggu tahu menunggu atau langsung masuk.
-session_start();
+require_once __DIR__ . '/../sesi.php';
 // session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
 session_write_close();
 header('Content-Type: application/json');

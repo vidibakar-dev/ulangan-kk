@@ -1,7 +1,7 @@
 ﻿<?php
 // ruang.php: lobby ruang kelas ala Quizizz (guru).
 // Buka ruang -> bagikan PIN/link -> lihat peserta masuk -> Mulai (serentak) -> Akhiri.
-session_start();
+require_once __DIR__ . '/sesi.php';
 // session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
 session_write_close();
 if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'guru') {

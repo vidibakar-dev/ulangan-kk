@@ -2,7 +2,7 @@
 // ruang_siswa.php: layar tunggu siswa sebelum ujian ruang dimulai guru.
 // Dibuka dari form "Masuk dengan Kode" (sudah dicek api/kode.php) atau link share.
 // Polling api/ruang.php status_siswa; saat guru klik Mulai -> masuk ujian.
-session_start();
+require_once __DIR__ . '/sesi.php';
 // session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
 session_write_close();
 if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'siswa') {

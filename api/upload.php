@@ -1,6 +1,6 @@
 <?php
 // upload foto soal ke Supabase Storage. hanya guru. dipakai soal.js via fetch.
-session_start();
+require_once __DIR__ . '/../sesi.php';
 // session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
 session_write_close();
 header('Content-Type: application/json');

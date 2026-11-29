@@ -1,6 +1,6 @@
 <?php
 // API ujian: ambil soal, simpan jawaban, selesai, autosave, resume.
-session_start();
+require_once __DIR__ . '/../sesi.php';
 // session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
 session_write_close();
 header('Content-Type: application/json');

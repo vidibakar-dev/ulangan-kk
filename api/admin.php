@@ -2,7 +2,7 @@
 // api kelola akun — dipanggil dari dasbor admin (admin.php).
 // admin bisa membuat / mereset / menghapus akun GURU dan SISWA.
 // Akses: hanya sesi dengan peran 'admin'.
-session_start();
+require_once __DIR__ . '/../sesi.php';
 // session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
 session_write_close();
 header('Content-Type: application/json');

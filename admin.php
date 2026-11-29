@@ -1,5 +1,5 @@
 ﻿<?php
-session_start();
+require_once __DIR__ . '/sesi.php';
 require __DIR__ . '/koneksi.php';
 if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'admin') {
   header('Location: login-admin.php');

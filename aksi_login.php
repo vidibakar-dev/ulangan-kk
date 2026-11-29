@@ -1,7 +1,7 @@
 <?php
 // contoh login php. buka file ini di browser, isi form, submit.
 // kalau bukan post, tampilkan form dulu biar gampang dites.
-session_start();
+require_once __DIR__ . '/sesi.php';
 require __DIR__ . '/koneksi.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -76,10 +76,15 @@ if (!$akun) {
 unset($catatan[$kunciCoba]);
 @file_put_contents($berkasCoba, json_encode($catatan), LOCK_EX);
 
-$_SESSION['userid'] = $akun['userid'];
-$_SESSION['nama'] = $akun['nama'];
-$_SESSION['kelas'] = $akun['kelas'];
-$_SESSION['peran'] = $akun['peran'];
+// login berhasil: putar session id (tutup celah session fixation) lalu simpan
+// identitas lewat sesi_masuk. Kalau ini diganti dengan penulisan $_SESSION
+// langsung, session id yang dipegang sebelum login tetap sah = celah.
+sesi_masuk([
+  'userid' => $akun['userid'],
+  'nama'   => $akun['nama'],
+  'kelas'  => $akun['kelas'],
+  'peran'  => $akun['peran'],
+]);
 
 $tujuan = $petaPeran[$akun['peran']]['masuk'] ?? 'siswa.php';
 header('Location: ' . $tujuan);
