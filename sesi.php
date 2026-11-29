@@ -30,6 +30,17 @@ if (session_status() === PHP_SESSION_ACTIVE) {
   return;
 }
 
+/* ---------- 0. larang dibuka langsung lewat URL ----------
+   Berkas ini hanya alat bantu (include), bukan halaman. Kalau disapa
+   langsung (mis. /sesi.php), balas 404 saja supaya tidak ada permukaan
+   tambahan yang bisa dipakai membuat session. */
+if (PHP_SAPI !== 'cli'
+    && !empty($_SERVER['SCRIPT_FILENAME'])
+    && @realpath($_SERVER['SCRIPT_FILENAME']) === @realpath(__FILE__)) {
+  http_response_code(404);
+  exit;
+}
+
 /* ---------- 1. apakah koneksi https? ----------
    Dipakai untuk menyalakan flag `secure` pada cookie session. Kalau salah
    deteksi dan cookie secure dinyalakan di atas http, browser membuang
