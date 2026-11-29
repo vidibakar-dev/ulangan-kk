@@ -165,12 +165,18 @@ function Tulis-Banner([string]$url) {
 }
 
 function Cek-Sehat([string]$url) {
-  try {
-    $r = Invoke-WebRequest -Uri $url -Method Head -UseBasicParsing -TimeoutSec 12
-    return ($r.StatusCode -ge 200 -and $r.StatusCode -lt 500)
-  } catch {
-    return $false
+  # jaringan sini kadang gagal resolusi DNS sesaat ("lookup ... i/o timeout").
+  # coba 3x dulu sebelum dianggap mati, supaya URL tidak gampang ikut ganti.
+  for ($c = 1; $c -le 3; $c++) {
+    try {
+      $r = Invoke-WebRequest -Uri "$url/landing.php" -Method Get -UseBasicParsing -TimeoutSec 15
+      if ($r.StatusCode -ge 200 -and $r.StatusCode -lt 500) { return $true }
+    } catch {
+      # dibiarkan: coba lagi
+    }
+    if ($c -lt 3) { Start-Sleep -Seconds 4 }
   }
+  return $false
 }
 
 # ---------------------------------------------------------------------------
@@ -210,10 +216,10 @@ try {
         $gagalBerturut = 0
       } else {
         $gagalBerturut++
-        Write-Host "cek publik gagal ($gagalBerturut/8) ..." -ForegroundColor DarkYellow
-        # toleransi ~2,5 menit: cloudflared biasanya menyambung sendiri tanpa
+        Write-Host "cek publik gagal ($gagalBerturut/15) ..." -ForegroundColor DarkYellow
+        # toleransi ~5 menit: cloudflared biasanya menyambung sendiri tanpa
         # ganti hostname. restart proses = hostname baru, jadi jangan keburu.
-        if ($gagalBerturut -ge 8) {
+        if ($gagalBerturut -ge 15) {
           Write-Host 'terowongan tidak menjawab - restart.' -ForegroundColor Yellow
           Matikan $tunnel
           break
