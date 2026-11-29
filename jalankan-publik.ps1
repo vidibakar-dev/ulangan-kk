@@ -36,13 +36,15 @@ $berkasUrl   = Join-Path $folder 'url-publik.txt'
 if ($env:PHP_EXE)         { $php = $env:PHP_EXE }
 if ($env:CLOUDFLARED_EXE) { $cloudflared = $env:CLOUDFLARED_EXE }
 
-# --- satu instance saja: kalau sudah ada yang jalan, keluar diam-diam ---
-$namaMutex = 'Global\UjiankuTunnelKK'
-$mutex = New-Object System.Threading.Mutex($false, $namaMutex)
-$punyaKunci = $false
-try { $punyaKunci = $mutex.WaitOne(0) } catch [System.Threading.AbandonedMutexException] { $punyaKunci = $true }
-if (-not $punyaKunci) {
-  Write-Host 'tunnel sudah dijalankan proses lain - keluar.' -ForegroundColor DarkYellow
+# --- satu instance saja -----------------------------------------------------
+# Mutex "Global\" tidak bisa diandalkan di akun pengguna biasa (butuh privilege
+# khusus), dan kalau gagal justru bikin dua watchdog jalan bareng -> dua tunnel
+# -> URL saling ganti. Jadi diperiksa lewat daftar proses: kalau ada powershell
+# lain yang menjalankan script ini, keluar.
+$lain = Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" -ErrorAction SilentlyContinue |
+        Where-Object { $_.CommandLine -and $_.CommandLine -like '*jalankan-publik*' -and $_.ProcessId -ne $PID }
+if ($lain) {
+  Write-Host "tunnel sudah dijalankan proses lain (PID $($lain[0].ProcessId -join ', ')) - keluar." -ForegroundColor DarkYellow
   exit 0
 }
 
