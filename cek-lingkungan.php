@@ -5,6 +5,9 @@
    Buka di browser:  https://domainmu/cek-lingkungan.php
    Tambahkan ?teks=1 untuk keluaran teks biasa (mudah disalin ke chat).
 
+   Halaman ini HANYA bisa dibuka oleh admin (cek-lingkungan.php?teks=1).
+   Jadi login dulu lewat login-admin.php, baru buka halaman ini.
+
    Halaman ini memeriksa hal-hal yang paling sering bikin gagal di hosting
    bersama: versi PHP, sambungan keluar ke Supabase, hak tulis folder data/,
    dan apakah pengerasan session dari sesi.php benar-benar aktif.
@@ -16,6 +19,22 @@
    ============================================================ */
 
 $teks = isset($_GET['teks']) || isset($_GET['text']);
+
+/* ---------- 0. siapa yang boleh membuka halaman ini ----------
+   Isinya menyebut versi PHP, ekstensi, dan status sambungan — jangan
+   dibiarkan bisa dibaca siswa di link publik. Default: hanya admin.
+   Kalau login admin sendiri sedang rusak dan kamu butuh halaman ini untuk
+   mencari tahu sebabnya, ubah baris di bawah jadi true SEMENTARA,
+   buka halamannya, lalu kembalikan ke false dan hapus berkasnya. */
+$BUKA_TANPA_LOGIN = false;
+
+require_once __DIR__ . '/sesi.php';
+if (!$BUKA_TANPA_LOGIN) {
+  if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'admin') {
+    header('Location: login-admin.php');
+    exit;
+  }
+}
 
 /* ---------- deteksi kredensial ala koneksi.php (tanpa require dulu) ---------- */
 $ada_env   = (bool) (getenv('SUPABASE_URL') && (getenv('SUPABASE_KEY') || getenv('SUPABASE_SERVICE_KEY')));
@@ -62,8 +81,7 @@ if ($ada_env || $ada_config || $ada_dotenv) {
   $tambah('Sambungan ke Supabase', false, 'dilewati: kredensial belum diisi');
 }
 
-/* 5. pengerasan session dari sesi.php */
-require_once __DIR__ . '/sesi.php';
+/* 5. pengerasan session dari sesi.php (sudah dimuat di bagian 0) */
 $sess = [
   'httponly'  => ini_get('session.cookie_httponly') === '1',
   'samesite'  => strtolower((string) ini_get('session.cookie_samesite')) === 'lax',

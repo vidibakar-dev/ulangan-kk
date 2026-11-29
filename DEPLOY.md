@@ -103,9 +103,14 @@ di InfinityFree. Jadi tidak perlu impor database apa pun.
    `https://domainmu` bisa dibuka tanpa peringatan. Setelah itu buka komentar
    blok "PAKSA HTTPS" di `.htaccess`.
 
-6. Buka **`https://domainmu/cek-lingkungan.php`**. Semua baris harus **OK**.
+6. **Login admin** dulu (`login-admin.php`, akun `Admin Utama`), lalu buka
+   **`https://domainmu/cek-lingkungan.php`**. Semua baris harus **OK**.
    Kalau ada yang merah, halaman itu menyebut penyebabnya.
    Untuk menyalin hasilnya: `cek-lingkungan.php?teks=1`.
+
+   (Halaman ini butuh sesi admin supaya siswa yang memegang link tidak bisa
+   membaca info server. Kalau login admin sendiri bermasalah, ada tombol
+   darurat `$BUKA_TANPA_LOGIN = true` di baris atas berkas itu.)
 
 7. **Hapus `cek-lingkungan.php`** setelah semua hijau.
 
