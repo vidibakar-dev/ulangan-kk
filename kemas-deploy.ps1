@@ -1,5 +1,5 @@
 # ============================================================
-#  kemas-deploy.ps1 — siapkan folder yang siap di-upload ke hosting
+#  kemas-deploy.ps1 - siapkan folder yang siap di-upload ke hosting
 #
 #  Hasilnya folder `dist\` berisi HANYA berkas yang dipakai aplikasi.
 #  Yang tidak perlu (skrip dev, SQL, dokumen, prototipe .html, kunci lokal
