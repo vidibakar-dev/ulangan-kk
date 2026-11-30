@@ -1,0 +1,806 @@
+/* ============================================================
+   tema-kaca.css — tema "Kaca" (Liquid Glass) v1
+   Aktif hanya saat <html data-tema="kaca">.
+   Dimuat PALING AKHIR, setelah tema-gelap.css.
+
+   Arah rasa: kaca cair. Permukaan tembus pandang yang memburamkan
+   isi di belakangnya, tepi lensa tipis yang memantulkan cahaya,
+   bayangan lembut (bukan bayangan keras blok hitam), bentuk pil.
+
+   Prinsip kerja (penting untuk dirawat):
+   1. Tema ini TERANG. Teks tetap gelap di atas kaca terang.
+      Jangan pernah membuat permukaan kaca gelap — kontras hilang.
+   2. Warna identitas (kuning sekolah, violet, hijau) DIPERTAHANKAN,
+      hanya bentuknya yang berubah jadi kaca/kapsul.
+   3. Token bayangan & garis didefinisikan ulang di level <html>,
+      jadi SEMUA aturan lama di quiziz.css / tema.css ikut lunak
+      tanpa perlu ditimpa satu per satu.
+   4. `backdrop-filter` itu mahal. Karena itu:
+      - hanya PANEL UTAMA yang diburamkan (lihat bagian 3b)
+      - elemen di dalam panel cuma tembus pandang, tanpa blur
+      - class `mode-hemat` (dipasang watchdog FPS di tema.js)
+        mematikan blur & tembus pandang → kembali solid
+      - @supports fallback untuk browser tanpa backdrop-filter
+   5. Latar aurora dibuat STATIS di HP (blur + latar bergerak =
+      scroll patah-patah). Animasi hanya di layar lebar.
+   ============================================================ */
+
+/* ---------- 1. token ---------- */
+html[data-tema="kaca"]{
+  color-scheme: light;
+
+  /* ---- material kaca ---- */
+  --k-blur: 26px;          /* panel utama */
+  --k-blur-bar: 16px;      /* top bar (lebih tipis: selalu terlihat) */
+  --k-blur-besar: 30px;    /* panel login */
+  --k-blur-menu: 22px;     /* menu tema */
+  --k-blur-sedang: 18px;   /* navigasi ujian, footer */
+  --k-blur-kecil: 14px;    /* pita berjalan */
+  --k-blur-tipis: 12px;    /* pita login */
+  --k-blur-lapis: 8px;     /* lapisan gelap di belakang modal */
+  --k-sat: 200%;           /* saturasi isi di belakang kaca */
+  --k-tint: 255,255,255;   /* dasar warna kaca */
+  --k-alpha: .42;          /* kepekatan panel utama */
+  --k-alpha-dalam: .34;    /* panel bersarang (lebih bening) */
+  --k-alpha-padat: .72;    /* kaca "tebal": menu, modal */
+
+  /* tepi lensa: garis tipis terang + pantulan di sisi atas */
+  --k-edge: rgba(255,255,255,.78);
+  --k-edge-lembut: rgba(255,255,255,.46);
+  --k-spec: rgba(255,255,255,.95);
+
+  /* ---- bayangan ---- */
+  --k-drop: 0 18px 40px -22px rgba(26,30,52,.34), 0 2px 6px -2px rgba(26,30,52,.14);
+  --k-drop-angkat: 0 30px 62px -26px rgba(26,30,52,.42), 0 4px 12px -4px rgba(26,30,52,.16);
+  --k-drop-pop: 0 40px 80px -36px rgba(26,30,52,.48), 0 6px 18px -8px rgba(26,30,52,.18);
+  --k-rim: inset 0 1px 0 var(--k-spec), inset 0 -1px 0 rgba(255,255,255,.34),
+           inset 0 0 0 1px rgba(255,255,255,.30);
+
+  /* ---- token lama: dinimpa supaya seluruh aturan lama ikut lunak ----
+     quiziz.css & tema.css menulis line/  shadow keras blok hitam.
+     Di kaca semuanya jadi garis tipis & bayangan lembut. */
+  --ink-line: rgba(22,26,44,.15);
+  --ink-shade: rgba(22,26,44,.16);
+  --line: rgba(22,26,44,.12);
+  --line-soft: rgba(22,26,44,.07);
+  --line-strong: rgba(22,26,44,.22);
+  --bd: 1px solid rgba(255,255,255,.7);
+
+  --shadow: var(--k-drop);
+  --shadow-sm: 0 2px 6px -2px rgba(26,30,52,.16);
+  --shadow-lg: var(--k-drop-angkat);
+  --ring: 0 0 0 3px rgba(255,214,10,.62), 0 0 0 5px rgba(22,26,44,.22);
+  --sh-btn: inset 0 1px 0 rgba(255,255,255,.85), 0 10px 20px -12px rgba(150,110,0,.6), 0 2px 5px -2px rgba(22,26,44,.28);
+  --sh-btn-sm: inset 0 1px 0 rgba(255,255,255,.8), 0 4px 10px -6px rgba(22,26,44,.3);
+  --sh-card: var(--k-rim), var(--k-drop);
+  --sh-pop: var(--k-rim), var(--k-drop-pop);
+
+  /* ---- permukaan ---- */
+  --paper: rgba(255,255,255,.78);
+  --paper-2: rgba(255,255,255,.60);
+  --paper-3: rgba(255,255,255,.88);
+  --bg: #EDF0F8;
+  --bg-2: rgba(255,255,255,.55);
+
+  /* ---- aksen: kuning sekolah versi kaca ---- */
+  --y: #FFD60A;
+  --y-deep: #E0B000;
+  --y-soft: #FFF6CC;
+  --y-tint: rgba(255,240,170,.55);
+  --ink: #161A24;
+  --ink-2: #474E60;
+  /* --ink-3 dipakai untuk teks kecil (label "Form 02", tanggal, placeholder).
+     Nilai aslinya #8A8A8A hanya 3.0:1 di atas putih — gagal WCAG AA.
+     Dinaikkan sampai >= 4.5:1 supaya teks kecil tetap terbaca di atas kaca. */
+  --ink-3: #5E6577;
+}
+
+/* ---------- 2. latar & dekorasi ---------- */
+/* Aurora: satu lapisan fixed, warnanya sengaja pekat supaya kaca
+   di atasnya punya sesuatu untuk diburamkan. Digambar sekali
+   (position:fixed, bukan background-attachment). */
+html[data-tema="kaca"]::before{
+  content:"" !important;
+  display:block !important;
+  position:fixed !important;
+  inset:-12% !important;
+  z-index:-2 !important;
+  pointer-events:none !important;
+  opacity:1 !important;
+  /* Warna harus ada di SELURUH layar, bukan cuma di pojok: kaca hanya
+     terlihat "kaca" kalau ada warna di belakangnya untuk diburamkan.
+     Kuning sekolah tetap dominan di kiri-atas (identitas), sisanya
+     violet / biru / mint sebagai pembias. */
+  background-image:
+    radial-gradient(72% 58% at 2% -8%,   rgba(255,214,10,.95) 0%, rgba(255,214,10,0) 66%),
+    radial-gradient(64% 56% at 104% -4%, rgba(124,58,237,.66) 0%, rgba(124,58,237,0) 68%),
+    radial-gradient(66% 60% at 106% 62%, rgba(14,165,233,.58) 0%, rgba(14,165,233,0) 70%),
+    radial-gradient(60% 54% at -6% 74%,  rgba(16,185,129,.50) 0%, rgba(16,185,129,0) 70%),
+    radial-gradient(58% 48% at 56% 106%, rgba(236,72,153,.32) 0%, rgba(236,72,153,0) 72%),
+    linear-gradient(168deg, #FFF8D6 0%, #EDF1FF 30%, #F2EAFF 58%, #E6F6F0 100%) !important;
+  background-color:#EDF1FA !important;
+}
+/* titik halus: tekstur kertas di bawah kaca, sangat tipis */
+html[data-tema="kaca"] body::before{
+  content:"" !important;
+  display:block !important;
+  opacity:.10 !important;
+  background-image:radial-gradient(rgba(22,26,44,.55) 1px, transparent 1.1px) !important;
+  background-size:24px 24px !important;
+}
+html[data-tema="kaca"] body::after{ opacity:.05 !important }
+html[data-tema="kaca"] body{
+  background-color:transparent !important;
+  background-image:none !important;
+}
+/* blob bawaan halaman login: dibuat jadi sumber warna lembut */
+html[data-tema="kaca"] body .bg-dots,
+html[data-tema="kaca"] body .bg-spot{
+  opacity:.22 !important;
+  background-image:radial-gradient(circle, rgba(124,58,237,.55) 1.4px, transparent 1.5px) !important;
+}
+html[data-tema="kaca"] body .grain{ display:none !important }
+/* emoji & konfeti dekorasi tidak cocok dengan kaca: dimatikan */
+html[data-tema="kaca"] .confetti-layer{ display:none !important }
+html[data-tema="kaca"] .dashboard-header::after,
+html[data-tema="kaca"] .kartu-kode::after{ display:none !important }
+html[data-tema="kaca"] body .dashboard-stats > .stat-card::after{ display:none !important }
+
+/* ---------- 3. material kaca: daftar permukaan ---------- */
+/* 3a. Semua permukaan (union daftar tema-natural + tema-gelap):
+      tembus pandang, tepi lensa, bayangan lembut.
+      Blur TIDAK di sini (lihat 3b) supaya tidak berat. */
+html[data-tema="kaca"] body :is(
+  .stat-card,.summary-card,.kartu,.fitur,.feature-card,.panel,.form-card,
+  .ulangan-form-card,.jadwal-form-card,.kartu-kode,.soal-item,.panel-salin,.panel-impor,
+  .uji-card,.keamanan,.toko,.progres,.akun-panel,.akun-backup,.info,.catatan,.flow__item,
+  .pgm-item,.item,.question-box,.info-card,.list-item,.soal-card,.ruang-kartu,.tunggu-kartu,
+  .analitik-kartu,.koreksi-kartu,.toko-baris,.ujian-info,.salin-item,.banner-latihan,
+  .profil-inti,.stat,.paper,.akun-form,.papan,.roles > .role,.hasil-table-wrapper,
+  .navigasi,.login-panel,.nt-kartu,
+  .hero > .wrap,.section > .wrap
+){
+  background-color:rgba(var(--k-tint),var(--k-alpha)) !important;
+  background-image:
+    linear-gradient(152deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.16) 38%, rgba(255,255,255,0) 62%) !important;
+  color:var(--ink) !important;
+  border:1px solid var(--k-edge) !important;
+  border-radius:var(--r-lg) !important;
+  box-shadow:var(--k-rim), var(--k-drop) !important;
+}
+
+/* 3b. PANEL UTAMA saja yang diburamkan. Daftar ini sengaja pendek:
+     satu blur per panel sudah cukup membuat seluruh halaman terasa
+     kaca, dan tetap ringan di HP. */
+html[data-tema="kaca"] body :is(
+  .kartu,.feature-card,.fitur,.stat-card,.summary-card,.panel,.login-panel,
+  .form-card,.ulangan-form-card,.jadwal-form-card,.akun-panel,.akun-form,
+  .soal-card,.question-box,.ruang-kartu,.tunggu-kartu,.kartu-kode,.profil-inti,
+  .keamanan,.toko,.papan,.paper,.info-card,.hero > .wrap,.section > .wrap,
+  .nt-kartu,.analitik-kartu,.koreksi-kartu,.dashboard-stats > .stat-card,
+  .hasil-summary > .summary-card
+){
+  -webkit-backdrop-filter: blur(var(--k-blur)) saturate(var(--k-sat)) !important;
+  backdrop-filter: blur(var(--k-blur)) saturate(var(--k-sat)) !important;
+}
+
+/* kartu yang bisa disentuh: terangkat, bukan bergeser 2px ke bawah */
+html[data-tema="kaca"] body :is(.kartu,.feature-card,.fitur,.stat-card,.summary-card,.item,.pgm-item):hover{
+  background-color:rgba(var(--k-tint),.58) !important;
+  box-shadow:var(--k-rim), var(--k-drop-angkat) !important;
+  transform:translateY(-2px) !important;
+}
+html[data-tema="kaca"] body .kartu:hover{ transform:translateY(-2px) !important }
+
+/* strip warna di atas kartu fitur: jadi garis aksen tipis */
+html[data-tema="kaca"] body .feature-card::before{ height:4px !important; border-radius:999px !important }
+html[data-tema="kaca"] body .feature-card:nth-child(1)::before{ background:linear-gradient(90deg,var(--y),#FFE873) !important }
+html[data-tema="kaca"] body .feature-card:nth-child(2)::before{ background:linear-gradient(90deg,var(--violet),#A78BFA) !important }
+html[data-tema="kaca"] body .feature-card:nth-child(3)::before{ background:linear-gradient(90deg,var(--green),#4ADE80) !important }
+
+/* kartu statistik: aksen kiri tipis, angka berwarna */
+html[data-tema="kaca"] body .dashboard-stats > .stat-card:nth-child(1){ border-left:3px solid var(--y) !important }
+html[data-tema="kaca"] body .dashboard-stats > .stat-card:nth-child(2){ border-left:3px solid var(--violet) !important }
+html[data-tema="kaca"] body .dashboard-stats > .stat-card:nth-child(3){ border-left:3px solid var(--green) !important }
+html[data-tema="kaca"] body .hasil-summary > .summary-card:nth-child(1){ border-left:3px solid var(--y) !important }
+html[data-tema="kaca"] body .hasil-summary > .summary-card:nth-child(2){ border-left:3px solid var(--violet) !important }
+html[data-tema="kaca"] body .hasil-summary > .summary-card:nth-child(3){ border-left:3px solid var(--green) !important }
+html[data-tema="kaca"] body .hasil-summary > .summary-card:nth-child(n+4){ border-left:3px solid var(--sky) !important }
+html[data-tema="kaca"] body .dashboard-stats > .stat-card:nth-child(1) .stat-number{ color:var(--y-deep) !important }
+html[data-tema="kaca"] body .dashboard-stats > .stat-card:nth-child(2) .stat-number{ color:var(--violet) !important }
+html[data-tema="kaca"] body .dashboard-stats > .stat-card:nth-child(3) .stat-number{ color:var(--green) !important }
+html[data-tema="kaca"] body .stat-card h3{ color:var(--ink-2) !important; opacity:1 !important }
+
+/* 3c. kepala form: kaca berwarna tipis, bukan pita kuning pekat */
+html[data-tema="kaca"] body .form-card-top,
+html[data-tema="kaca"] body .time-section,
+html[data-tema="kaca"] body .status-section{
+  background-color:rgba(255,246,204,.46) !important;
+  background-image:linear-gradient(120deg, rgba(255,214,10,.16), rgba(255,255,255,.10)) !important;
+  border:1px solid rgba(255,255,255,.62) !important;
+  border-radius:var(--r) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9) !important;
+  color:var(--ink) !important;
+}
+html[data-tema="kaca"] body .form-footer{
+  border-block-start:1px solid rgba(255,255,255,.55) !important;
+  background-color:rgba(255,255,255,.26) !important;
+  border-end-start-radius:var(--r-lg) !important;
+  border-end-end-radius:var(--r-lg) !important;
+}
+
+/* ---------- 4. topbar & navigasi ---------- */
+html[data-tema="kaca"] body .topbar,
+html[data-tema="kaca"] body .gtop,
+html[data-tema="kaca"] body header:has(.uheader__brand),
+html[data-tema="kaca"] body .topbar__in{
+  background-color:rgba(255,255,255,.55) !important;
+  background-image:linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.34)) !important;
+  -webkit-backdrop-filter:blur(var(--k-blur-bar)) saturate(var(--k-sat)) !important;
+  backdrop-filter:blur(var(--k-blur-bar)) saturate(var(--k-sat)) !important;
+  border-block-end:1px solid rgba(255,255,255,.72) !important;
+  box-shadow:0 1px 0 rgba(255,255,255,.6), 0 12px 28px -26px rgba(26,30,52,.5) !important;
+}
+html[data-tema="kaca"] body .brand__mark,
+html[data-tema="kaca"] body .gtop__mark,
+html[data-tema="kaca"] body .uheader__mark{
+  background-image:linear-gradient(160deg,#FFEE8A 0%,var(--y) 46%,#EBB800 100%) !important;
+  background-color:var(--y) !important;
+  color:#14161C !important;
+  border:1px solid rgba(255,255,255,.85) !important;
+  border-radius:13px !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 8px 16px -10px rgba(180,140,0,.8) !important;
+}
+html[data-tema="kaca"] body :is(.brand__mark,.gtop__mark,.uheader__mark) svg{ color:#14161C !important }
+html[data-tema="kaca"] body .brand__name,
+html[data-tema="kaca"] body .gtop__name,
+html[data-tema="kaca"] body .uheader__nama{ color:var(--ink) !important }
+
+/* tautan menu: kapsul, hanya yang aktif yang diberi kaca */
+html[data-tema="kaca"] body .nav a,
+html[data-tema="kaca"] body .gtop__nav a{
+  color:var(--ink-2) !important;
+  border-radius:999px !important;
+  border:1px solid transparent !important;
+  box-shadow:none !important;
+  background-image:none !important;
+  transition:background-color .15s ease, color .15s ease, box-shadow .15s ease !important;
+}
+html[data-tema="kaca"] body .nav a:hover,
+html[data-tema="kaca"] body .gtop__nav a:hover{
+  background-color:rgba(255,255,255,.72) !important;
+  color:var(--ink) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 4px 10px -6px rgba(26,30,52,.35) !important;
+}
+html[data-tema="kaca"] body .gtop__nav a[aria-current="page"]{
+  background-color:rgba(255,255,255,.86) !important;
+  color:var(--ink) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,1), 0 4px 12px -6px rgba(26,30,52,.4) !important;
+}
+html[data-tema="kaca"] body .nav a.nav--keluar,
+html[data-tema="kaca"] body .gtop__out{
+  background-color:rgba(255,255,255,.7) !important;
+  color:var(--ink) !important;
+  border:1px solid rgba(255,255,255,.8) !important;
+  border-radius:999px !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 4px 12px -7px rgba(26,30,52,.4) !important;
+}
+html[data-tema="kaca"] body .nav a.nav--keluar:hover,
+html[data-tema="kaca"] body .gtop__out:hover{
+  background-color:var(--rose-soft) !important;
+  color:var(--rose) !important;
+  border-color:rgba(229,72,77,.35) !important;
+  transform:none !important;
+}
+html[data-tema="kaca"] body .entry__link{
+  background-color:transparent !important;
+  color:var(--ink-2) !important;
+  border:1px solid rgba(255,255,255,.6) !important;
+  border-radius:999px !important;
+  box-shadow:none !important;
+}
+html[data-tema="kaca"] body .entry__link:hover{
+  background-color:rgba(255,255,255,.7) !important;
+  color:var(--ink) !important;
+}
+
+/* ---------- 5. tombol ---------- */
+/* Utama: kapsul kuning dengan pantulan kaca di sisi atas. */
+html[data-tema="kaca"] body :is(.btn,.cta,.save-btn,.ruang-btn,.tombol,
+ .primary-btn,.btn-primary,.toko-beli,.koreksi-simpan,.salin-tombol-kecil,.urutkan-tombol,
+ .btn--utama,.tombol-fokus,.btn--kuning,.btn--kode){
+  background-color:#FFD60A !important;
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,.12) 44%, rgba(255,255,255,0) 52%),
+    linear-gradient(180deg, #FFE877 0%, #FFD60A 54%, #F0BE00 100%) !important;
+  color:#14161C !important;
+  border:1px solid rgba(255,255,255,.78) !important;
+  border-radius:999px !important;
+  font-family:var(--display) !important;
+  font-weight:800 !important;
+  padding:12px 22px !important;
+  box-shadow:var(--sh-btn) !important;
+  translate:none !important;
+  transition:transform .12s ease, box-shadow .12s ease, filter .12s ease !important;
+  cursor:pointer;
+}
+html[data-tema="kaca"] body :is(.btn,.cta,.save-btn,.ruang-btn,.tombol,
+ .primary-btn,.btn-primary,.toko-beli,.koreksi-simpan,.salin-tombol-kecil,.urutkan-tombol,
+ .btn--utama,.tombol-fokus,.btn--kuning,.btn--kode):hover:not(:disabled){
+  transform:translateY(-1px) !important;
+  filter:brightness(1.04) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 14px 26px -12px rgba(150,110,0,.7), 0 3px 8px -3px rgba(22,26,44,.3) !important;
+}
+html[data-tema="kaca"] body :is(.btn,.cta,.save-btn,.ruang-btn,.tombol,
+ .primary-btn,.btn-primary,.toko-beli,.koreksi-simpan,.salin-tombol-kecil,.urutkan-tombol,
+ .btn--utama,.tombol-fokus,.btn--kuning,.btn--kode):active:not(:disabled){
+  transform:translateY(1px) !important;
+  box-shadow:inset 0 2px 6px rgba(120,88,0,.35), 0 1px 0 rgba(255,255,255,.6) !important;
+}
+html[data-tema="kaca"] body :is(.btn,.cta,.save-btn,.ruang-btn,.tombol,
+ .primary-btn,.btn-primary,.toko-beli,.koreksi-simpan,.salin-tombol-kecil,.urutkan-tombol,
+ .btn--utama,.tombol-fokus,.btn--kuning,.btn--kode):disabled{
+  opacity:.5 !important; transform:none !important; filter:grayscale(.35) !important;
+  box-shadow:none !important; cursor:not-allowed;
+}
+html[data-tema="kaca"] body .cta .arrow{
+  background:rgba(20,22,28,.10) !important; color:#14161C !important;
+  border-radius:999px !important;
+}
+html[data-tema="kaca"] body .cta:hover:not(:disabled) .arrow{
+  background:#14161C !important; color:var(--y) !important;
+}
+
+/* Sekunder: kaca bening, bukan kartu putih dengan bayangan blok. */
+html[data-tema="kaca"] body :is(.btn--garis,.btn--ghost,.btn-secondary,.mini-btn,
+ .delete-btn,.toko-milik,.foto-hapus,.jenis-btn,.cancel-btn,.btn-back){
+  background-color:rgba(255,255,255,.6) !important;
+  background-image:linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0)) !important;
+  color:var(--ink) !important;
+  border:1px solid rgba(255,255,255,.78) !important;
+  border-radius:999px !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 4px 12px -8px rgba(26,30,52,.4) !important;
+}
+html[data-tema="kaca"] body :is(.btn--garis,.btn--ghost,.btn-secondary,.mini-btn,
+ .cancel-btn,.btn-back):hover:not(:disabled){
+  background-color:rgba(255,255,255,.86) !important;
+  transform:none !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,1), 0 8px 18px -10px rgba(26,30,52,.45) !important;
+}
+html[data-tema="kaca"] body .delete-btn{ color:#C4242A !important }
+html[data-tema="kaca"] body .delete-btn:hover{
+  background-color:rgba(229,72,77,.14) !important;
+  border-color:rgba(229,72,77,.4) !important;
+}
+html[data-tema="kaca"] body .edit-btn{
+  background-color:rgba(47,111,237,.12) !important;
+  background-image:none !important;
+  color:#1D4ED8 !important;
+  border:1px solid rgba(47,111,237,.32) !important;
+  border-radius:999px !important;
+  box-shadow:none !important;
+}
+html[data-tema="kaca"] body .ruang-btn--bahaya{
+  /* merah lebih tua: putih di atas #E5484D hanya 3.9:1 (gagal AA) */
+  background-image:linear-gradient(180deg,#D6494F,#C42B32 60%,#A81E25) !important;
+  background-color:#C42B32 !important;
+  color:#fff !important;
+  border-color:rgba(255,255,255,.5) !important;
+}
+html[data-tema="kaca"] body .ruang-btn--jalan{
+  background-image:linear-gradient(180deg,#34D399,#12A150 60%,#0B7C3C) !important;
+  background-color:#12A150 !important;
+  color:#fff !important;
+  border-color:rgba(255,255,255,.5) !important;
+}
+html[data-tema="kaca"] body .jenis-btn[aria-pressed="true"]{
+  background-color:var(--y) !important;
+  background-image:linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,0)) !important;
+  color:#14161C !important;
+  border-color:rgba(255,255,255,.8) !important;
+}
+
+/* ---------- 6. form ---------- */
+/* Kolom isian: kaca "cekung" — bayangan dalam, bukan border hitam. */
+html[data-tema="kaca"] body :is(input,select,textarea):not([type="checkbox"]):not([type="radio"]):not([type="file"]){
+  background-color:rgba(255,255,255,.66) !important;
+  background-image:none !important;
+  color:var(--ink) !important;
+  border:1px solid rgba(255,255,255,.85) !important;
+  border-radius:14px !important;
+  box-shadow:inset 0 1px 2px rgba(26,30,52,.12), inset 0 -1px 0 rgba(255,255,255,.85) !important;
+  font-weight:600 !important;
+}
+html[data-tema="kaca"] body :is(input,select,textarea)::placeholder{
+  color:var(--ink-3) !important;
+  font-weight:600 !important;
+}
+html[data-tema="kaca"] body :is(input,select,textarea):focus,
+html[data-tema="kaca"] body :is(input,select,textarea):focus-visible{
+  outline:none !important;
+  border-color:rgba(255,214,10,.9) !important;
+  background-color:rgba(255,255,255,.9) !important;
+  box-shadow:0 0 0 4px rgba(255,214,10,.38), inset 0 1px 2px rgba(26,30,52,.08) !important;
+}
+html[data-tema="kaca"] body :is(input,select,textarea):user-invalid{
+  border-color:rgba(229,72,77,.75) !important;
+  background-color:rgba(255,244,244,.9) !important;
+}
+html[data-tema="kaca"] body :is(input,select,textarea):user-invalid:focus-visible{
+  box-shadow:0 0 0 4px rgba(229,72,77,.28) !important;
+}
+/* label kecil di atas kolom */
+html[data-tema="kaca"] body :is(.field label,.akun-field label,.form-group label){
+  color:var(--ink-2) !important;
+}
+/* pilihan select: panah bawaan tetap, hanya bentuknya dibulatkan */
+html[data-tema="kaca"] body select{
+  padding-inline-end:34px !important;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ink-2) 50%),
+    linear-gradient(135deg, var(--ink-2) 50%, transparent 50%) !important;
+  background-position:
+    calc(100% - 19px) calc(50% + 1px),
+    calc(100% - 14px) calc(50% + 1px) !important;
+  background-size:5px 5px, 5px 5px !important;
+  background-repeat:no-repeat !important;
+  -webkit-appearance:none; appearance:none;
+}
+/* sakelar */
+html[data-tema="kaca"] body .switch .slider{
+  background-color:rgba(255,255,255,.6) !important;
+  border-color:rgba(255,255,255,.8) !important;
+  box-shadow:inset 0 1px 3px rgba(26,30,52,.16) !important;
+}
+html[data-tema="kaca"] body .switch input:checked + .slider{
+  background-color:var(--y) !important;
+  background-image:linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0)) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 4px 10px -6px rgba(150,110,0,.7) !important;
+}
+html[data-tema="kaca"] body .pm-garis{
+  background-color:rgba(255,255,255,.55) !important;
+  border:1px solid rgba(255,255,255,.75) !important;
+}
+html[data-tema="kaca"] body .pm-label{ color:var(--ink-2) !important }
+
+/* ---------- 7. tabel, chip, lencana ---------- */
+html[data-tema="kaca"] body .hasil-table thead,
+html[data-tema="kaca"] body .akun-tabel thead{
+  background-color:rgba(255,255,255,.55) !important;
+  color:var(--ink-2) !important;
+}
+html[data-tema="kaca"] body .hasil-table th,
+html[data-tema="kaca"] body .akun-tabel th{ color:var(--ink-2) !important }
+html[data-tema="kaca"] body .hasil-table :is(td,th),
+html[data-tema="kaca"] body .akun-tabel :is(td,th),
+html[data-tema="kaca"] body .akun-daftar table :is(td,th){
+  border-color:rgba(22,26,44,.10) !important;
+}
+html[data-tema="kaca"] body .hasil-table tbody tr:hover{
+  background-color:rgba(255,255,255,.55) !important;
+}
+/* Di HP, kolom "No" & "Nama Siswa" dibuat menempel (position:sticky).
+   Halaman aslinya memberi latar GELAP pada sel header, dan --paper pada
+   sel isi. Di tema kaca keduanya jadi salah: teks gelap di atas gelap,
+   dan sel isi jadi tembus pandang (isi tabel terlihat menembus saat
+   digeser). Dipaksa terang + pekat. */
+html[data-tema="kaca"] body .hasil-table thead th:nth-child(1),
+html[data-tema="kaca"] body .hasil-table thead th:nth-child(2){
+  background-color:rgba(255,255,255,.9) !important;
+  color:var(--ink-2) !important;
+}
+html[data-tema="kaca"] body .hasil-table tbody td:nth-child(1),
+html[data-tema="kaca"] body .hasil-table tbody td:nth-child(2){
+  background-color:rgba(255,255,255,.92) !important;
+}
+html[data-tema="kaca"] body .hasil-table tbody tr:hover td:nth-child(1),
+html[data-tema="kaca"] body .hasil-table tbody tr:hover td:nth-child(2){
+  background-color:rgba(255,250,225,.96) !important;
+}
+/* chip & lencana: kapsul kaca berwarna */
+html[data-tema="kaca"] body :is(.chip,.badge,.pildot,.chip-status){
+  border:1px solid rgba(255,255,255,.8) !important;
+  border-radius:999px !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85) !important;
+}
+html[data-tema="kaca"] body .chip.is-selesai{
+  background-color:rgba(18,161,80,.16) !important; color:#0B7C3C !important;
+}
+html[data-tema="kaca"] body .chip.is-mengerjakan{
+  background-color:rgba(255,214,10,.28) !important; color:#8A6400 !important;
+}
+html[data-tema="kaca"] body .chip-status--siap{
+  background-color:rgba(255,214,10,.26) !important; color:#8A6400 !important;
+  border-color:rgba(255,255,255,.8) !important;
+}
+html[data-tema="kaca"] body .chip-status--selesai{
+  /* hijau lebih tua: putih di atas #12A150 hanya 3.37:1 (gagal AA) */
+  background-color:#0B7C3C !important; color:#fff !important;
+  border-color:rgba(255,255,255,.55) !important;
+}
+html[data-tema="kaca"] body .chip-kelas{
+  background-color:rgba(255,214,10,.26) !important; color:#8A6400 !important;
+}
+html[data-tema="kaca"] body .chip-game{
+  background-color:rgba(124,58,237,.16) !important; color:#5B21B6 !important;
+}
+html[data-tema="kaca"] body .eyebrow{
+  background-color:var(--y) !important;
+  background-image:linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,0)) !important;
+  color:#14161C !important;
+  border:1px solid rgba(255,255,255,.8) !important;
+  border-radius:999px !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+/* ikon bulat: kaca berwarna, bukan blob pastel pekat */
+html[data-tema="kaca"] body :is(.feature-icon,.soal-number,.question-badge,.bagian__jumlah,
+ .chip-koin,.flow__no,.avatar,.karakter,.maskot,.ilustrasi,.hero-blob){
+  background-color:rgba(255,255,255,.62) !important;
+  background-image:linear-gradient(160deg, rgba(255,255,255,.7), rgba(255,255,255,.1)) !important;
+  color:var(--ink) !important;
+  border:1px solid rgba(255,255,255,.85) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 6px 14px -10px rgba(26,30,52,.5) !important;
+}
+
+/* ---------- 8. kartu jawaban ujian ---------- */
+html[data-tema="kaca"] body :is(label.jawaban,.pilihan > label.jawaban){
+  background-color:rgba(255,255,255,.58) !important;
+  background-image:linear-gradient(180deg, rgba(255,255,255,.45), rgba(255,255,255,0)) !important;
+  border:1px solid rgba(255,255,255,.8) !important;
+  border-radius:16px !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 6px 16px -12px rgba(26,30,52,.4) !important;
+  color:var(--ink) !important;
+  transition:background-color .14s ease, border-color .14s ease, box-shadow .14s ease !important;
+}
+html[data-tema="kaca"] body :is(label.jawaban,.pilihan > label.jawaban):hover{
+  background-color:rgba(255,255,255,.8) !important;
+  transform:none !important;
+}
+html[data-tema="kaca"] body :is(label.jawaban,.pilihan > label.jawaban).selected,
+html[data-tema="kaca"] body :is(label.jawaban,.pilihan > label.jawaban)[aria-checked="true"]{
+  background-color:rgba(255,214,10,.34) !important;
+  border-color:rgba(224,176,0,.75) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 3px rgba(255,214,10,.30) !important;
+}
+html[data-tema="kaca"] body .isian-input:focus{
+  box-shadow:0 0 0 4px rgba(255,214,10,.45) !important;
+}
+html[data-tema="kaca"] body .navigasi{
+  background-color:rgba(255,255,255,.62) !important;
+  -webkit-backdrop-filter:blur(var(--k-blur-sedang)) saturate(var(--k-sat)) !important;
+  backdrop-filter:blur(var(--k-blur-sedang)) saturate(var(--k-sat)) !important;
+}
+html[data-tema="kaca"] body .nomor-btn{
+  border:1px solid rgba(255,255,255,.82) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+html[data-tema="kaca"] body .nomor-btn[aria-current="true"],
+html[data-tema="kaca"] body .nomor-btn.aktif{
+  background-color:var(--y) !important;
+  background-image:linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,0)) !important;
+  color:#14161C !important;
+  border-color:rgba(255,255,255,.85) !important;
+}
+
+/* ---------- 9. halaman khusus ---------- */
+/* login: panel kaca besar, judul tetap besar & berani */
+html[data-tema="kaca"] body.hal-login .panel,
+html[data-tema="kaca"] body .login-panel{
+  background-color:rgba(255,255,255,.52) !important;
+  -webkit-backdrop-filter:blur(var(--k-blur-besar)) saturate(var(--k-sat)) !important;
+  backdrop-filter:blur(var(--k-blur-besar)) saturate(var(--k-sat)) !important;
+  border:1px solid rgba(255,255,255,.8) !important;
+  border-radius:26px !important;
+  box-shadow:var(--k-rim), var(--k-drop-pop) !important;
+  color:var(--ink) !important;
+}
+html[data-tema="kaca"] body.hal-login .panel:hover,
+html[data-tema="kaca"] body.hal-login .panel:focus-within{
+  transform:none !important;
+  box-shadow:var(--k-rim), var(--k-drop-pop) !important;
+}
+html[data-tema="kaca"] body .panel__no{ color:var(--ink-3) !important }
+html[data-tema="kaca"] body .lede,
+html[data-tema="kaca"] body .hero__point{ color:var(--ink-2) !important }
+/* pita berjalan di login: kaca gelap tipis */
+html[data-tema="kaca"] body .ticker{
+  background-color:rgba(22,26,44,.86) !important;
+  -webkit-backdrop-filter:blur(var(--k-blur-tipis)) !important;
+  backdrop-filter:blur(var(--k-blur-tipis)) !important;
+  border-block-start:1px solid rgba(255,255,255,.28) !important;
+  color:var(--y) !important;
+}
+/* halaman lama (murid.php) */
+html[data-tema="kaca"] body .container > .card{
+  background-color:rgba(255,255,255,.6) !important;
+  border:1px solid rgba(255,255,255,.8) !important;
+  box-shadow:var(--k-rim), var(--k-drop) !important;
+}
+html[data-tema="kaca"] body .info-box{
+  background-color:rgba(255,255,255,.5) !important;
+  border:1px solid rgba(255,255,255,.75) !important;
+  border-radius:var(--r) !important;
+}
+
+/* landing: pita berjalan & footer. Dulu blok hitam pekat — di tema kaca
+   jadi "kaca gelap" supaya nyambung dengan permukaan lain. */
+html[data-tema="kaca"] body .qz-marquee{
+  background-color:rgba(22,26,44,.82) !important;
+  -webkit-backdrop-filter:blur(var(--k-blur-kecil)) saturate(150%) !important;
+  backdrop-filter:blur(var(--k-blur-kecil)) saturate(150%) !important;
+  border:0 !important;
+  border-block:1px solid rgba(255,255,255,.22) !important;
+  color:var(--y) !important;
+}
+html[data-tema="kaca"] body .qz-marquee span,
+html[data-tema="kaca"] body .qz-marquee__track span{ color:var(--y) !important }
+html[data-tema="kaca"] body .foot{
+  background-color:rgba(22,26,44,.9) !important;
+  -webkit-backdrop-filter:blur(var(--k-blur-sedang)) saturate(150%) !important;
+  backdrop-filter:blur(var(--k-blur-sedang)) saturate(150%) !important;
+  border-block-start:1px solid rgba(255,255,255,.22) !important;
+  color:#F5F1FF !important;
+}
+html[data-tema="kaca"] body .foot :is(p,li,a,small,span){ color:inherit !important }
+
+/* ---------- 10. pengatur tema ---------- */
+html[data-tema="kaca"] .pengatur-tema__tombol{
+  background-color:rgba(255,255,255,.7);
+  background-image:linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.3));
+  color:var(--ink);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,1), 0 10px 22px -12px rgba(26,30,52,.55);
+}
+html[data-tema="kaca"] .pengatur-tema__menu{
+  background-color:rgba(255,255,255,.78);
+  background-image:linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.45));
+  -webkit-backdrop-filter:blur(var(--k-blur-menu)) saturate(var(--k-sat));
+  backdrop-filter:blur(var(--k-blur-menu)) saturate(var(--k-sat));
+  color:var(--ink);
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:20px;
+  box-shadow:var(--k-rim), var(--k-drop-pop);
+}
+html[data-tema="kaca"] .pengatur-tema__pilih:hover{ background-color:rgba(255,255,255,.75) }
+html[data-tema="kaca"] .pengatur-tema__pilih[aria-pressed="true"]{ background-color:rgba(255,214,10,.30) }
+html[data-tema="kaca"] .pengatur-tema__swatch{ border-color:rgba(22,26,44,.22) }
+.pengatur-tema__swatch--kaca{
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.25) 42%, rgba(255,255,255,.9) 100%),
+    linear-gradient(160deg,#FFD60A 0%,#7C3AED 55%,#0EA5E9 100%);
+}
+
+/* ---------- 11. notifikasi & modal ---------- */
+html[data-tema="kaca"] body .nt-kartu,
+html[data-tema="kaca"] body .nt-modal{
+  background-color:rgba(255,255,255,.74) !important;
+  background-image:linear-gradient(180deg, rgba(255,255,255,.7), rgba(255,255,255,.25)) !important;
+  -webkit-backdrop-filter:blur(var(--k-blur)) saturate(var(--k-sat)) !important;
+  backdrop-filter:blur(var(--k-blur)) saturate(var(--k-sat)) !important;
+  color:var(--ink) !important;
+  border:1px solid rgba(255,255,255,.9) !important;
+  box-shadow:var(--k-rim), var(--k-drop-pop) !important;
+}
+html[data-tema="kaca"] body .nt-tutup{ color:var(--ink-2) !important }
+html[data-tema="kaca"] body .nt-tutup:hover{
+  background-color:rgba(255,255,255,.75) !important; color:var(--ink) !important;
+}
+html[data-tema="kaca"] body .nt-modal-lapis{
+  background-color:rgba(18,22,38,.42) !important;
+  -webkit-backdrop-filter:blur(var(--k-blur-lapis)) !important;
+  backdrop-filter:blur(var(--k-blur-lapis)) !important;
+}
+html[data-tema="kaca"] body .nt-modal-btn{
+  background-color:rgba(255,255,255,.8) !important;
+  color:var(--ink) !important;
+  border:1px solid rgba(255,255,255,.9) !important;
+  border-radius:999px !important;
+  box-shadow:none !important;
+}
+html[data-tema="kaca"] body .nt-modal-btn--ya{
+  background-color:var(--y) !important;
+  background-image:linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,0)) !important;
+  color:#14161C !important;
+  border-color:rgba(255,255,255,.85) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+
+/* ---------- 12. skeleton memuat ---------- */
+html[data-tema="kaca"] body .sk-blok{
+  background-color:rgba(255,255,255,.45) !important;
+  border:1px solid rgba(255,255,255,.7) !important;
+  border-radius:14px !important;
+}
+html[data-tema="kaca"] body .sk-blok::after{
+  background-image:linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent) !important;
+}
+
+/* ---------- 13. animasi latar (hanya layar lebar) ---------- */
+/* Di HP latar dibiarkan diam: backdrop-filter + latar bergerak
+   membuat scroll patah-patah. Di desktop aman. */
+@media (min-width: 900px){
+  html[data-tema="kaca"]::before{
+    animation:kaca-aurora 34s ease-in-out infinite alternate;
+    will-change:transform;
+  }
+}
+@keyframes kaca-aurora{
+  from{ transform:translate3d(-1.6%, -1.2%, 0) scale(1.04) }
+  50% { transform:translate3d(1.4%, 0.8%, 0) scale(1.07) }
+  to  { transform:translate3d(-0.8%, 1.6%, 0) scale(1.05) }
+}
+
+/* ---------- 14. FALLBACK: tanpa blur ---------- */
+/* Kalau browser tidak mendukung backdrop-filter, kaca tembus pandang
+   hanya akan jadi kotak kusam yang teksnya susah dibaca. Jadi
+   kembalikan ke permukaan putih padat. Tampilan tetap rapi. */
+@supports not ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))){
+  html[data-tema="kaca"]{
+    --k-alpha:.92; --paper:rgba(255,255,255,.94); --paper-2:rgba(255,255,255,.9);
+  }
+  html[data-tema="kaca"] body :is(
+    .stat-card,.summary-card,.kartu,.fitur,.feature-card,.panel,.form-card,
+    .ulangan-form-card,.jadwal-form-card,.kartu-kode,.soal-item,.panel-salin,.panel-impor,
+    .uji-card,.keamanan,.toko,.progres,.akun-panel,.akun-backup,.info,.catatan,.flow__item,
+    .pgm-item,.item,.question-box,.info-card,.list-item,.soal-card,.ruang-kartu,.tunggu-kartu,
+    .analitik-kartu,.koreksi-kartu,.toko-baris,.ujian-info,.salin-item,.banner-latihan,
+    .profil-inti,.stat,.paper,.akun-form,.papan,.roles > .role,.hasil-table-wrapper,
+    .navigasi,.login-panel,.nt-kartu,.hero > .wrap,.section > .wrap
+  ){
+    background-color:rgba(255,255,255,.94) !important;
+    background-image:none !important;
+  }
+  html[data-tema="kaca"] body .topbar,
+  html[data-tema="kaca"] body .gtop,
+  html[data-tema="kaca"] body .topbar__in{
+    background-color:rgba(255,255,255,.96) !important;
+    background-image:none !important;
+  }
+}
+
+/* ---------- 15. mode-hemat (watchdog FPS di tema.js) ---------- */
+/* Perangkat lambat: buang seluruh biaya blur. Bentuk kaca (tepi,
+   radius, warna) tetap, jadi tampilan tidak "patah" — hanya padat.
+
+   CATATAN PENTING soal urutan:
+   aturan `body *{backdrop-filter:none}` sendirian TIDAK cukup. Aturan
+   topbar/menu/modal punya satu kelas lebih banyak, jadi spesifisitasnya
+   lebih tinggi dan blur-nya tetap hidup. Karena itu semua nilai blur
+   di berkas ini memakai token, dan tokennya dinolkan di sini; selector
+   pembunuh juga diberi atribut ganda supaya pasti menang. */
+html.mode-hemat[data-tema="kaca"]{
+  --k-alpha:.9; --paper:rgba(255,255,255,.93); --paper-2:rgba(255,255,255,.88);
+  --k-blur:0px; --k-blur-bar:0px; --k-blur-besar:0px; --k-blur-menu:0px;
+  --k-blur-sedang:0px; --k-blur-kecil:0px; --k-blur-tipis:0px; --k-blur-lapis:0px;
+  --k-sat:100%;
+}
+html.mode-hemat[data-tema="kaca"]::before{ animation:none !important }
+html.mode-hemat[data-tema="kaca"][data-tema="kaca"] body *,
+html.mode-hemat[data-tema="kaca"][data-tema="kaca"] body *::before,
+html.mode-hemat[data-tema="kaca"][data-tema="kaca"] body *::after{
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+html.mode-hemat[data-tema="kaca"] body :is(
+  .stat-card,.summary-card,.kartu,.fitur,.feature-card,.panel,.form-card,
+  .ulangan-form-card,.jadwal-form-card,.kartu-kode,.soal-item,.panel-salin,.panel-impor,
+  .uji-card,.keamanan,.toko,.progres,.akun-panel,.akun-backup,.info,.catatan,.flow__item,
+  .pgm-item,.item,.question-box,.info-card,.list-item,.soal-card,.ruang-kartu,.tunggu-kartu,
+  .analitik-kartu,.koreksi-kartu,.toko-baris,.ujian-info,.salin-item,.banner-latihan,
+  .profil-inti,.stat,.paper,.akun-form,.papan,.roles > .role,.hasil-table-wrapper,
+  .navigasi,.login-panel,.nt-kartu,.nt-modal,.hero > .wrap,.section > .wrap
+){
+  background-color:rgba(255,255,255,.92) !important;
+  background-image:none !important;
+}
+
+/* ---------- 16. hormati preferensi kurangi gerak ---------- */
+@media (prefers-reduced-motion: reduce){
+  html[data-tema="kaca"]::before{ animation:none !important }
+  html[data-tema="kaca"] body *,
+  html[data-tema="kaca"] body *::before,
+  html[data-tema="kaca"] body *::after{
+    transition-duration:.001ms !important;
+    animation-duration:.001ms !important;
+  }
+}

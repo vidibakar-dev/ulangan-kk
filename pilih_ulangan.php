@@ -67,11 +67,12 @@ $daftar = sb_ambil('ulangan', 'select=ulanganid,nama_ujian,status,mapel(nama_map
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="manifest.json">
-<script src="assets/js/tema.js?v=3"></script>
-<link rel="stylesheet" href="assets/css/tema.css?v=7">
+<script src="assets/js/tema.js?v=4"></script>
+<link rel="stylesheet" href="assets/css/tema.css?v=8">
 <link rel="stylesheet" href="assets/css/quiziz.css?v=14">
 <link rel="stylesheet" href="assets/css/tema-natural.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
+<link rel="stylesheet" href="assets/css/tema-kaca.css?v=1">
 </head>
 <body>
 

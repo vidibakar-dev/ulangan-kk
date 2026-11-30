@@ -10,7 +10,7 @@
     window.__temaUjianku = true;
 
     var KUNCI = "tema-ujianku";
-    var TEMA_VALID = { quiziz: 1, natural: 1, gelap: 1 };
+    var TEMA_VALID = { quiziz: 1, natural: 1, gelap: 1, kaca: 1 };
     var TEMA_DEFAULT = "quiziz";
 
     // ---------- 1. pasang tema tersimpan SEKARANG (sebelum render) ----------
@@ -38,7 +38,7 @@
     // Tanpa ini: di HP bar browser tetap kuning walau tema gelap, dan
     // scrollbar / komponen bawaan tetap versi terang. Itu yang membuat
     // pergantian tema terlihat "tidak sinkron".
-    var WARNA_BAR = { quiziz: "#FFD60A", natural: "#FFFFFF", gelap: "#0E1116" };
+    var WARNA_BAR = { quiziz: "#FFD60A", natural: "#FFFFFF", gelap: "#0E1116", kaca: "#EDF0F8" };
 
     function sinkronBar(nama) {
         var warna = WARNA_BAR[nama] || WARNA_BAR.quiziz;
@@ -92,6 +92,9 @@
             '<button type="button" class="pengatur-tema__pilih" data-pilih="gelap" role="menuitemradio">' +
             '<span class="pengatur-tema__swatch pengatur-tema__swatch--gelap" aria-hidden="true">🌙</span>' +
             '<span>Gelap <small>(Dark mode)</small></span></button>' +
+            '<button type="button" class="pengatur-tema__pilih" data-pilih="kaca" role="menuitemradio">' +
+            '<span class="pengatur-tema__swatch pengatur-tema__swatch--kaca" aria-hidden="true">🫧</span>' +
+            '<span>Kaca <small>(Liquid Glass)</small></span></button>' +
             '</div>';
 
         document.body.appendChild(wadah);

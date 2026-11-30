@@ -69,6 +69,10 @@ body .brand__mark,body .gtop__mark,body .uheader__mark{
 }
 body .brand__mark svg,body .gtop__mark svg{width:20px !important; height:20px !important; color:var(--ink) !important}
 body .brand__name,body .gtop__name,body .uheader__nama{color:var(--ink) !important; font-family:var(--display) !important; font-weight:800 !important; font-size:1.1rem !important}
+/* footer landing berlatar GELAP: tanpa ini nama "Ujianku" di footer
+   ditimpa --ink (gelap) di atas latar gelap → tidak terlihat sama sekali.
+   Ditemukan saat audit kontras tema Kaca; bug ini ada di semua tema. */
+body .foot .brand__name{color:inherit !important}
 body .nav a,body .gtop__nav a{
   color:var(--ink-soft) !important; font-weight:700 !important; font-size:.9rem !important;
   border-radius:999px !important; padding:8px 14px !important; transition:all .15s ease !important;

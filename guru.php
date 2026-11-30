@@ -647,6 +647,10 @@ html, body {
     width: 100%;
     border-collapse: collapse;
     font-size: 15px;
+    /* border-collapse + width:100% tetap bisa melebar melewati kartu
+       kalau isi sel tidak bisa menyusut. Batasi ke lebar induk. */
+    box-sizing: border-box;
+    max-width: 100%;
 }
 .akun-tabel th,
 .akun-tabel td {
@@ -699,6 +703,17 @@ html, body {
     .akun-grid {
         grid-template-columns: 1fr;
     }
+    /* Menu atas: banyak tautan nowrap, dan .topbar__in tidak boleh wrap,
+       jadi "Log Out" terdorong keluar layar di tablet (768px). */
+    .topbar__in {
+        flex-wrap: wrap;
+        row-gap: 8px;
+    }
+    .nav {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 14px;
+    }
 }
 @media (max-width: 600px) {
     .akun-panel {
@@ -710,6 +725,23 @@ html, body {
     .akun-backup .btn {
         width: 100%;
     }
+    /* tabel daftar akun tidak bisa menyusut di bawah lebar isinya;
+       beri gulir sendiri supaya tidak menembus kartu. */
+    .akun-daftar {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .akun-tabel {
+        font-size: 13px;
+    }
+    .akun-tabel th,
+    .akun-tabel td {
+        padding: 8px;
+    }
+    .akun-tabel .btn {
+        padding: 8px 12px;
+        font-size: .8rem;
+    }
 }
 
     </style>
@@ -720,11 +752,12 @@ html, body {
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="manifest.json">
-<script src="assets/js/tema.js?v=3"></script>
-<link rel="stylesheet" href="assets/css/tema.css?v=7">
+<script src="assets/js/tema.js?v=4"></script>
+<link rel="stylesheet" href="assets/css/tema.css?v=8">
 <link rel="stylesheet" href="assets/css/quiziz.css?v=14">
 <link rel="stylesheet" href="assets/css/tema-natural.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
+<link rel="stylesheet" href="assets/css/tema-kaca.css?v=1">
 </head>
 
 <body>
