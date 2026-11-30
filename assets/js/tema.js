@@ -30,7 +30,42 @@
         } else {
             document.documentElement.setAttribute("data-tema", nama);
         }
+        sinkronBar(nama);
         try { localStorage.setItem(KUNCI, nama); } catch (e) { /* abaikan */ }
+    }
+
+    // ---------- 1b. samakan warna bar browser & kontrol bawaan ----------
+    // Tanpa ini: di HP bar browser tetap kuning walau tema gelap, dan
+    // scrollbar / komponen bawaan tetap versi terang. Itu yang membuat
+    // pergantian tema terlihat "tidak sinkron".
+    var WARNA_BAR = { quiziz: "#FFD60A", natural: "#FFFFFF", gelap: "#0E1116" };
+
+    function sinkronBar(nama) {
+        var warna = WARNA_BAR[nama] || WARNA_BAR.quiziz;
+
+        // kalau halaman punya top bar, pakai warna aslinya supaya benar-benar nyambung
+        var bar = document.querySelector(".gtop, .topbar, .site-header, body > header");
+        if (bar) {
+            var c = getComputedStyle(bar).backgroundColor;
+            // hanya pakai kalau benar-benar solid — warna transparan diabaikan browser
+            var m = /rgba?\(([^)]+)\)/.exec(c || "");
+            if (m) {
+                var p = m[1].split(",").map(function (x) { return parseFloat(x); });
+                var alfa = p.length > 3 ? p[3] : 1;
+                if (alfa >= 0.9) warna = "rgb(" + p[0] + ", " + p[1] + ", " + p[2] + ")";
+            }
+        }
+
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (!meta) {
+            meta = document.createElement("meta");
+            meta.setAttribute("name", "theme-color");
+            (document.head || document.documentElement).appendChild(meta);
+        }
+        meta.setAttribute("content", warna);
+
+        // kontrol bawaan (scrollbar, date picker, select) ikut versi tema
+        document.documentElement.style.colorScheme = (nama === "gelap") ? "dark" : "";
     }
 
     pasangTema(temaTersimpan());
@@ -100,6 +135,9 @@
         });
 
         segarkanTanda();
+
+        // top bar baru ada sekarang; samakan warna bar sekali lagi
+        sinkronBar(temaTersimpan());
     }
 
     if (document.readyState === "loading") {

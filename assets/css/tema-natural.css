@@ -639,18 +639,29 @@ html[data-tema="natural"] body .info-box{
 
 /* ---------- 9. pengatur tema ---------- */
 .pengatur-tema{
-  position:fixed; right:18px; bottom:18px; z-index:99990;
+  position:fixed; right:12px; bottom:12px; z-index:99990;
   font-family:var(--ui,'Nunito',system-ui,sans-serif);
 }
+/* Beri ruang di bawah halaman supaya isi (tombol) tidak pernah tertutup
+   permanen oleh tombol tema yang mengambang di kanan-bawah. Tanpa ini,
+   tombol seperti "Impor CSV / Word" bisa tertimpa saat discroll. */
+@media (max-width: 900px){
+  body{ padding-bottom:82px }
+}
 .pengatur-tema__tombol{
-  width:48px; height:48px; border-radius:50%;
+  width:44px; height:44px; border-radius:50%;
   display:grid; place-items:center;
-  cursor:pointer; font-size:20px;
+  cursor:pointer; font-size:19px;
   background:#FFFFFF; color:var(--ink,#161616);
   border:2px solid var(--ink,#161616);
   box-shadow:0 3px 0 var(--ink,#161616);
-  transition:transform .15s ease, box-shadow .15s ease;
+  transition:transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+  opacity:.72;
 }
+/* redup saat diam supaya isi di bawahnya tetap terbaca, penuh saat disentuh */
+.pengatur-tema__tombol:hover,
+.pengatur-tema__tombol:focus-visible,
+.pengatur-tema__tombol[aria-expanded="true"]{ opacity:1 }
 .pengatur-tema__tombol:hover{ transform:translateY(-2px) }
 .pengatur-tema__tombol[aria-expanded="true"]{ transform:translateY(1px); box-shadow:0 1px 0 var(--ink,#161616) }
 .pengatur-tema__menu{

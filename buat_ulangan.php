@@ -293,10 +293,10 @@ if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'guru') {
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="manifest.json">
-<script src="assets/js/tema.js?v=2"></script>
-<link rel="stylesheet" href="assets/css/tema.css?v=6">
+<script src="assets/js/tema.js?v=3v=3"></script>
+<link rel="stylesheet" href="assets/css/tema.css?v=7v=7">
 <link rel="stylesheet" href="assets/css/quiziz.css?v=13">
-<link rel="stylesheet" href="assets/css/tema-natural.css?v=14">
+<link rel="stylesheet" href="assets/css/tema-natural.css?v=15v=15">
 <link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 </head>
 <body>
@@ -392,23 +392,26 @@ if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'guru') {
                 Kelas
             </label>
 
-            <select id="kelas">
+            <select id="kelas" name="kelas">
 
                 <option value="">
                     Pilih kelas
                 </option>
 
-                <option>
-                    X RPL
-                </option>
-
-                <option>
-                    XI RPL
-                </option>
-
-                <option>
-                    XII RPL
-                </option>
+                <?php
+                // 10/11/12 x RPL/TITL/TKJ/DKV/MP/BR — dibuat sekali di sini
+                // supaya tidak ada kelas yang kelewat saat menambah jurusan baru.
+                $kelasTingkat = ['10' => 'Kelas 10 (X)', '11' => 'Kelas 11 (XI)', '12' => 'Kelas 12 (XII)'];
+                $kelasJurusan = ['RPL', 'TITL', 'TKJ', 'DKV', 'MP', 'BR'];
+                foreach ($kelasTingkat as $angka => $label) {
+                    foreach ($kelasJurusan as $jurusan) {
+                        $nilai = $angka . ' ' . $jurusan;
+                        echo '<option value="' . htmlspecialchars($nilai, ENT_QUOTES) . '">'
+                           . htmlspecialchars($label . ' — ' . $jurusan, ENT_QUOTES)
+                           . "</option>\n";
+                    }
+                }
+                ?>
 
             </select>
 
@@ -449,6 +452,6 @@ if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'guru') {
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="login.js"></script>
 <script src="assets/js/notifikasi.js"></script>
-<script src="buat_ulangan.js"></script>
+<script src="buat_ulangan.js?v=2"></script>
 </body>
 </html>

@@ -13,3 +13,7 @@ dist/
 data/coba_login.json
 url-publik.txt
 *.log
+
+# berkas zip hasil kemas-deploy (berisi config.php + service_role key)
+ujianku.zip
+*.zip

@@ -18,7 +18,8 @@
 param(
   [string]$Tujuan = "dist",
   [switch]$TanpaKunci,
-  [switch]$TanpaZip
+  [switch]$TanpaZip,
+  [switch]$DenganCek
 )
 
 $ErrorActionPreference = "Stop"
@@ -33,6 +34,9 @@ New-Item -ItemType Directory -Force -Path $dist | Out-Null
 
 # halaman & logika PHP di root (semua *.php kecuali berkas khusus lokal)
 $phpDilewati = @('router.php', 'UjianSiswaController.php', 'murid.php', 'config.contoh.php')
+# cek-lingkungan.php hanya ikut kalau diminta (-DenganCek), supaya tidak
+# ter-upload ulang setiap update setelah halaman itu dihapus dari hosting.
+if (-not $DenganCek) { $phpDilewati += 'cek-lingkungan.php' }
 $php = Get-ChildItem -File -Filter *.php | Where-Object { $phpDilewati -notcontains $_.Name }
 
 # css & js root yang benar-benar dipanggil halaman (sisanya skrip dev)
@@ -53,7 +57,9 @@ foreach ($n in $rootLain) {
 Copy-Item "assets" $dist -Recurse -Force
 Copy-Item "api" $dist -Recurse -Force
 Copy-Item ".htaccess" $dist -Force
-Copy-Item "cek-lingkungan.php" $dist -Force
+if ($DenganCek) {
+  Write-Host "  (cek-lingkungan.php ikut - hapus lagi setelah dipakai)" -ForegroundColor DarkYellow
+}
 
 # config.php: berisi service_role -> hanya kalau diminta
 if (-not $TanpaKunci) {

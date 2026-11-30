@@ -258,6 +258,30 @@ function sb_ubah($tabel, $query, $baris) {
   return $kode >= 200 && $kode < 300;
 }
 
+// ------------------------------------------------------------
+// pilihan kelas standar: 10/11/12 x RPL/TITL/TKJ/DKV/MP/BR
+// dipakai <select> kelas di buat_ulangan, guru, admin.
+// $kosong = teks opsi pertama ('' berarti tanpa opsi kosong)
+// ------------------------------------------------------------
+function kelas_options(string $kosong = 'Pilih kelas', string $terpilih = ''): string {
+  $tingkat = ['10' => 'Kelas 10 (X)', '11' => 'Kelas 11 (XI)', '12' => 'Kelas 12 (XII)'];
+  $jurusan = ['RPL', 'TITL', 'TKJ', 'DKV', 'MP', 'BR'];
+  $out = '';
+  if ($kosong !== '') {
+    $out .= '<option value=""' . ($terpilih === '' ? ' selected' : '') . '>'
+          . htmlspecialchars($kosong) . '</option>';
+  }
+  foreach ($tingkat as $angka => $label) {
+    foreach ($jurusan as $j) {
+      $nilai = $angka . ' ' . $j;
+      $out .= '<option value="' . htmlspecialchars($nilai, ENT_QUOTES) . '"'
+            . ($terpilih === $nilai ? ' selected' : '') . '>'
+            . htmlspecialchars($label . ' - ' . $j, ENT_QUOTES) . '</option>';
+    }
+  }
+  return $out;
+}
+
 // normalkan teks jawaban isian: kecilkan + rapikan spasi.
 function normal_teks($s) {
   $s = trim((string) $s);

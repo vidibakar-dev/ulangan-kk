@@ -140,7 +140,9 @@ if (!durasi || Number(durasi) <= 0) {
                     tanggal_dimulai: tanggalDimulai,
                     tanggal_selesai: tanggalSelesai,
                     durasi: Number(durasi),
-                    deskripsi: deskripsi
+                    deskripsi: deskripsi,
+                    // kelas sasaran — sekarang benar-benar dikirim & disimpan
+                    kelas: (document.getElementById("kelas") || {}).value || ""
                 }),
             });
             const hasilBuat = await resBuat.json();

@@ -45,10 +45,10 @@ if (!$ulanganid || $kode === '' || !preg_match('/^\d{4,8}$/', $kode)) {
 .tunggu-label{font:700 12px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2,#8a8272);margin:0}
 @media (prefers-reduced-motion: reduce){.tunggu-titik span{animation:none}}
 </style>
-<script src="assets/js/tema.js?v=2"></script>
-<link rel="stylesheet" href="assets/css/tema.css?v=6">
+<script src="assets/js/tema.js?v=3v=3"></script>
+<link rel="stylesheet" href="assets/css/tema.css?v=7v=7">
 <link rel="stylesheet" href="assets/css/quiziz.css?v=13">
-<link rel="stylesheet" href="assets/css/tema-natural.css?v=14">
+<link rel="stylesheet" href="assets/css/tema-natural.css?v=15v=15">
 <link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 </head>
 <body>

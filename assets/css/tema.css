@@ -358,3 +358,18 @@ body .feature-card:nth-child(2){animation-delay:.06s} body .feature-card:nth-chi
 body .stat-card:nth-child(2){animation-delay:.06s} body .stat-card:nth-child(3){animation-delay:.12s}
 body.hal-login .panel{animation:floatY 4.5s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important}}
+
+/* ============================================================
+   PERBAIKAN GLOBAL: tombol tidak boleh melewati kotak induknya.
+   .btn di setiap halaman tidak menyetel box-sizing, jadi memakai
+   default `content-box`: width/inline-size 100% + padding 22px
+   membuat tombol 44px LEBIH LEBAR dari wadahnya. Itu penyebab
+   "Unduh Backup Data" (dan tombol lain) keluar dari kartu di HP.
+   ============================================================ */
+html body .btn,
+html body a.btn,
+html body button.btn{
+  box-sizing:border-box;
+  max-width:100%;
+}
+html body .btn > svg{ flex:none }

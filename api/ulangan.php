@@ -27,18 +27,31 @@ if ($aksi === 'tambah') {
   $selesai = trim($masuk['tanggal_selesai'] ?? '');
   $durasi = (int) ($masuk['durasi'] ?? 0);
   $deskripsi = trim($masuk['deskripsi'] ?? '');
+  $kelas = trim((string) ($masuk['kelas'] ?? ''));
+  if (mb_strlen($kelas) > 40) $kelas = mb_substr($kelas, 0, 40);
   if ($nama === '' || !$mapelid || $mulai === '' || $selesai === '' || !$durasi) {
     echo json_encode(['ok' => false, 'pesan' => 'data belum lengkap']);
     exit;
   }
-  $baru = sb_tambah('ulangan', [
+  $baris = [
     'mapelid' => $mapelid,
     'nama_ujian' => $nama,
     'tanggal_dimulai' => $mulai,
     'tanggal_selesai' => $selesai,
     'durasi' => $durasi,
     'deskripsi' => $deskripsi,
-  ]);
+  ];
+  if ($kelas !== '') $baris['kelas'] = $kelas;
+
+  $baru = sb_tambah('ulangan', $baris);
+
+  // Kolom `kelas` mungkin belum ada (migrasi migrations/tambah-kelas-ulangan.sql
+  // belum dijalankan). Jangan sampai guru tidak bisa membuat ulangan gara-gara
+  // satu kolom opsional: coba sekali lagi tanpa `kelas`.
+  if (!$baru && isset($baris['kelas'])) {
+    unset($baris['kelas']);
+    $baru = sb_tambah('ulangan', $baris);
+  }
   if (!$baru) {
     echo json_encode(['ok' => false, 'pesan' => 'gagal membuat ulangan']);
     exit;

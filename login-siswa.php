@@ -12,10 +12,10 @@
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="manifest.json">
-<script src="assets/js/tema.js?v=2"></script>
-<link rel="stylesheet" href="assets/css/tema.css?v=6">
+<script src="assets/js/tema.js?v=3v=3"></script>
+<link rel="stylesheet" href="assets/css/tema.css?v=7v=7">
 <link rel="stylesheet" href="assets/css/quiziz.css?v=13">
-<link rel="stylesheet" href="assets/css/tema-natural.css?v=14">
+<link rel="stylesheet" href="assets/css/tema-natural.css?v=15v=15">
 <link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 </head>
 <body class="hal-login">
@@ -90,7 +90,19 @@
         <label for="kelas">Kelas</label>
         <div class="wrap-in">
           <input type="text" id="kelas" name="kelas" placeholder="XI RPL 2"
-                 autocomplete="off" spellcheck="false" required>
+                 autocomplete="off" spellcheck="false" required list="daftar-kelas">
+          <datalist id="daftar-kelas">
+            <?php
+            // saran kelas standar (10/11/12 x RPL/TITL/TKJ/DKV/MP/BR).
+            // Tetap berupa isian bebas supaya akun lama (mis. "XI RPL 2")
+            // tidak terkunci gara-gara format baru.
+            foreach (['10', '11', '12'] as $tk) {
+                foreach (['RPL', 'TITL', 'TKJ', 'DKV', 'MP', 'BR'] as $jr) {
+                    echo '<option value="' . $tk . ' ' . $jr . '"></option>';
+                }
+            }
+            ?>
+          </datalist>
         </div>
         <span class="err">Kelas wajib diisi.</span>
       </div>

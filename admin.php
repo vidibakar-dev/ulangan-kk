@@ -257,7 +257,8 @@ html, body {
     font-weight: 700;
     color: var(--ink);
 }
-.akun-field input {
+.akun-field input,
+.akun-field select {
     font-family: var(--ui);
     font-size: 15px;
     color: var(--ink);
@@ -265,13 +266,17 @@ html, body {
     border-radius: 12px;
     padding: 12px 14px;
     background: var(--cream);
+    width: 100%;
+    min-height: 46px;
     transition: border-color .15s ease;
 }
-.akun-field input:focus-visible {
+.akun-field input:focus-visible,
+.akun-field select:focus-visible {
     outline: 3px solid var(--ink-line,var(--ink));
     outline-offset: 3px;
 }
-.akun-field input[aria-invalid="true"] {
+.akun-field input[aria-invalid="true"],
+.akun-field select[aria-invalid="true"] {
     border-color: #B42318;
     background: #FFF3F2;
 }
@@ -430,10 +435,10 @@ html, body {
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="manifest.json">
-<script src="assets/js/tema.js?v=2"></script>
-<link rel="stylesheet" href="assets/css/tema.css?v=6">
+<script src="assets/js/tema.js?v=3v=3"></script>
+<link rel="stylesheet" href="assets/css/tema.css?v=7v=7">
 <link rel="stylesheet" href="assets/css/quiziz.css?v=13">
-<link rel="stylesheet" href="assets/css/tema-natural.css?v=14">
+<link rel="stylesheet" href="assets/css/tema-natural.css?v=15v=15">
 <link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 </head>
 
@@ -618,7 +623,9 @@ html, body {
                         </div>
                         <div class="akun-field">
                             <label for="siswaKelas">Kelas</label>
-                            <input type="text" id="siswaKelas" name="siswaKelas" placeholder="Contoh: XI RPL 2" required maxlength="40">
+                            <select id="siswaKelas" name="siswaKelas" required>
+                            <?php echo kelas_options('Pilih kelas'); ?>
+                        </select>
                         </div>
                         <div class="akun-field akun-field--lebar">
                             <label for="siswaPassword">Password <small>(opsional)</small></label>

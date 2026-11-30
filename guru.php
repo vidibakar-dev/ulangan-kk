@@ -503,7 +503,8 @@ html, body {
     font-weight: 700;
     color: var(--ink);
 }
-.akun-field input {
+.akun-field input,
+.akun-field select {
     font-family: var(--ui);
     font-size: 15px;
     color: var(--ink);
@@ -515,13 +516,18 @@ html, body {
 
     background: var(--cream);
 
+    width: 100%;
+    min-height: 46px;
+
     transition: border-color .15s ease;
 }
-.akun-field input:focus-visible {
+.akun-field input:focus-visible,
+.akun-field select:focus-visible {
     outline: 3px solid var(--ink-line,var(--ink));
     outline-offset: 3px;
 }
-.akun-field input[aria-invalid="true"] {
+.akun-field input[aria-invalid="true"],
+.akun-field select[aria-invalid="true"] {
     border-color: #B42318;
     background: #FFF3F2;
 }
@@ -706,10 +712,10 @@ html, body {
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="manifest.json">
-<script src="assets/js/tema.js?v=2"></script>
-<link rel="stylesheet" href="assets/css/tema.css?v=6">
+<script src="assets/js/tema.js?v=3v=3"></script>
+<link rel="stylesheet" href="assets/css/tema.css?v=7v=7">
 <link rel="stylesheet" href="assets/css/quiziz.css?v=13">
-<link rel="stylesheet" href="assets/css/tema-natural.css?v=14">
+<link rel="stylesheet" href="assets/css/tema-natural.css?v=15v=15">
 <link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 </head>
 
@@ -852,6 +858,29 @@ html, body {
 
                     <div class="feature-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <rect x="3" y="3" width="18" height="18" rx="3"/>
+                            <line x1="12" y1="8" x2="12" y2="16"/>
+                            <line x1="8" y1="12" x2="16" y2="12"/>
+                        </svg>
+                    </div>
+
+                    <h3>Buat Ulangan</h3>
+
+                    <p>
+                        Mulai ulangan baru: nama,
+                        mata pelajaran, dan waktunya.
+                    </p>
+
+                    <a href="buat_ulangan.php">
+                        Buat Ulangan →
+                    </a>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                             <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
                         </svg>
                     </div>
@@ -944,7 +973,9 @@ html, body {
                             </div>
                             <div class="akun-field">
                                 <label for="pgmKelas">Untuk Kelas <small>(kosongkan = semua kelas)</small></label>
-                                <input type="text" id="pgmKelas" maxlength="40" placeholder="Contoh: XI RPL 2">
+                                <select id="pgmKelas">
+                    <?= kelas_options('Semua kelas') ?>
+                </select>
                             </div>
                             <div class="akun-aksi">
                                 <button type="submit" class="btn btn--utama" id="tombolPengumuman">Pasang Pengumuman</button>
@@ -987,7 +1018,9 @@ html, body {
 
                             <div class="akun-field">
                                 <label for="akunKelas">Kelas</label>
-                                <input type="text" id="akunKelas" name="akunKelas" placeholder="Contoh: XI RPL 2" required maxlength="40">
+                                <select id="akunKelas" name="akunKelas" required>
+                    <?= kelas_options('Pilih kelas') ?>
+                </select>
                             </div>
 
                             <div class="akun-field">
