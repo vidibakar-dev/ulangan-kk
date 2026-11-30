@@ -17,7 +17,8 @@
 
 param(
   [string]$Tujuan = "dist",
-  [switch]$TanpaKunci
+  [switch]$TanpaKunci,
+  [switch]$TanpaZip
 )
 
 $ErrorActionPreference = "Stop"
@@ -91,11 +92,54 @@ if (-not $TanpaKunci) {
   Write-Host "  - jangan di-commit ke git (dist/ sudah masuk .gitignore)" -ForegroundColor Yellow
   Write-Host "  - upload lewat FTP / File Manager, jangan zippy dibagikan" -ForegroundColor Yellow
 }
+
+# ============================================================
+#  BIKIN ZIP SIAP UPLOAD
+#  JANGAN pakai Compress-Archive atau ZipFile::CreateFromDirectory di sini.
+#  Di PowerShell 5.1 / .NET Framework keduanya menulis BACKSLASH pada nama
+#  entri ("api\admin.php"). Saat di-extract di Linux (Plesk/cPanel), backslash
+#  dianggap bagian nama berkas, jadi folder api\ dan assets\ TIDAK terbentuk
+#  dan situs rusak. Zip dibuat manual per entri dengan '/' sebagai pemisah.
+# ============================================================
+if (-not $TanpaZip) {
+  Add-Type -AssemblyName System.IO.Compression
+  Add-Type -AssemblyName System.IO.Compression.FileSystem
+
+  $zipPath = Join-Path $akar 'ujianku.zip'
+  if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
+
+  $fsZip = [System.IO.File]::Open($zipPath, [System.IO.FileMode]::CreateNew)
+  $arsip = New-Object System.IO.Compression.ZipArchive($fsZip, [System.IO.Compression.ZipArchiveMode]::Create)
+  foreach ($f in (Get-ChildItem $dist -Recurse -File | Sort-Object FullName)) {
+    $rel = $f.FullName.Substring($dist.Length + 1).Replace('\', '/')
+    $en = $arsip.CreateEntry($rel, [System.IO.Compression.CompressionLevel]::Optimal)
+    $st = $en.Open()
+    $data = [System.IO.File]::ReadAllBytes($f.FullName)
+    $st.Write($data, 0, $data.Length)
+    $st.Close()
+  }
+  $arsip.Dispose()
+  $fsZip.Close()
+
+  # verifikasi cepat: pastikan tidak ada backslash & folder penting utuh
+  $cek = [System.IO.Compression.ZipFile]::OpenRead($zipPath)
+  $nama = $cek.Entries | ForEach-Object { $_.FullName }
+  $cek.Dispose()
+  $salah = ($nama | Where-Object { $_ -match '\\' }).Count
+
+  Write-Host ""
+  Write-Host ("ZIP siap upload: {0}" -f $zipPath) -ForegroundColor Green
+  Write-Host ("  {0} entri, {1:N0} KB, backslash salah: {2}" -f $nama.Count, ((Get-Item $zipPath).Length / 1KB), $salah)
+  if ($salah -gt 0) { Write-Host "  PERINGATAN: zip berisi backslash, jangan diupload." -ForegroundColor Red }
+  if (-not ($nama -contains '.htaccess')) { Write-Host "  PERINGATAN: .htaccess tidak masuk zip." -ForegroundColor Red }
+}
+
 Write-Host ""
-Write-Host "Langkah upload (InfinityFree):" -ForegroundColor Cyan
-Write-Host "  1. Control Panel -> Online File Manager -> buka htdocs/"
-Write-Host "  2. hapus isi bawaan (kalau ada), lalu upload SEMUA isi dist\ ke htdocs/"
-Write-Host "     (upload dalam bentuk zip lalu Extract lebih cepat)"
-Write-Host "  3. buka https://domainmu/cek-lingkungan.php -> semua harus OK"
-Write-Host "  4. buka https://domainmu/cek-lingkungan.php?teks=1 untuk menyalin hasil"
-Write-Host "  5. HAPUS cek-lingkungan.php setelah beres"
+Write-Host "Langkah upload:" -ForegroundColor Cyan
+Write-Host "  1. buka File Manager hosting, masuk folder akar web"
+Write-Host "     (Plesk: httpdocs | cPanel: public_html)"
+Write-Host "  2. hapus berkas bawaan (index.html halaman default)"
+Write-Host "  3. Upload 'ujianku.zip' lalu klik kanan -> Extract Files, extract DI FOLDER ITU"
+Write-Host "  4. hapus ujianku.zip setelah selesai"
+Write-Host "  5. tes /landing.php, lalu /cek-lingkungan.php (harus semua OK)"
+Write-Host "  6. HAPUS cek-lingkungan.php setelah beres"
