@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 require_once __DIR__ . '/sesi.php';
 require __DIR__ . '/koneksi.php';
 if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'guru') {
@@ -504,7 +504,8 @@ html, body {
     color: var(--ink);
 }
 .akun-field input,
-.akun-field select {
+.akun-field select,
+.akun-field textarea {
     font-family: var(--ui);
     font-size: 15px;
     color: var(--ink);
@@ -516,18 +517,24 @@ html, body {
 
     background: var(--cream);
 
+    /* WAJIB: tanpa ini `width:100%` dan `min-height` menambah padding,
+       sehingga field melebar keluar kartu (dan jadi terlalu tinggi). */
+    box-sizing: border-box;
     width: 100%;
+    max-width: 100%;
     min-height: 46px;
 
     transition: border-color .15s ease;
 }
 .akun-field input:focus-visible,
-.akun-field select:focus-visible {
+.akun-field select:focus-visible,
+.akun-field textarea:focus-visible {
     outline: 3px solid var(--ink-line,var(--ink));
     outline-offset: 3px;
 }
 .akun-field input[aria-invalid="true"],
-.akun-field select[aria-invalid="true"] {
+.akun-field select[aria-invalid="true"],
+.akun-field textarea[aria-invalid="true"] {
     border-color: #B42318;
     background: #FFF3F2;
 }
@@ -712,10 +719,10 @@ html, body {
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="manifest.json">
-<script src="assets/js/tema.js?v=3v=3"></script>
-<link rel="stylesheet" href="assets/css/tema.css?v=7v=7">
-<link rel="stylesheet" href="assets/css/quiziz.css?v=13">
-<link rel="stylesheet" href="assets/css/tema-natural.css?v=15v=15">
+<script src="assets/js/tema.js?v=3"></script>
+<link rel="stylesheet" href="assets/css/tema.css?v=7">
+<link rel="stylesheet" href="assets/css/quiziz.css?v=14">
+<link rel="stylesheet" href="assets/css/tema-natural.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 </head>
 

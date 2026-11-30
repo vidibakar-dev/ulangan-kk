@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 require_once __DIR__ . '/sesi.php';
 // session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
 session_write_close();
@@ -54,8 +54,8 @@ $nama = $_SESSION['nama'] ?? 'Siswa';
 .pratinjau__kelas{color:var(--ink-soft);font-size:.88rem;font-weight:600}
 
 .statistik{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
-.stat{background:var(--paper);border:var(--bd);border-radius:14px;padding:14px 12px;text-align:center}
-.stat span{display:block;font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px;white-space:nowrap}
+.stat{background:var(--paper);border:var(--bd);border-radius:14px;padding:14px 12px;text-align:center;min-width:0}
+.stat span{display:block;font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
 .stat strong{font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1;font-variant-numeric:tabular-nums}
 
 fieldset.pilih{border:0;margin:0 0 20px;padding:0;min-width:0}
@@ -170,10 +170,10 @@ fieldset.pilih legend{font-family:var(--display);font-weight:800;font-size:1.05r
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="manifest.json">
-<script src="assets/js/tema.js?v=3v=3"></script>
-<link rel="stylesheet" href="assets/css/tema.css?v=7v=7">
-<link rel="stylesheet" href="assets/css/quiziz.css?v=13">
-<link rel="stylesheet" href="assets/css/tema-natural.css?v=15v=15">
+<script src="assets/js/tema.js?v=3"></script>
+<link rel="stylesheet" href="assets/css/tema.css?v=7">
+<link rel="stylesheet" href="assets/css/quiziz.css?v=14">
+<link rel="stylesheet" href="assets/css/tema-natural.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 </head>
 <body>

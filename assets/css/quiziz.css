@@ -898,6 +898,10 @@ body .summary-card h3{ font-family:var(--ui) !important; font-weight:900 !import
 body .hasil-table-wrapper{
   border:2px solid var(--ink-line,var(--ink)) !important; border-radius:var(--r-lg) !important;
   overflow:auto !important; box-shadow:var(--sh-card) !important; background:var(--paper) !important;
+  /* border 2px tiap sisi ikut terhitung, tanpa ini wadah 4px lebih lebar
+     dari kartu induknya (melewati batas kotak). */
+  box-sizing:border-box !important;
+  max-width:100% !important;
 }
 body .hasil-table thead{ background:var(--ink) !important }
 body .hasil-table th{

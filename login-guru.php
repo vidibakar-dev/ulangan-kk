@@ -1,4 +1,4 @@
-﻿<?php $salah = !empty($_GET['salah']); $terkunci = !empty($_GET['terkunci']); ?>
+<?php $salah = !empty($_GET['salah']); $terkunci = !empty($_GET['terkunci']); ?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -12,10 +12,10 @@
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="manifest.json">
-<script src="assets/js/tema.js?v=3v=3"></script>
-<link rel="stylesheet" href="assets/css/tema.css?v=7v=7">
-<link rel="stylesheet" href="assets/css/quiziz.css?v=13">
-<link rel="stylesheet" href="assets/css/tema-natural.css?v=15v=15">
+<script src="assets/js/tema.js?v=3"></script>
+<link rel="stylesheet" href="assets/css/tema.css?v=7">
+<link rel="stylesheet" href="assets/css/quiziz.css?v=14">
+<link rel="stylesheet" href="assets/css/tema-natural.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 </head>
 <body class="hal-login">

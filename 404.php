@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 http_response_code(404);
 ?>
 <!DOCTYPE html>
@@ -88,10 +88,10 @@ http_response_code(404);
     outline-offset: 3px;
   }
 </style>
-<script src="assets/js/tema.js?v=3v=3"></script>
-<link rel="stylesheet" href="assets/css/tema.css?v=7v=7">
-<link rel="stylesheet" href="assets/css/quiziz.css?v=13">
-<link rel="stylesheet" href="assets/css/tema-natural.css?v=15v=15">
+<script src="assets/js/tema.js?v=3"></script>
+<link rel="stylesheet" href="assets/css/tema.css?v=7">
+<link rel="stylesheet" href="assets/css/quiziz.css?v=14">
+<link rel="stylesheet" href="assets/css/tema-natural.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 </head>
 <body>

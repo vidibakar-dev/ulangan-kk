@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 require_once __DIR__ . '/sesi.php';
 require __DIR__ . '/koneksi.php';
 if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'admin') {
@@ -258,7 +258,8 @@ html, body {
     color: var(--ink);
 }
 .akun-field input,
-.akun-field select {
+.akun-field select,
+.akun-field textarea {
     font-family: var(--ui);
     font-size: 15px;
     color: var(--ink);
@@ -266,17 +267,25 @@ html, body {
     border-radius: 12px;
     padding: 12px 14px;
     background: var(--cream);
+
+    /* WAJIB: tanpa ini width:100% + min-height menambah padding,
+       field melebar keluar kartu dan jadi terlalu tinggi. */
+    box-sizing: border-box;
     width: 100%;
+    max-width: 100%;
     min-height: 46px;
+
     transition: border-color .15s ease;
 }
 .akun-field input:focus-visible,
-.akun-field select:focus-visible {
+.akun-field select:focus-visible,
+.akun-field textarea:focus-visible {
     outline: 3px solid var(--ink-line,var(--ink));
     outline-offset: 3px;
 }
 .akun-field input[aria-invalid="true"],
-.akun-field select[aria-invalid="true"] {
+.akun-field select[aria-invalid="true"],
+.akun-field textarea[aria-invalid="true"] {
     border-color: #B42318;
     background: #FFF3F2;
 }
@@ -366,6 +375,8 @@ html, body {
     width: 100%;
     border-collapse: collapse;
     font-size: 15px;
+    box-sizing: border-box;
+    max-width: 100%;
 }
 .akun-tabel th,
 .akun-tabel td {
@@ -426,6 +437,22 @@ html, body {
     .akun-backup .btn { width: 100%; }
     .akun-tabel th:nth-child(3),
     .akun-tabel td:nth-child(3) { display: none; }
+    /* tabel akun tidak bisa menyusut di bawah lebar isinya; beri gulir
+       supaya kolom AKSI tidak terpotong di layar kecil. */
+    .akun-daftar { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .akun-tabel { font-size: 13px; }
+    .akun-tabel th,
+    .akun-tabel td { padding: 8px; }
+    .akun-tabel .btn { padding: 8px 12px; font-size: .8rem; }
+}
+/* ============================================================
+   PERBAIKAN: menu atas meluber di lebar tablet (<=900px).
+   .nav berisi banyak tautan nowrap dan .topbar__in tidak boleh
+   wrap, jadi tautan "Log Out" terdorong keluar layar.
+   ============================================================ */
+@media (max-width: 900px) {
+    .topbar__in { flex-wrap: wrap; row-gap: 8px; }
+    .nav { flex-wrap: wrap; gap: 14px; justify-content: flex-end; }
 }
 </style>
     <meta charset="UTF-8">
@@ -435,10 +462,10 @@ html, body {
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="manifest.json">
-<script src="assets/js/tema.js?v=3v=3"></script>
-<link rel="stylesheet" href="assets/css/tema.css?v=7v=7">
-<link rel="stylesheet" href="assets/css/quiziz.css?v=13">
-<link rel="stylesheet" href="assets/css/tema-natural.css?v=15v=15">
+<script src="assets/js/tema.js?v=3"></script>
+<link rel="stylesheet" href="assets/css/tema.css?v=7">
+<link rel="stylesheet" href="assets/css/quiziz.css?v=14">
+<link rel="stylesheet" href="assets/css/tema-natural.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 </head>
 
