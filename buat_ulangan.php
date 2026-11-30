@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/sesi.php';
+require_once __DIR__ . '/kelas.php';
 // session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
 session_write_close();
 if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'guru') {
@@ -398,20 +399,7 @@ if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'guru') {
                     Pilih kelas
                 </option>
 
-                <?php
-                // 10/11/12 x RPL/TITL/TKJ/DKV/MP/BR — dibuat sekali di sini
-                // supaya tidak ada kelas yang kelewat saat menambah jurusan baru.
-                $kelasTingkat = ['10' => 'Kelas 10 (X)', '11' => 'Kelas 11 (XI)', '12' => 'Kelas 12 (XII)'];
-                $kelasJurusan = ['RPL', 'TITL', 'TKJ', 'DKV', 'MP', 'BR'];
-                foreach ($kelasTingkat as $angka => $label) {
-                    foreach ($kelasJurusan as $jurusan) {
-                        $nilai = $angka . ' ' . $jurusan;
-                        echo '<option value="' . htmlspecialchars($nilai, ENT_QUOTES) . '">'
-                           . htmlspecialchars($label . ' — ' . $jurusan, ENT_QUOTES)
-                           . "</option>\n";
-                    }
-                }
-                ?>
+                <?= kelas_options('Pilih kelas') ?>
 
             </select>
 

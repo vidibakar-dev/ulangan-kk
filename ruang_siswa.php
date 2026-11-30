@@ -25,7 +25,7 @@ if (!$ulanganid || $kode === '' || !preg_match('/^\d{4,8}$/', $kode)) {
 <title>Ruang Ujian &middot; Ujianku</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="login.css?v=5">
+<link rel="stylesheet" href="login.css?v=6">
 <link rel="stylesheet" href="assets/css/notifikasi.css?v=2">
 <style>
 .tunggu-wadah{min-height:100dvh;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:radial-gradient(circle at 18% 14%, #FFF1A8 0, transparent 34%),radial-gradient(circle at 84% 82%, #FFF1A8 0, transparent 30%),#FFD60A}

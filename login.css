@@ -498,3 +498,13 @@ input:user-invalid:focus-visible{box-shadow:5px 5px 0 var(--red);}
   .panel{transform:none;}
   *{transition-duration:.001ms !important;}
 }
+
+/* ============================================================
+   Pita dekoratif (.ticker) memakai position:fixed di bawah layar.
+   Saat keyboard HP terbuka, elemen fixed ikut terdorong ke atas
+   sehingga garis atasnya (border 2px) tampil sebagai GARIS PANJANG
+   melintang di atas form. Sembunyikan selama kolom sedang diisi.
+   ============================================================ */
+body:has(input:focus) .ticker,
+body:has(textarea:focus) .ticker,
+body:has(select:focus) .ticker { display: none; }

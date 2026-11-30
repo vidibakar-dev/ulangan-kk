@@ -32,7 +32,7 @@ $daftar = sb_ambil('ulangan', 'select=ulanganid,nama_ujian,status,mapel(nama_map
 <title><?php echo htmlspecialchars($judul); ?> &middot; Ujianku</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="login.css?v=5">
+<link rel="stylesheet" href="login.css?v=6">
 <link rel="stylesheet" href="assets/css/notifikasi.css?v=2">
 <link rel="stylesheet" href="assets/css/topbar-guru.css">
 <style>

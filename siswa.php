@@ -96,7 +96,7 @@ foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
 <title>Ulangan Aktif &middot; Ujianku</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="login.css?v=5">
+<link rel="stylesheet" href="login.css?v=6">
 <style>
 .lewati{
   position:absolute;inset-block-start:-64px;inset-inline-start:16px;z-index:40;

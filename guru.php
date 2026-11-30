@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/sesi.php';
 require __DIR__ . '/koneksi.php';
+require_once __DIR__ . '/kelas.php';
 if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'guru') {
   header('Location: login-guru.php');
   exit;

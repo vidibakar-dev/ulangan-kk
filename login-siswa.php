@@ -1,4 +1,6 @@
-<?php $salah = !empty($_GET['salah']); $terkunci = !empty($_GET['terkunci']); ?>
+<?php
+$salah = !empty($_GET['salah']); $terkunci = !empty($_GET['terkunci']);
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -8,7 +10,7 @@
 <title>Masuk Siswa &middot; Ujianku</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="login.css?v=5">
+<link rel="stylesheet" href="login.css?v=6">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="manifest.json">
@@ -90,19 +92,7 @@
         <label for="kelas">Kelas</label>
         <div class="wrap-in">
           <input type="text" id="kelas" name="kelas" placeholder="XI RPL 2"
-                 autocomplete="off" spellcheck="false" required list="daftar-kelas">
-          <datalist id="daftar-kelas">
-            <?php
-            // saran kelas standar (10/11/12 x RPL/TITL/TKJ/DKV/MP/BR).
-            // Tetap berupa isian bebas supaya akun lama (mis. "XI RPL 2")
-            // tidak terkunci gara-gara format baru.
-            foreach (['10', '11', '12'] as $tk) {
-                foreach (['RPL', 'TITL', 'TKJ', 'DKV', 'MP', 'BR'] as $jr) {
-                    echo '<option value="' . $tk . ' ' . $jr . '"></option>';
-                }
-            }
-            ?>
-          </datalist>
+                 autocomplete="off" spellcheck="false" autocapitalize="characters" required>
         </div>
         <span class="err">Kelas wajib diisi.</span>
       </div>
