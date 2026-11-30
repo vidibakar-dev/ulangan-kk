@@ -81,7 +81,7 @@
       <div class="field">
         <label for="nama">Nama guru</label>
         <div class="wrap-in">
-          <input type="text" id="nama" name="nama" placeholder="Bu Suci Miasih"
+          <input type="text" id="nama" name="nama" placeholder="Nama Anda"
                  autocomplete="username" spellcheck="false" required>
         </div>
         <span class="err">Nama wajib diisi.</span>

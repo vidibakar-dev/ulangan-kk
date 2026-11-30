@@ -83,7 +83,7 @@ $salah = !empty($_GET['salah']); $terkunci = !empty($_GET['terkunci']);
       <div class="field">
         <label for="nama">Nama siswa</label>
         <div class="wrap-in">
-          <input type="text" id="nama" name="nama" placeholder="Steve"
+          <input type="text" id="nama" name="nama" placeholder="Nama Anda"
                  autocomplete="username" spellcheck="false" required>
         </div>
         <span class="err">Nama wajib diisi.</span>
@@ -92,7 +92,7 @@ $salah = !empty($_GET['salah']); $terkunci = !empty($_GET['terkunci']);
       <div class="field">
         <label for="kelas">Kelas</label>
         <div class="wrap-in">
-          <input type="text" id="kelas" name="kelas" placeholder="XI RPL 2"
+          <input type="text" id="kelas" name="kelas" placeholder="Kelas Anda"
                  autocomplete="off" spellcheck="false" autocapitalize="characters" required>
         </div>
         <span class="err">Kelas wajib diisi.</span>

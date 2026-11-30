@@ -81,7 +81,7 @@
       <div class="field">
         <label for="nama">Nama admin</label>
         <div class="wrap-in">
-          <input type="text" id="nama" name="nama" placeholder="Admin Utama"
+          <input type="text" id="nama" name="nama" placeholder="Nama Anda"
                  autocomplete="username" spellcheck="false" required>
         </div>
         <span class="err">Nama wajib diisi.</span>
