@@ -225,7 +225,7 @@ body{
   .flow{grid-template-columns:1fr;gap:20px;}
   .nav{display:none;}
 }
-@media (max-width:560px){
+@media (max-width:600px){
   .entry__link{display:none;}
   .facts{flex-direction:column;gap:10px;}
   .cta-row .btn{inline-size:100%;}

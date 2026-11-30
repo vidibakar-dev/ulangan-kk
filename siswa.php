@@ -96,7 +96,7 @@ foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
 <title>Ulangan Aktif &middot; Ujianku</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="login.css?v=6">
+<link rel="stylesheet" href="login.css?v=7">
 <style>
 .lewati{
   position:absolute;inset-block-start:-64px;inset-inline-start:16px;z-index:40;
@@ -242,7 +242,7 @@ foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
 }
 .pesan-kode[hidden]{display:none}
 
-@media (max-width:640px){
+@media (max-width:600px){
   .kepala{flex-direction:column-reverse;gap:14px}
   .chip-kelas{align-self:flex-start}
   .kepala__aksi{align-self:flex-start;justify-content:flex-start}
@@ -267,11 +267,12 @@ foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="manifest.json">
 <script src="assets/js/tema.js?v=4"></script>
-<link rel="stylesheet" href="assets/css/tema.css?v=8">
-<link rel="stylesheet" href="assets/css/quiziz.css?v=14">
+<link rel="stylesheet" href="assets/css/tema.css?v=9">
+<link rel="stylesheet" href="assets/css/quiziz.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-natural.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 <link rel="stylesheet" href="assets/css/tema-kaca.css?v=1">
+<link rel="stylesheet" href="assets/css/layar-besar.css?v=1">
 </head>
 <body>
 

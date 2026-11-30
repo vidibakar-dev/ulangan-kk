@@ -252,7 +252,7 @@ body.hal-login .panel__no{font-size:.7rem !important; letter-spacing:.08em !impo
 body.hal-login .bg-dots{opacity:.35 !important}
 body.hal-login .bg-spot{opacity:.12 !important}
 body.hal-login .ticker{border-top:2.5px solid var(--ink-line,var(--ink)) !important}
-@media (max-width:640px){
+@media (max-width:600px){
   body.hal-login .stage{padding:72px 16px 80px !important; place-content:start center !important}
   body.hal-login .panel{transform:none !important}
   body.hal-login .panel:hover{transform:none !important}
@@ -288,7 +288,7 @@ body .tunggu-kartu{border:2.5px solid var(--ink-line,var(--ink)) !important; bor
 body .tunggu-pin{background:var(--yellow) !important; color:var(--ink) !important; border:2.5px solid var(--ink-line,var(--ink)) !important; font-family:var(--display) !important; font-weight:800 !important}
 
 /* ---------- ujian ---------- */
-body .container{max-width:760px !important; margin:0 auto !important; padding:24px 16px !important}
+body .container{max-width:900px !important; margin:0 auto !important; padding:24px 16px !important}
 body .info{background:var(--paper) !important; border:2.5px solid var(--ink-line,var(--ink)) !important; border-radius:18px !important; box-shadow:var(--shadow-sm) !important; padding:20px !important}
 body .info h1{font-family:var(--display) !important; font-weight:800 !important}
 body .question-box{background:var(--paper) !important; border:2.5px solid var(--ink-line,var(--ink)) !important; border-radius:18px !important; box-shadow:var(--shadow-sm) !important; padding:24px !important}

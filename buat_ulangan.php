@@ -56,7 +56,7 @@ if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'guru') {
     color: var(--ink-soft);
     font-size: 18px;
     line-height: 1.6;
-    max-width: 650px;
+    max-width:600px;
 }
 .ulangan-header .eyebrow {
     color: var(--ink-soft);
@@ -216,7 +216,7 @@ if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'guru') {
     transform: translate(-2px, -2px);
     box-shadow: 6px 6px 0 var(--line);
 }
-@media (max-width: 700px) {
+@media (max-width:900px) {
 
     .buat-ulangan {
         padding-top: 30px;
@@ -288,18 +288,19 @@ if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'guru') {
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Buat Ulangan · Ujianku</title>
-    <link rel="stylesheet" href="assets/css/notifikasi.css?v=2">
-    <link rel="stylesheet" href="assets/css/topbar-guru.css">
+    <link rel="stylesheet" href="assets/css/notifikasi.css?v=3">
+    <link rel="stylesheet" href="assets/css/topbar-guru.css?v=2">
     <style>.buat-ulangan{padding-top:28px;min-height:calc(100dvh - 60px);box-sizing:border-box}</style>
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="manifest.json">
 <script src="assets/js/tema.js?v=4"></script>
-<link rel="stylesheet" href="assets/css/tema.css?v=8">
-<link rel="stylesheet" href="assets/css/quiziz.css?v=14">
+<link rel="stylesheet" href="assets/css/tema.css?v=9">
+<link rel="stylesheet" href="assets/css/quiziz.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-natural.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 <link rel="stylesheet" href="assets/css/tema-kaca.css?v=1">
+<link rel="stylesheet" href="assets/css/layar-besar.css?v=1">
 </head>
 <body>
     <?php include __DIR__ . '/topbar-guru.php'; ?>

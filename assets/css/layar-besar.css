@@ -1,0 +1,88 @@
+/* ============================================================
+   layar-besar.css — skala untuk layar lebar (proyektor / TV / laptop)
+
+   Kenapa ada berkas ini:
+   Seluruh desain sebelumnya hanya punya aturan `max-width` (batas atas).
+   Di atas 900px TIDAK ADA satu aturan pun, jadi di 1280x720 atau
+   1920x1080 ukuran teks tetap sama seperti di HP: 12-15px. Dilihat dari
+   jarak 3-4 meter di proyektor itu tidak terbaca.
+
+   Cara kerja: naikkan ukuran dasar <html> (font-size). Karena hampir semua
+   ukuran di aplikasi ini memakai rem, satu angka ini menaikkan seluruh
+   teks secara proporsional tanpa mengubah tata letak (lebar, padding, dan
+   grid tetap dalam px). Setelah itu beberapa teks yang sengaja dipatok
+   piksel dinaikkan manual di bawah.
+
+   Dimuat PALING AKHIR di semua halaman.
+   ============================================================ */
+
+/* ---------- 1. laptop / TV 1366-1599 ---------- */
+@media (min-width:1200px){
+  html{ font-size:17.5px; }
+
+  /* --- teks yang dipatok px, tidak ikut naik sendiri --- */
+  body .dashboard-header p,
+  body .hasil-header p{
+    font-size:1.06rem !important;
+    line-height:1.62 !important;
+  }
+  body .stat-detail,
+  body .stat-detail strong{ font-size:1rem !important }
+  body .akun-tabel{ font-size:.94rem !important }
+  body .hasil-table th{ font-size:.84rem !important }
+  body .hasil-table td{ font-size:.94rem !important }
+  body .summary-card span{ font-size:.84rem !important }
+  body .summary-card strong{ font-size:1.3rem !important }
+
+  /* --- keterbacaan: jarak baris & lebar baris --- */
+  body p, body li{ line-height:1.62 }
+  body .dashboard-header p,
+  body .kepala__sub,
+  body .hasil-header p{ max-width:62ch }
+
+  /* --- tombol & kolom isian ikut naik supaya tidak "kurus" --- */
+  body :is(.btn,.cta,.save-btn,.ruang-btn,.tombol,.primary-btn,.btn-primary,
+           .toko-beli,.koreksi-simpan,.salin-tombol-kecil,.urutkan-tombol,
+           .btn--utama,.btn--garis,.btn--ghost,.btn-secondary,.mini-btn){
+    min-height:44px;
+  }
+  body :is(input,select,textarea):not([type="checkbox"]):not([type="radio"]):not([type="file"]){
+    min-height:48px;
+  }
+
+  /* --- latar aurora tema kaca: ikut dihidupkan dari sini juga --- */
+  body::before{ background-size:32px 32px }
+}
+
+/* ---------- 2. proyektor / monitor besar >= 1600 ---------- */
+@media (min-width:1600px){
+  html{ font-size:20px; }
+
+  body .dashboard-header p,
+  body .hasil-header p{ font-size:1.05rem !important }
+
+  /* judul halaman: beri ruang lebih, jangan sampai terlalu rapat */
+  body :is(.dashboard-header h1,.hasil-header h1,.bagian__judul,
+           .judul-header,.kepala h1){ line-height:1.02 }
+
+  /* kartu fitur & statistik: jarak antar kartu ikut lega */
+  body .dashboard-stats,
+  body .feature-grid{ gap:24px }
+
+  /* tabel hasil: baris lebih tinggi supaya tidak berdesakan di proyektor */
+  body .hasil-table :is(td,th){ padding-block:14px }
+  body .akun-tabel :is(td,th){ padding-block:12px }
+
+  /* kartu statistik tidak lagi menyisakan blok putih kosong raksasa */
+  body .stat-card{ padding:34px }
+}
+
+/* ---------- 3. layar sangat lebar: batasi panjang baris ---------- */
+@media (min-width:1900px){
+  /* Teks yang terlalu panjang susah diikuti mata. Paragraf dibatasi,
+     tapi grid/kartu tetap memakai seluruh lebar. */
+  body :is(.dashboard-header p,.hasil-header p,.kepala__sub,
+           .petunjuk,.hint,.keamanan__sub,.progres__sub,.toko__sub){
+    max-width:64ch;
+  }
+}

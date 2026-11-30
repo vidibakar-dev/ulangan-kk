@@ -72,7 +72,7 @@ $gtop_sorot = 'soal';
     font-size: 18px;
     line-height: 1.6;
 
-    max-width: 650px;
+    max-width:600px;
     margin: 0;
 }
 .btn-back {
@@ -637,7 +637,7 @@ $gtop_sorot = 'soal';
 .soal-footer button:hover {
     text-decoration: underline;
 }
-@media (max-width: 850px) {
+@media (max-width:900px) {
 
     .soal-header {
         align-items: flex-start;
@@ -695,19 +695,20 @@ $gtop_sorot = 'soal';
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Susun Soal · Ujianku</title>
-    <link rel="stylesheet" href="assets/css/notifikasi.css?v=2">
+    <link rel="stylesheet" href="assets/css/notifikasi.css?v=3">
     <link rel="stylesheet" href="assets/css/skeleton.css?v=2">
-    <link rel="stylesheet" href="assets/css/topbar-guru.css">
+    <link rel="stylesheet" href="assets/css/topbar-guru.css?v=2">
     <style>.susun-soal{padding-top:28px;min-height:calc(100dvh - 60px);box-sizing:border-box}</style>
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="manifest.json">
 <script src="assets/js/tema.js?v=4"></script>
-<link rel="stylesheet" href="assets/css/tema.css?v=8">
-<link rel="stylesheet" href="assets/css/quiziz.css?v=14">
+<link rel="stylesheet" href="assets/css/tema.css?v=9">
+<link rel="stylesheet" href="assets/css/quiziz.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-natural.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 <link rel="stylesheet" href="assets/css/tema-kaca.css?v=1">
+<link rel="stylesheet" href="assets/css/layar-besar.css?v=1">
 </head>
 <body>
     <?php include __DIR__ . '/topbar-guru.php'; ?>

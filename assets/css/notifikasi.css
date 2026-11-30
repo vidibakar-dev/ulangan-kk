@@ -129,7 +129,7 @@
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width:600px) {
   #nt-wadah {
     top: 14px;
     right: 12px;
@@ -228,7 +228,7 @@
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width:600px) {
   .nt-modal-btn {
     flex: 1;
   }

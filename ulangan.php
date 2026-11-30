@@ -522,7 +522,7 @@
       font-weight: bold;
     }
 
-    @media (max-width: 700px) {
+    @media (max-width:900px) {
       header {
         padding: 9px 14px;
         gap: 10px;
@@ -558,7 +558,7 @@
     }
 
     /* layar sempit: header ujian jadi ikon-saja supaya timer & tombol tidak tumpang tindih */
-    @media (max-width: 560px) {
+    @media (max-width:600px) {
       header {
         padding: 8px 12px;
         gap: 8px;
@@ -602,17 +602,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="assets/css/notifikasi.css?v=2">
-  <link id="gm-css" rel="stylesheet" href="assets/css/game.css?v=2">
+  <link rel="stylesheet" href="assets/css/notifikasi.css?v=3">
+  <link id="gm-css" rel="stylesheet" href="assets/css/game.css?v=3">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="manifest.json">
 <script src="assets/js/tema.js?v=4"></script>
-<link rel="stylesheet" href="assets/css/tema.css?v=8">
-<link rel="stylesheet" href="assets/css/quiziz.css?v=14">
+<link rel="stylesheet" href="assets/css/tema.css?v=9">
+<link rel="stylesheet" href="assets/css/quiziz.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-natural.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 <link rel="stylesheet" href="assets/css/tema-kaca.css?v=1">
+<link rel="stylesheet" href="assets/css/layar-besar.css?v=1">
 </head>
 
 <body>

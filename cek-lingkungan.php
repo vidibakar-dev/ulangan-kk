@@ -114,7 +114,7 @@ foreach ([
   'sesi.php' => 'pengerasan session',
   'koneksi.php' => 'sambungan Supabase',
   'api/ujian.php' => 'API ujian',
-  'assets/css/tema.css?v=8' => 'berkas gaya',
+  'assets/css/tema.css?v=9' => 'berkas gaya',
   'assets/js/tema.js?v=4' => 'skrip tema',
 ] as $berkas => $guna) {
   $tambah("berkas $berkas", is_file(__DIR__ . '/' . $berkas), is_file(__DIR__ . '/' . $berkas) ? "ada ($guna)" : "HILANG — $guna akan rusak");

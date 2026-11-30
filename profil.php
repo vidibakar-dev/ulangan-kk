@@ -18,8 +18,8 @@ $nama = $_SESSION['nama'] ?? 'Siswa';
 <title>Profilku &middot; Ujianku</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="login.css?v=6">
-<link rel="stylesheet" href="assets/css/notifikasi.css?v=2">
+<link rel="stylesheet" href="login.css?v=7">
+<link rel="stylesheet" href="assets/css/notifikasi.css?v=3">
 <style>
 .lewati{
   position:absolute;inset-block-start:-64px;inset-inline-start:16px;z-index:40;
@@ -160,7 +160,7 @@ fieldset.pilih legend{font-family:var(--display);font-weight:800;font-size:1.05r
 .btn:active{transform:translate(2px,2px);box-shadow:none}
 .btn:focus-visible{outline:3px solid var(--ink-line,var(--ink));outline-offset:3px}
 
-@media (max-width:640px){
+@media (max-width:600px){
   .profil-inti{grid-template-columns:1fr}
   .kepala{flex-direction:column}
   .kepala__aksi{justify-content:flex-start}
@@ -171,11 +171,12 @@ fieldset.pilih legend{font-family:var(--display);font-weight:800;font-size:1.05r
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="manifest.json">
 <script src="assets/js/tema.js?v=4"></script>
-<link rel="stylesheet" href="assets/css/tema.css?v=8">
-<link rel="stylesheet" href="assets/css/quiziz.css?v=14">
+<link rel="stylesheet" href="assets/css/tema.css?v=9">
+<link rel="stylesheet" href="assets/css/quiziz.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-natural.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 <link rel="stylesheet" href="assets/css/tema-kaca.css?v=1">
+<link rel="stylesheet" href="assets/css/layar-besar.css?v=1">
 </head>
 <body>
 

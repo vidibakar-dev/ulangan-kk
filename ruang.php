@@ -23,9 +23,9 @@ if (!$ulanganid) {
 <title>Ruang Kelas &middot; Ujianku</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="login.css?v=6">
-<link rel="stylesheet" href="assets/css/notifikasi.css?v=2">
-<link rel="stylesheet" href="assets/css/topbar-guru.css">
+<link rel="stylesheet" href="login.css?v=7">
+<link rel="stylesheet" href="assets/css/notifikasi.css?v=3">
+<link rel="stylesheet" href="assets/css/topbar-guru.css?v=2">
 <style>
 html, body { margin: 0; padding: 0; }
 :root{
@@ -70,15 +70,16 @@ html, body { margin: 0; padding: 0; }
 .ruang-kosong{font:500 14px/1.5 Inter,system-ui,sans-serif;color:var(--ink-soft);background:#FFFDF3;border:2px dashed #c9c2ae;border-radius:14px;padding:16px}
 .ruang-aksi{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .ruang-hint{font:500 14px/1.55 Inter,system-ui,sans-serif;color:var(--ink-soft);margin:10px 0 0;max-width:56ch}
-@media (max-width:560px){.ruang-aksi .ruang-btn{flex:1 1 100%;justify-content:center}}
+@media (max-width:600px){.ruang-aksi .ruang-btn{flex:1 1 100%;justify-content:center}}
 @media (prefers-reduced-motion: reduce){.ruang-btn:hover,.btn-back:hover{transform:none}}
 </style>
 <script src="assets/js/tema.js?v=4"></script>
-<link rel="stylesheet" href="assets/css/tema.css?v=8">
-<link rel="stylesheet" href="assets/css/quiziz.css?v=14">
+<link rel="stylesheet" href="assets/css/tema.css?v=9">
+<link rel="stylesheet" href="assets/css/quiziz.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-natural.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 <link rel="stylesheet" href="assets/css/tema-kaca.css?v=1">
+<link rel="stylesheet" href="assets/css/layar-besar.css?v=1">
 </head>
 <body>
 <?php $gtop_sorot = 'jadwal'; include __DIR__ . '/topbar-guru.php'; ?>

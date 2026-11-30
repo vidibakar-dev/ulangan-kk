@@ -31,7 +31,7 @@ $hitung_kelas = array_slice($hitung_kelas, 0, 4, true);
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<link rel="stylesheet" href="assets/css/notifikasi.css?v=2">
+<link rel="stylesheet" href="assets/css/notifikasi.css?v=3">
 <style>
 html, body {
     margin: 0;
@@ -64,6 +64,8 @@ html, body {
 .topbar__in{
   max-width:1400px;margin:0 auto;box-sizing:border-box;
   display:flex;align-items:center;justify-content:space-between;gap:16px;
+  /* boleh wrap SELALU — lihat catatan di guru.php */
+  flex-wrap:wrap;row-gap:8px;
   padding:10px var(--pad-x);
 }
 .brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);}
@@ -77,7 +79,7 @@ html, body {
   font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
   border:var(--bd);border-radius:999px;padding:3px 10px;background:var(--paper);
 }
-.nav{display:flex;align-items:center;gap:22px;margin:0;}
+.nav{display:flex;align-items:center;gap:22px;margin:0;flex-wrap:wrap;justify-content:flex-end;}
 .nav a{
   color:var(--ink);text-decoration:none;font-weight:600;font-size:.93rem;white-space:nowrap;
   background-image:linear-gradient(var(--ink),var(--ink));
@@ -124,7 +126,7 @@ html, body {
     color: var(--ink-soft);
     font-size: 18px;
     line-height: 1.6;
-    max-width: 650px;
+    max-width:600px;
 }
 .dashboard-stats {
     display: grid;
@@ -188,7 +190,7 @@ html, body {
     transform: translate(2px, 2px);
     box-shadow: 2px 2px 0 var(--line);
 }
-@media (max-width: 850px) {
+@media (max-width:900px) {
     .dashboard-stats { grid-template-columns: 1fr; }
     .dashboard-header h1 { letter-spacing: -2px; }
 }
@@ -426,7 +428,7 @@ html, body {
 @media (max-width: 900px) {
     .akun-grid { grid-template-columns: 1fr; }
 }
-@media (max-width: 750px) {
+@media (max-width:900px) {
     .topbar__in { flex-wrap: wrap; row-gap: 10px; }
     .nav a[href^="#"] { display: none; }
 }
@@ -464,11 +466,12 @@ html, body {
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="manifest.json">
 <script src="assets/js/tema.js?v=4"></script>
-<link rel="stylesheet" href="assets/css/tema.css?v=8">
-<link rel="stylesheet" href="assets/css/quiziz.css?v=14">
+<link rel="stylesheet" href="assets/css/tema.css?v=9">
+<link rel="stylesheet" href="assets/css/quiziz.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-natural.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 <link rel="stylesheet" href="assets/css/tema-kaca.css?v=1">
+<link rel="stylesheet" href="assets/css/layar-besar.css?v=1">
 </head>
 
 <body>

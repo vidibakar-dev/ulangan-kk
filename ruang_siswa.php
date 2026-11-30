@@ -25,8 +25,8 @@ if (!$ulanganid || $kode === '' || !preg_match('/^\d{4,8}$/', $kode)) {
 <title>Ruang Ujian &middot; Ujianku</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="login.css?v=6">
-<link rel="stylesheet" href="assets/css/notifikasi.css?v=2">
+<link rel="stylesheet" href="login.css?v=7">
+<link rel="stylesheet" href="assets/css/notifikasi.css?v=3">
 <style>
 .tunggu-wadah{min-height:100dvh;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:radial-gradient(circle at 18% 14%, #FFF1A8 0, transparent 34%),radial-gradient(circle at 84% 82%, #FFF1A8 0, transparent 30%),#FFD60A}
 .tunggu-kartu{width:min(460px,100%);background:var(--paper,#fff);color:var(--ink,#0E0E0E);border:2px solid var(--line,#141414);border-radius:24px;box-shadow:8px 8px 0 #141414;padding:34px 28px;text-align:center}
@@ -46,11 +46,12 @@ if (!$ulanganid || $kode === '' || !preg_match('/^\d{4,8}$/', $kode)) {
 @media (prefers-reduced-motion: reduce){.tunggu-titik span{animation:none}}
 </style>
 <script src="assets/js/tema.js?v=4"></script>
-<link rel="stylesheet" href="assets/css/tema.css?v=8">
-<link rel="stylesheet" href="assets/css/quiziz.css?v=14">
+<link rel="stylesheet" href="assets/css/tema.css?v=9">
+<link rel="stylesheet" href="assets/css/quiziz.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-natural.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 <link rel="stylesheet" href="assets/css/tema-kaca.css?v=1">
+<link rel="stylesheet" href="assets/css/layar-besar.css?v=1">
 </head>
 <body>
 <main class="tunggu-wadah">

@@ -32,9 +32,9 @@ $daftar = sb_ambil('ulangan', 'select=ulanganid,nama_ujian,status,mapel(nama_map
 <title><?php echo htmlspecialchars($judul); ?> &middot; Ujianku</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="login.css?v=6">
-<link rel="stylesheet" href="assets/css/notifikasi.css?v=2">
-<link rel="stylesheet" href="assets/css/topbar-guru.css">
+<link rel="stylesheet" href="login.css?v=7">
+<link rel="stylesheet" href="assets/css/notifikasi.css?v=3">
+<link rel="stylesheet" href="assets/css/topbar-guru.css?v=2">
 <style>
 .stage{padding-block:28px 90px;min-height:calc(100dvh - 60px);}
 .daftar{display:grid;gap:14px;margin-top:22px}
@@ -68,11 +68,12 @@ $daftar = sb_ambil('ulangan', 'select=ulanganid,nama_ujian,status,mapel(nama_map
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="manifest.json">
 <script src="assets/js/tema.js?v=4"></script>
-<link rel="stylesheet" href="assets/css/tema.css?v=8">
-<link rel="stylesheet" href="assets/css/quiziz.css?v=14">
+<link rel="stylesheet" href="assets/css/tema.css?v=9">
+<link rel="stylesheet" href="assets/css/quiziz.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-natural.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 <link rel="stylesheet" href="assets/css/tema-kaca.css?v=1">
+<link rel="stylesheet" href="assets/css/layar-besar.css?v=1">
 </head>
 <body>
 

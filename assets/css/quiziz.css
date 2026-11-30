@@ -1039,7 +1039,7 @@ body .tunggu-kembali{
 
 /* ---------- 16c. halaman 404 ---------- */
 body .hilang{
-  max-width:560px !important;
+  max-width:600px !important;
   margin:0 auto !important;
   min-height:100dvh;
   display:grid !important; align-content:center !important; justify-items:center !important;
@@ -1152,7 +1152,7 @@ html.mode-hemat body :is(.btn,.cta,.save-btn):hover{ transform:none !important }
   body .stat-number{ font-size:2.6rem !important }
   body .dashboard-header h1{ font-size:clamp(2rem,8vw,3rem) !important }
 }
-@media (max-width:640px){
+@media (max-width:600px){
   body .dashboard-stats{ grid-template-columns:1fr !important }
   body .dashboard-stats > .stat-card{ min-height:0 !important; padding:20px !important }
   body .hero > .wrap{ padding:24px 18px !important }
@@ -1175,7 +1175,7 @@ html.mode-hemat body :is(.btn,.cta,.save-btn):hover{ transform:none !important }
    Tujuan: tidak ada elemen yang bertabrakan / terpotong.
    Diletakkan paling akhir supaya menang atas override tema.
    ============================================================ */
-@media (max-width:640px){
+@media (max-width:600px){
 
   /* --- 21.1 login: judul tidak tertutup header fixed --- */
   body.hal-login .stage{
@@ -1368,7 +1368,7 @@ body .kartu-kode::after{ display:none !important }
   0%,100%{ transform:translateY(0) rotate(var(--tilt,-6deg)) }
   50%{ transform:translateY(-11px) rotate(var(--tilt,-6deg)) }
 }
-@media (max-width:760px){
+@media (max-width:900px){
   body .dashboard-header::after,body .kartu-kode::after{ display:none !important }
 }
 
@@ -1405,7 +1405,7 @@ body .hero .wrap{ position:relative; z-index:2 }
 }
 .qz-sticker--1{ right:3%; top:47%; background:var(--y); --tilt:-9deg }
 .qz-sticker--2{ right:21%; top:10%; background:var(--violet-soft); --tilt:6deg; animation-delay:2s }
-@media (max-width:760px){
+@media (max-width:900px){
   .qz-hero-art{ display:none !important }
 }
 
