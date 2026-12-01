@@ -550,13 +550,15 @@
     <link rel="stylesheet" href="assets/css/notifikasi.css?v=3">
     <link rel="stylesheet" href="assets/css/topbar-guru.css?v=2">
     <style>.form-soal{padding-top:28px;min-height:calc(100dvh - 60px);box-sizing:border-box}</style>
-<script src="assets/js/tema.js?v=4"></script>
+<script src="assets/js/tema.js?v=5"></script>
 <link rel="stylesheet" href="assets/css/tema.css?v=9">
 <link rel="stylesheet" href="assets/css/quiziz.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-natural.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 <link rel="stylesheet" href="assets/css/tema-kaca.css?v=1">
 <link rel="stylesheet" href="assets/css/layar-besar.css?v=1">
+<link rel="stylesheet" href="assets/css/gerak.css?v=1">
+<script defer src="assets/js/gerak.js?v=1"></script>
 </head>
 <body>
   <?php $gtop_sorot = 'soal'; include __DIR__ . '/topbar-guru.php'; ?>

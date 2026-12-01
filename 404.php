@@ -88,13 +88,15 @@ http_response_code(404);
     outline-offset: 3px;
   }
 </style>
-<script src="assets/js/tema.js?v=4"></script>
+<script src="assets/js/tema.js?v=5"></script>
 <link rel="stylesheet" href="assets/css/tema.css?v=9">
 <link rel="stylesheet" href="assets/css/quiziz.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-natural.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 <link rel="stylesheet" href="assets/css/tema-kaca.css?v=1">
 <link rel="stylesheet" href="assets/css/layar-besar.css?v=1">
+<link rel="stylesheet" href="assets/css/gerak.css?v=1">
+<script defer src="assets/js/gerak.js?v=1"></script>
 </head>
 <body>
   <main class="hilang">

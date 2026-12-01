@@ -170,13 +170,15 @@ fieldset.pilih legend{font-family:var(--display);font-weight:800;font-size:1.05r
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="manifest.json">
-<script src="assets/js/tema.js?v=4"></script>
+<script src="assets/js/tema.js?v=5"></script>
 <link rel="stylesheet" href="assets/css/tema.css?v=9">
 <link rel="stylesheet" href="assets/css/quiziz.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-natural.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 <link rel="stylesheet" href="assets/css/tema-kaca.css?v=1">
 <link rel="stylesheet" href="assets/css/layar-besar.css?v=1">
+<link rel="stylesheet" href="assets/css/gerak.css?v=1">
+<script defer src="assets/js/gerak.js?v=1"></script>
 </head>
 <body>
 

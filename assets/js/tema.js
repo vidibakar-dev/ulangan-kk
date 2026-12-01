@@ -187,14 +187,32 @@
         });
     }
 
+    /* JANGAN mengukur saat animasi masuk halaman masih berjalan.
+       Animasi masuk (gerak.css) memakai ~1,5 detik pertama; selama itu
+       FPS memang turun walaupun perangkatnya kuat. Kalau diukur langsung,
+       HP menengah bisa salah ditandai "hemat" lalu SEMUA animasi dimatikan
+       permanen — persis kebalikan dari yang diinginkan.
+       Jadi tunggu animasi selesai, baru ukur kondisi diam. */
+    var siapUkur = false;
+    var tunggu = 1650;
+
+    function mulai() {
+        setTimeout(function () {
+            siapUkur = true;
+            periksa("awal");
+        }, tunggu);
+    }
+
     if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", function () { periksa("awal"); });
+        document.addEventListener("DOMContentLoaded", mulai);
     } else {
-        periksa("awal");
+        mulai();
     }
     // periksa ulang saat pengguna mulai scroll (bisa berbeda dari saat diam)
     window.addEventListener("scroll", function cekScroll() {
         window.removeEventListener("scroll", cekScroll);
-        if (!dipasang) periksa("scroll");
+        // Kalau masih menunggu animasi masuk, jangan ukur: pemeriksaan
+        // "awal" yang sudah dijadwalkan akan mengambil alih.
+        if (!dipasang && siapUkur) periksa("scroll");
     }, { passive: true });
 })();

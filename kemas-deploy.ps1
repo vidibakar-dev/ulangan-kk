@@ -44,7 +44,10 @@ $rootLain = @(
   'login.css', 'landing.css',
   'login.js', 'buat_ulangan.js', 'hasil_ulangan.js', 'jaadwal_ulangan.js',
   'kelola.js', 'profil.js', 'soal.js',
-  'manifest.json'
+  'manifest.json',
+  # dirujuk oleh tautan "Unduh template Word" di kelola_soal.php.
+  # Tanpa ini tombolnya 404 di hosting (file hanya ada di mesin lokal).
+  'template-import-soal.docx'
 )
 
 # ---------- salin ----------

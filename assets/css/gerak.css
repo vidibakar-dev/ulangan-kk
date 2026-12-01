@@ -1,0 +1,209 @@
+/* ============================================================
+   gerak.css — gerak tampilan: transisi antar halaman, animasi masuk,
+   tirai pembuka, dan angka yang menghitung naik.
+
+   ATURAN MAIN (kenapa ditulis begini):
+   1. Hanya `transform` + `opacity`. Tidak ada `top/left/width`, jadi
+      animasi digerakkan GPU dan tidak memaksa browser menghitung ulang
+      tata letak tiap frame.
+   2. TIDAK ADA isi yang disembunyikan permanen. Animasi hanya menambah;
+      kalau CSS atau JS gagal, halaman tetap terbaca normal.
+   3. `animation-fill-mode: backwards` — SENGAJA, bukan `both`.
+      Dengan `both`/`forwards` nilai akhir keyframe (transform:none) terus
+      menempel dan MEMATIKAN `transform` saat :hover pada kartu & tombol.
+      `backwards` hanya mengisi keadaan SEBELUM animasi mulai, lalu
+      menyerahkan kembali ke gaya normal elemen.
+   4. Semua mati saat sistem minta kurangi gerak, atau saat watchdog FPS
+      menyalakan `.mode-hemat` (perangkat lambat).
+   5. Tidak menambah satu pun animasi berulang (loop) — itu yang membuat
+      scroll patah-patah di HP kelas menengah.
+   ============================================================ */
+
+/* ---------- 1. transisi antar halaman (View Transitions) ---------- */
+/* Dukungan: Chrome 126+, Edge, Safari 18.2+. Firefox mengabaikan
+   seluruh blok ini dan halaman tetap jalan seperti biasa. */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{ navigation:auto }
+}
+@keyframes gerak-hal-keluar{ to{ opacity:0; transform:translate3d(0,-10px,0) scale(.994) } }
+@keyframes gerak-hal-masuk{ from{ opacity:0; transform:translate3d(0,14px,0) scale(.994) } }
+::view-transition-old(root){ animation:gerak-hal-keluar .17s ease both }
+::view-transition-new(root){ animation:gerak-hal-masuk .30s cubic-bezier(.2,.9,.2,1) both }
+
+/* Bilah atas diberi nama sendiri supaya TIDAK ikut meredup saat isi
+   halaman berganti — persis perilaku aplikasi HP: rangka diam, isi
+   berganti. Hanya satu elemen per halaman yang boleh memakai nama ini. */
+body .topbar, body .gtop{ view-transition-name:gerak-bilah }
+
+/* ---------- 2. keyframes animasi masuk ---------- */
+/* Sengaja hanya menulis `from`. Nilai akhir diambil dari gaya normal
+   elemen, jadi tidak ada yang "terkunci" setelah animasi selesai. */
+@keyframes gerak-naik{ from{ opacity:0; transform:translate3d(0,18px,0) } }
+@keyframes gerak-turun{ from{ opacity:0; transform:translate3d(0,-16px,0) } }
+@keyframes gerak-kanan{ from{ opacity:0; transform:translate3d(-18px,0,0) } }
+@keyframes gerak-pop{ from{ opacity:0; transform:scale(.9) } }
+
+/* ---------- 3. animasi masuk halaman ---------- */
+@media (prefers-reduced-motion:no-preference){
+  html:not(.mode-hemat){
+
+    /* 3a. bilah atas: turun halus */
+    body :is(.topbar,.gtop,.uheader){
+      animation:gerak-turun .42s cubic-bezier(.2,.9,.2,1) backwards;
+    }
+
+    /* 3b. kepala halaman: anak-anaknya naik berurutan */
+    body :is(.dashboard-header,.hasil-header,.soal-header,.jadwal-header,
+             .ulangan-header,.susun-soal > header,.buat-ulangan > header) > *{
+      animation:gerak-naik .5s cubic-bezier(.2,.9,.2,1) backwards;
+    }
+    body :is(.dashboard-header,.hasil-header,.soal-header,.jadwal-header,
+             .ulangan-header,.susun-soal > header,.buat-ulangan > header) > *:nth-child(1){ animation-delay:.05s }
+    body :is(.dashboard-header,.hasil-header,.soal-header,.jadwal-header,
+             .ulangan-header,.susun-soal > header,.buat-ulangan > header) > *:nth-child(2){ animation-delay:.12s }
+    body :is(.dashboard-header,.hasil-header,.soal-header,.jadwal-header,
+             .ulangan-header,.susun-soal > header,.buat-ulangan > header) > *:nth-child(3){ animation-delay:.19s }
+    body :is(.dashboard-header,.hasil-header,.soal-header,.jadwal-header,
+             .ulangan-header,.susun-soal > header,.buat-ulangan > header) > *:nth-child(4){ animation-delay:.26s }
+
+    /* 3c. kartu statistik: naik satu-satu */
+    body .dashboard-stats > *,
+    body .hasil-summary > *{
+      animation:gerak-naik .5s cubic-bezier(.2,.9,.2,1) backwards;
+    }
+    body :is(.dashboard-stats,.hasil-summary) > *:nth-child(2){ animation-delay:.08s }
+    body :is(.dashboard-stats,.hasil-summary) > *:nth-child(3){ animation-delay:.16s }
+    body :is(.dashboard-stats,.hasil-summary) > *:nth-child(4){ animation-delay:.24s }
+    body :is(.dashboard-stats,.hasil-summary) > *:nth-child(5){ animation-delay:.32s }
+
+    /* 3d. kartu fitur: maksimal 9, jeda 60ms */
+    body .feature-grid > *{ animation:gerak-naik .5s cubic-bezier(.2,.9,.2,1) backwards }
+    body .feature-grid > *:nth-child(2){ animation-delay:.06s }
+    body .feature-grid > *:nth-child(3){ animation-delay:.12s }
+    body .feature-grid > *:nth-child(4){ animation-delay:.18s }
+    body .feature-grid > *:nth-child(5){ animation-delay:.24s }
+    body .feature-grid > *:nth-child(6){ animation-delay:.3s }
+    body .feature-grid > *:nth-child(7){ animation-delay:.36s }
+    body .feature-grid > *:nth-child(8){ animation-delay:.42s }
+    body .feature-grid > *:nth-child(9){ animation-delay:.48s }
+
+    /* 3e. kartu utama dasbor siswa & halaman profil (dibatasi 6 pertama
+           supaya daftar panjang tidak jadi berat) */
+    body :is(.kartu,.profil-inti,.info,.keamanan,.toko,.progres){
+      animation:gerak-naik .5s cubic-bezier(.2,.9,.2,1) backwards;
+    }
+    body :is(.kartu,.profil-inti,.info,.keamanan,.toko,.progres):nth-child(2){ animation-delay:.07s }
+    body :is(.kartu,.profil-inti,.info,.keamanan,.toko,.progres):nth-child(3){ animation-delay:.14s }
+    body :is(.kartu,.profil-inti,.info,.keamanan,.toko,.progres):nth-child(4){ animation-delay:.21s }
+
+    /* 3f. halaman ujian: kartu soal masuk dari kiri, panel nomor dari kanan */
+    body .question-box,
+    body .soal-card{ animation:gerak-kanan .45s cubic-bezier(.2,.9,.2,1) backwards }
+    body .navigasi{ animation:gerak-kanan .45s cubic-bezier(.2,.9,.2,1) backwards .06s }
+
+    /* 3g. halaman login: logo & stempel tumbuh, kartu form menyusul.
+           CATATAN: login.css punya animasi `panelIn` di balik kelas
+           `.is-ready`, tapi kelas itu TIDAK PERNAH dipasang oleh JS mana
+           pun — jadi animasi itu mati. Saya tidak menghidupkannya karena
+           `panelIn` memakai fill-mode `both`, dan itu akan mengunci
+           `transform` sehingga efek miring saat kursor di atas panel mati.
+           Animasi di bawah memakai `backwards` jadi aman. */
+    body.hal-login .brand,
+    body.hal-login .seal{ animation:gerak-pop .5s cubic-bezier(.2,.9,.2,1) backwards }
+    body.hal-login .ticker{ animation:gerak-turun .5s cubic-bezier(.2,.9,.2,1) backwards .1s }
+    body.hal-login .panel{
+      animation:gerak-naik .58s cubic-bezier(.2,.9,.2,1) backwards .16s;
+    }
+
+    /* 3h. halaman depan: isi hero baru masuk SETELAH tirai mulai naik
+           (tirai naik di 580ms). Jadi yang terlihat: tirai terbuka →
+           judul dan tombol menyusul, bukan beradu. */
+    body .hero > .wrap > *{
+      animation:gerak-naik .58s cubic-bezier(.2,.9,.2,1) backwards;
+    }
+    body .hero > .wrap > *:nth-child(1){ animation-delay:.54s }
+    body .hero > .wrap > *:nth-child(2){ animation-delay:.62s }
+    body .hero > .wrap > *:nth-child(3){ animation-delay:.70s }
+    body .hero > .wrap > *:nth-child(4){ animation-delay:.78s }
+    body .hero > .wrap > *:nth-child(5){ animation-delay:.86s }
+    body .hero > .wrap > *:nth-child(6){ animation-delay:.94s }
+  }
+}
+
+/* ---------- 4. tirai pembuka (hanya halaman depan) ---------- */
+/* Murni CSS: kalau JS mati, tirai tetap terbuka sendiri. pointer-events
+   selalu none supaya tidak pernah menghalangi klik.
+   Hanya tampil SEKALI per sesi tab (ditandai script kecil di landing.php),
+   supaya tidak mengganggu saat orang bolak-balik dari halaman login. */
+html.tanpa-tirai body .gerak-tirai{ display:none !important }
+html.tanpa-tirai body .hero > .wrap > *{ animation-delay:0s !important }
+@keyframes gerak-tirai{
+  0%   { transform:translate3d(0,0,0) }
+  58%  { transform:translate3d(0,0,0) }
+  100% { transform:translate3d(0,-101%,0) }
+}
+@keyframes gerak-tirai-isi{
+  0%   { opacity:0; transform:scale(.82) }
+  22%  { opacity:1; transform:scale(1) }
+  62%  { opacity:1; transform:scale(1) }
+  100% { opacity:0; transform:scale(1.06) }
+}
+/* Catatan penting soal keterpilihan (specificity):
+   tema-gelap.css punya `html[data-tema="gelap"] body span{color:inherit}`
+   dengan bobot (0,1,3). Selector `body .gerak-tirai__nama` hanya (0,1,1),
+   jadi di tema Gelap warna teks tirai DIBALAP jadi hampir putih di atas
+   kuning (kontras 1.23:1 = tidak terbaca). Karena itu selector di bawah
+   dibuat `html body .gerak-tirai .gerak-tirai__...` -> (0,2,2) supaya
+   menang di semua tema. Warna teks juga dipatok gelap, bukan var(--ink),
+   sebab --ink berubah jadi terang di tema Gelap. */
+html body .gerak-tirai{
+  position:fixed; inset:0; z-index:99999; pointer-events:none;
+  display:grid; place-items:center;
+  background:var(--yellow,#FFD60A);
+  animation:gerak-tirai 1s cubic-bezier(.55,0,.35,1) forwards;
+  will-change:transform;
+}
+html body .gerak-tirai .gerak-tirai__isi{
+  display:grid; place-items:center; gap:14px;
+  animation:gerak-tirai-isi 1s ease forwards;
+}
+html body .gerak-tirai .gerak-tirai__mark{
+  display:grid; place-items:center;
+  inline-size:76px; block-size:76px;
+  background:#0E0E0E; color:var(--yellow,#FFD60A);
+  border:3px solid #0E0E0E; border-radius:22px;
+}
+html body .gerak-tirai .gerak-tirai__mark svg{ inline-size:40px; block-size:40px }
+html body .gerak-tirai .gerak-tirai__nama{
+  font-family:var(--display,'Baloo 2',system-ui,sans-serif);
+  font-weight:800; font-size:1.6rem; letter-spacing:-.03em;
+  color:#0E0E0E;
+}
+@media (prefers-reduced-motion:reduce){
+  body .gerak-tirai{ display:none !important }
+}
+
+/* ---------- 5. hover: sedikit lebih hidup ---------- */
+@media (prefers-reduced-motion:no-preference) and (hover:hover){
+  html:not(.mode-hemat) body :is(.kartu,.feature-card,.fitur,.item,
+       .roles > .role,.flow__item){
+    transition:transform .18s cubic-bezier(.2,.9,.2,1),
+               box-shadow .18s ease,
+               border-color .18s ease;
+  }
+}
+
+/* ---------- 6. matikan semuanya kalau diminta ---------- */
+/* Sistem minta kurangi gerak: JS menambah .gerak-mati supaya sama
+   dengan janji di berkas ini. */
+html.gerak-mati :is(.topbar,.gtop,.uheader,.dashboard-header > *,
+   .hasil-header > *, .dashboard-stats > *, .hasil-summary > *,
+   .feature-grid > *, .kartu, .profil-inti, .info, .keamanan, .toko,
+   .progres, .question-box, .soal-card, .navigasi, .brand, .seal, .panel),
+html.mode-hemat :is(.topbar,.gtop,.uheader,.dashboard-header > *,
+   .hasil-header > *, .dashboard-stats > *, .hasil-summary > *,
+   .feature-grid > *, .kartu, .profil-inti, .info, .keamanan, .toko,
+   .progres, .question-box, .soal-card, .navigasi, .brand, .seal, .panel){
+  animation:none !important;
+}
+html.gerak-mati body .gerak-tirai{ display:none !important }

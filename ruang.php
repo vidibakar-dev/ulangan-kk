@@ -73,13 +73,15 @@ html, body { margin: 0; padding: 0; }
 @media (max-width:600px){.ruang-aksi .ruang-btn{flex:1 1 100%;justify-content:center}}
 @media (prefers-reduced-motion: reduce){.ruang-btn:hover,.btn-back:hover{transform:none}}
 </style>
-<script src="assets/js/tema.js?v=4"></script>
+<script src="assets/js/tema.js?v=5"></script>
 <link rel="stylesheet" href="assets/css/tema.css?v=9">
 <link rel="stylesheet" href="assets/css/quiziz.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-natural.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 <link rel="stylesheet" href="assets/css/tema-kaca.css?v=1">
 <link rel="stylesheet" href="assets/css/layar-besar.css?v=1">
+<link rel="stylesheet" href="assets/css/gerak.css?v=1">
+<script defer src="assets/js/gerak.js?v=1"></script>
 </head>
 <body>
 <?php $gtop_sorot = 'jadwal'; include __DIR__ . '/topbar-guru.php'; ?>

@@ -25,15 +25,48 @@ $og_gambar = $og_skema . '://' . $og_host . '/assets/img/icon-512.png';
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="manifest.json">
-<script src="assets/js/tema.js?v=4"></script>
+<script src="assets/js/tema.js?v=5"></script>
 <link rel="stylesheet" href="assets/css/tema.css?v=9">
 <link rel="stylesheet" href="assets/css/quiziz.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-natural.css?v=15">
 <link rel="stylesheet" href="assets/css/tema-gelap.css?v=20">
 <link rel="stylesheet" href="assets/css/tema-kaca.css?v=1">
 <link rel="stylesheet" href="assets/css/layar-besar.css?v=1">
+<link rel="stylesheet" href="assets/css/gerak.css?v=1">
+<script defer src="assets/js/gerak.js?v=1"></script>
+<script>
+/* Tirai pembuka hanya boleh tampil SEKALI per sesi tab.
+   Ditulis inline dan di <head> supaya kelasnya sudah menempel SEBELUM
+   tirai dilukis — kalau ditaruh di gerak.js (defer) akan ada kedipan
+   satu frame. Kalau sessionStorage diblokir (mode privat ketat), cukup
+   lewati tanpa error: tirai tetap muncul, aplikasi tetap jalan. */
+(function () {
+  try {
+    var kunci = "ujianku-tirai";
+    if (sessionStorage.getItem(kunci)) {
+      document.documentElement.className += " tanpa-tirai";
+    } else {
+      sessionStorage.setItem(kunci, "1");
+    }
+  } catch (e) { /* diam saja */ }
+})();
+</script>
 </head>
 <body>
+<!-- Tirai pembuka. Murni CSS: terbuka sendiri walaupun JS mati, dan
+     pointer-events:none jadi tidak pernah menghalangi klik. -->
+<div class="gerak-tirai" aria-hidden="true">
+  <div class="gerak-tirai__isi">
+    <span class="gerak-tirai__mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/>
+        <path d="M22 10v6"/>
+        <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>
+      </svg>
+    </span>
+    <span class="gerak-tirai__nama">Ujianku</span>
+  </div>
+</div>
 
 <a class="skip" href="#utama">Lewati ke konten</a>
 
