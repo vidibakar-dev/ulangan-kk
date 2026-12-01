@@ -22,7 +22,7 @@ ErrorDocument 404 /404.php
 # ============================================================
 
 # ekstensi yang tidak pernah perlu diakses browser
-<FilesMatch "(?i)\.(sql|md|markdown|ini|log|sh|ps1|yml|yaml|mjs|example|bak|old|orig|lock|ts|tsx|map|docx|py)$">
+<FilesMatch "(?i)\.(sql|md|markdown|ini|log|sh|ps1|yml|yaml|mjs|example|bak|old|orig|lock|ts|tsx|map|py)$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>
@@ -32,7 +32,7 @@ ErrorDocument 404 /404.php
 </FilesMatch>
 
 # berkas konfigurasi, kunci, dan berkas internal
-<FilesMatch "^(\.env.*|\.user\.ini|config(\.contoh)?\.php|sesi\.php|koneksi\.php|kelas\.php|router\.php|_koreksi\.php|Dockerfile|docker-compose\.ya?ml|render\.ya?ml|package(-lock)?\.json|composer\.(json|lock)|Procfile|template-import-soal\.docx)$">
+<FilesMatch "^(\.env.*|\.user\.ini|config(\.contoh)?\.php|sesi\.php|koneksi\.php|kelas\.php|router\.php|_koreksi\.php|Dockerfile|docker-compose\.ya?ml|render\.ya?ml|package(-lock)?\.json|composer\.(json|lock)|Procfile)$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>
