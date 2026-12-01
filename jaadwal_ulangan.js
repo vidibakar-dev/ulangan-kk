@@ -143,8 +143,8 @@ async function tampilkanDataUlangan(ulanganid) {
     }
 }
 
-// buang bagian zona waktu: DB menyimpan jam apa adanya, jadi tampilkan apa adanya
-// supaya simpan -> muat ulang tidak bergeser beberapa jam.
+// ambil bagian tanggal & jam dari string waktu. Server (api/jadwal.php) sudah
+// mengirimnya dalam waktu lokal (WIB), jadi tampilkan apa adanya.
 function bagianWaktu(teks) {
     const cocok = String(teks || "").match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);
     if (!cocok) return null;

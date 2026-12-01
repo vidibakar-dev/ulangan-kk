@@ -1,5 +1,10 @@
 <?php
 $salah = !empty($_GET['salah']); $terkunci = !empty($_GET['terkunci']);
+// Tujuan setelah login (dipakai kalau siswa membuka link ruang dalam keadaan
+// belum masuk). Hanya pola ruang_siswa.php yang diterima — bukan URL bebas,
+// supaya tidak bisa dipakai mengalihkan ke situs lain.
+$next = trim((string) ($_GET['next'] ?? ''));
+if (!preg_match('#^ruang_siswa\.php\?ulanganid=\d{1,10}&kode=\d{4,8}$#', $next)) $next = '';
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -83,6 +88,9 @@ $salah = !empty($_GET['salah']); $terkunci = !empty($_GET['terkunci']);
 
     <form data-peran="siswa" method="post" action="aksi_login.php" novalidate>
       <input type="hidden" name="peran" value="siswa">
+      <?php if ($next !== ''): ?>
+      <input type="hidden" name="next" value="<?php echo htmlspecialchars($next, ENT_QUOTES); ?>">
+      <?php endif; ?>
       <div class="field">
         <label for="nama">Nama siswa</label>
         <div class="wrap-in">

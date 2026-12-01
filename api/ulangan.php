@@ -5,6 +5,7 @@ require_once __DIR__ . '/../sesi.php';
 session_write_close();
 header('Content-Type: application/json');
 require __DIR__ . '/../koneksi.php';
+require_once __DIR__ . '/../waktu.php';
 
 if (empty($_SESSION['userid'])) {
   echo json_encode(['ok' => false, 'pesan' => 'belum login']);
@@ -33,11 +34,24 @@ if ($aksi === 'tambah') {
     echo json_encode(['ok' => false, 'pesan' => 'data belum lengkap']);
     exit;
   }
+  // Form mengirim jam lokal (WIB). Database menyimpan UTC — kalau tidak
+  // dikonversi, PostgreSQL membacanya sebagai 7 jam lebih lambat dan
+  // siswa ditolak "Ujian belum dibuka".
+  $mulaiUtc = waktu_lokal_ke_utc($mulai);
+  $selesaiUtc = waktu_lokal_ke_utc($selesai);
+  if ($mulaiUtc === null || $selesaiUtc === null) {
+    echo json_encode(['ok' => false, 'pesan' => 'tanggal/jam tidak valid']);
+    exit;
+  }
+  if (waktu_epoch($selesaiUtc) <= waktu_epoch($mulaiUtc)) {
+    echo json_encode(['ok' => false, 'pesan' => 'waktu selesai harus setelah mulai']);
+    exit;
+  }
   $baris = [
     'mapelid' => $mapelid,
     'nama_ujian' => $nama,
-    'tanggal_dimulai' => $mulai,
-    'tanggal_selesai' => $selesai,
+    'tanggal_dimulai' => $mulaiUtc,
+    'tanggal_selesai' => $selesaiUtc,
     'durasi' => $durasi,
     'deskripsi' => $deskripsi,
   ];

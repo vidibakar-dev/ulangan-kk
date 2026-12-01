@@ -5,14 +5,18 @@
 require_once __DIR__ . '/sesi.php';
 // session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
 session_write_close();
-if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'siswa') {
-  header('Location: login-siswa.php');
-  exit;
-}
 $ulanganid = (int) ($_GET['ulanganid'] ?? 0);
 $kode = trim((string) ($_GET['kode'] ?? ''));
 if (!$ulanganid || $kode === '' || !preg_match('/^\d{4,8}$/', $kode)) {
   header('Location: siswa.php');
+  exit;
+}
+if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'siswa') {
+  // Siswa membuka link share tapi belum login: bawa tujuan ruangnya melewati
+  // halaman login. Dulu redirect-nya polos, jadi PIN + ulanganid hilang dan
+  // siswa mendarat di daftar ulangan tanpa tahu harus ke mana.
+  $kembali = 'ruang_siswa.php?ulanganid=' . $ulanganid . '&kode=' . $kode;
+  header('Location: login-siswa.php?next=' . rawurlencode($kembali));
   exit;
 }
 ?>

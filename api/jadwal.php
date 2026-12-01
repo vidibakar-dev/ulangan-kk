@@ -5,6 +5,7 @@ require_once __DIR__ . '/../sesi.php';
 session_write_close();
 header('Content-Type: application/json');
 require __DIR__ . '/../koneksi.php';
+require_once __DIR__ . '/../waktu.php';
 
 if (empty($_SESSION['userid'])) {
   echo json_encode(['ok' => false, 'pesan' => 'belum login']);
@@ -28,8 +29,8 @@ if ($aksi === 'ambil') {
   echo json_encode(['ok' => true, 'data' => [
     'ulanganid' => $u['ulanganid'],
     'nama_ujian' => $u['nama_ujian'],
-    'tanggal_dimulai' => $u['tanggal_dimulai'],
-    'tanggal_selesai' => $u['tanggal_selesai'],
+    'tanggal_dimulai' => waktu_utc_ke_lokal($u['tanggal_dimulai'], 'Y-m-d\TH:i:s'),
+    'tanggal_selesai' => waktu_utc_ke_lokal($u['tanggal_selesai'], 'Y-m-d\TH:i:s'),
     'durasi' => $u['durasi'],
     'status' => $u['status'],
     'maks_pelanggaran' => isset($u['maks_pelanggaran']) ? (int) $u['maks_pelanggaran'] : 5,
@@ -59,13 +60,21 @@ if ($aksi === 'simpan') {
     echo json_encode(['ok' => false, 'pesan' => 'status salah']);
     exit;
   }
-  if (strtotime($selesai) <= strtotime($mulai)) {
+  // Jam dari form = waktu lokal (WIB). Simpan sebagai UTC, kalau tidak
+  // jadwal bergeser 7 jam dan penjaga waktu di api/kode.php salah menolak.
+  $mulaiUtc = waktu_lokal_ke_utc($mulai);
+  $selesaiUtc = waktu_lokal_ke_utc($selesai);
+  if ($mulaiUtc === null || $selesaiUtc === null) {
+    echo json_encode(['ok' => false, 'pesan' => 'tanggal/jam tidak valid']);
+    exit;
+  }
+  if (waktu_epoch($selesaiUtc) <= waktu_epoch($mulaiUtc)) {
     echo json_encode(['ok' => false, 'pesan' => 'waktu selesai harus setelah mulai']);
     exit;
   }
   $data = [
-    'tanggal_dimulai' => $mulai,
-    'tanggal_selesai' => $selesai,
+    'tanggal_dimulai' => $mulaiUtc,
+    'tanggal_selesai' => $selesaiUtc,
     'durasi' => $durasi,
     'status' => $status,
   ];
@@ -90,7 +99,8 @@ if ($aksi === 'simpan') {
   if (array_key_exists('acak_opsi', $masuk)) {
     $opsional['acak_opsi'] = !empty($masuk['acak_opsi']);
   }
-  if (array_key_exists('kode_ruang', $masuk)) {
+  // null = jangan sentuh (mis. klien tidak mengirim field ini); "" = kosongkan.
+  if (array_key_exists('kode_ruang', $masuk) && $masuk['kode_ruang'] !== null) {
     $nilaiKode = trim((string) ($masuk['kode_ruang'] ?? ''));
     if ($nilaiKode !== '' && !preg_match('/^\d{4,8}$/', $nilaiKode)) {
       echo json_encode(['ok' => false, 'pesan' => 'Kode ruang harus 4-8 digit angka atau kosong.']);

@@ -6,6 +6,7 @@ session_write_close();
 header('Content-Type: application/json');
 require __DIR__ . '/../koneksi.php';
 require __DIR__ . '/_koreksi.php';
+require_once __DIR__ . '/../waktu.php';
 
 // timestamp DB (tanpa zona) selalu ditulis dalam UTC (gmdate) — beri offset
 // eksplisit agar browser tidak mengira waktu lokal (bug: timer langsung habis).
@@ -82,6 +83,16 @@ if ($aksi === 'soal') {
     if (!$sesiRuang) {
       http_response_code(403);
       echo json_encode(['ok' => false, 'pesan' => 'Ujian ini dimulai lewat ruang kelas. Masukkan PIN dari guru, lalu tunggu sampai guru menekan Mulai.']);
+      exit;
+    }
+    // Sesi yang durasinya sudah habis tidak boleh dimasuki lagi: halaman ujian
+    // akan langsung menganggap waktu habis dan menyimpan nilai 0. Siswa yang
+    // memang sedang mengerjakan (baris 'berlangsung') tetap boleh lanjut,
+    // supaya jawaban autosave-nya masih bisa dikirim.
+    $sedangMengerjakan = is_array($ada) && $ada && ($ada[0]['status'] ?? '') === 'berlangsung';
+    $tMulaiRuang = waktu_epoch($sesiRuang['dimulai_pada'] ?? '');
+    if (!$sedangMengerjakan && $tMulaiRuang && (time() - $tMulaiRuang) >= ($durasiMenit * 60)) {
+      echo json_encode(['ok' => false, 'pesan' => 'Sesi ujian sudah berakhir. Minta gurumu membuka ruang baru.']);
       exit;
     }
     // catat kehadiran ke lobby (best-effort) — siswa yang masuk lewat link

@@ -113,6 +113,7 @@ foreach ([
   'aksi_login.php' => 'proses login',
   'sesi.php' => 'pengerasan session',
   'koneksi.php' => 'sambungan Supabase',
+  'waktu.php' => 'konversi zona waktu jadwal',
   'api/ujian.php' => 'API ujian',
   'assets/css/tema.css?v=9' => 'berkas gaya',
   'assets/js/tema.js?v=5' => 'skrip tema',

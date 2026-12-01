@@ -7,6 +7,7 @@ session_write_close();
 header('Content-Type: application/json');
 require __DIR__ . '/../koneksi.php';
 require __DIR__ . '/_koreksi.php';
+require_once __DIR__ . '/../waktu.php';
 
 if (empty($_SESSION['userid'])) {
   echo json_encode(['ok' => false, 'pesan' => 'belum login']);
@@ -43,7 +44,7 @@ function kode_baru() {
 // ruang terbuka ditinggal >30 menit tanpa Mulai -> tutup otomatis.
 function auto_tutup($sesi) {
   if (!$sesi || ($sesi['status'] ?? '') !== 'terbuka') return $sesi;
-  $buka = strtotime((string) ($sesi['dibuka_pada'] ?? ''));
+  $buka = waktu_epoch($sesi['dibuka_pada'] ?? '');
   if ($buka && (time() - $buka) > 1800) {
     sb_ubah('ruang_sesi', 'sesiid=eq.' . (int) $sesi['sesiid'], ['status' => 'ditutup', 'diakhiri_pada' => gmdate('c')]);
     $sesi['status'] = 'ditutup';
@@ -60,6 +61,25 @@ function auto_end_semua_selesai($sesi) {
   if (is_array($berjalan) && $berjalan) return $sesi;
   $selesai = sb_ambil('pengerjaan', 'ulanganid=eq.' . (int) $sesi['ulanganid'] . '&status=eq.selesai&select=pengerjaanid');
   if (!is_array($selesai) || !$selesai) return $sesi;
+  sb_ubah('ruang_sesi', 'sesiid=eq.' . (int) $sesi['sesiid'], ['status' => 'selesai', 'diakhiri_pada' => gmdate('c')]);
+  $sesi['status'] = 'selesai';
+  return $sesi;
+}
+
+// ruang berjalan yang durasinya habis -> tutup otomatis. Dulu tidak ada
+// pembersih untuk kasus ini: kalau guru langsung menutup tab setelah Mulai
+// dan tidak ada peserta yang submit, ruang berstatus "berjalan" selamanya
+// dan tombol Buka Ruang tidak pernah muncul lagi.
+function auto_akhir_waktu($sesi) {
+  if (!$sesi || ($sesi['status'] ?? '') !== 'berjalan') return $sesi;
+  $mulai = waktu_epoch($sesi['dimulai_pada'] ?? '');
+  if (!$mulai) return $sesi;
+  $u = sb_ambil('ulangan', 'ulanganid=eq.' . (int) $sesi['ulanganid'] . '&select=durasi');
+  $durasi = (is_array($u) && $u) ? max(1, (int) ($u[0]['durasi'] ?? 0)) : 0;
+  if (!$durasi || (time() - $mulai) < $durasi * 60) return $sesi;
+  // siswa yang masih 'berlangsung' dinilai dari jawaban yang sudah tersimpan,
+  // sama seperti tombol Akhiri — supaya tidak ada baris menggantung.
+  selesaikan_peserta_berjalan($sesi);
   sb_ubah('ruang_sesi', 'sesiid=eq.' . (int) $sesi['sesiid'], ['status' => 'selesai', 'diakhiri_pada' => gmdate('c')]);
   $sesi['status'] = 'selesai';
   return $sesi;
@@ -135,10 +155,13 @@ if ($aksi === 'buka') {
     exit;
   }
   if (($u['status'] ?? '') !== 'aktif') { echo json_encode(['ok' => false, 'pesan' => 'Ujian ini sedang tidak aktif.']); exit; }
+  // Jadwal hanya pembatas kasar. Toleransi 1 hari supaya kelas yang molor
+  // masih bisa membuka ruang, tapi ujian lama tidak bisa dibuka sembarangan.
   $sekarang = time();
-  $selesaiWindow = strtotime($u['tanggal_selesai'] ?? '');
-  if ($selesaiWindow && $sekarang > $selesaiWindow) {
-    echo json_encode(['ok' => false, 'pesan' => 'Waktu ujian ini sudah lewat, ruang tidak bisa dibuka.']);
+  $selesaiWindow = waktu_epoch($u['tanggal_selesai'] ?? '');
+  if ($selesaiWindow && $sekarang > $selesaiWindow + 86400) {
+    $jamSelesai = waktu_utc_ke_lokal($u['tanggal_selesai'], 'd/m/Y H:i');
+    echo json_encode(['ok' => false, 'pesan' => 'Jadwal ujian ini sudah lewat (' . $jamSelesai . '). Perbarui dulu di menu Atur Jadwal, lalu buka ruang lagi.']);
     exit;
   }
   $lama = sesi_aktif($ulanganid);
@@ -171,11 +194,12 @@ if ($aksi === 'status') {
     $sesi = auto_tutup($sesi);
   } elseif ($sesi && ($sesi['status'] ?? '') === 'berjalan') {
     $sesi = auto_end_semua_selesai($sesi);
+    $sesi = auto_akhir_waktu($sesi);
   }
   $peserta = ($sesi && ($sesi['status'] ?? '') !== 'diganti') ? daftar_peserta($sesi) : [];
   $sisaDetik = null;
   if ($sesi && ($sesi['status'] ?? '') === 'berjalan' && !empty($sesi['dimulai_pada'])) {
-    $mulai = strtotime((string) $sesi['dimulai_pada']);
+    $mulai = waktu_epoch($sesi['dimulai_pada']);
     $sisaDetik = max(0, ((int) $u[0]['durasi'] * 60) - ($mulai ? (time() - $mulai) : 0));
   }
   echo json_encode(['ok' => true, 'ulangan' => [
@@ -203,9 +227,9 @@ if ($aksi === 'mulai') {
     exit;
   }
   $u = sb_ambil('ulangan', 'ulanganid=eq.' . $ulanganid . '&select=tanggal_selesai');
-  $selesaiWindow = (is_array($u) && $u) ? strtotime($u[0]['tanggal_selesai'] ?? '') : 0;
-  if ($selesaiWindow && time() > $selesaiWindow) {
-    echo json_encode(['ok' => false, 'pesan' => 'Waktu ujian ini sudah lewat, ruang tidak bisa dimulai.']);
+  $selesaiWindow = (is_array($u) && $u) ? waktu_epoch($u[0]['tanggal_selesai'] ?? '') : 0;
+  if ($selesaiWindow && time() > $selesaiWindow + 86400) {
+    echo json_encode(['ok' => false, 'pesan' => 'Jadwal ujian ini sudah lewat. Perbarui dulu di menu Atur Jadwal, lalu buka ruang lagi.']);
     exit;
   }
   $ok = sb_ubah('ruang_sesi', 'sesiid=eq.' . (int) $sesi['sesiid'], ['status' => 'berjalan', 'dimulai_pada' => gmdate('c')]);
@@ -270,8 +294,13 @@ if ($aksi === 'status_siswa') {
   if (is_array($uDurasi) && $uDurasi) $durasi = (int) ($uDurasi[0]['durasi'] ?? 0);
   $sisa = null;
   if (($sesi['status'] ?? '') === 'berjalan' && !empty($sesi['dimulai_pada'])) {
-    $mulai = strtotime((string) $sesi['dimulai_pada']);
+    $mulai = waktu_epoch($sesi['dimulai_pada']);
     $sisa = max(0, ($durasi * 60) - ($mulai ? (time() - $mulai) : 0));
+    // jangan biarkan layar tunggu mengirim siswa ke ujian yang waktunya habis.
+    if ($sisa <= 0) {
+      echo json_encode(['ok' => false, 'status' => 'berakhir', 'pesan' => 'Sesi ujian ini sudah berakhir. Minta gurumu membuka ruang baru.']);
+      exit;
+    }
   }
   echo json_encode(['ok' => true, 'status' => $sesi['status'], 'dimulai_pada' => $sesi['dimulai_pada'] ?? null, 'sisa_detik' => $sisa]);
   exit;

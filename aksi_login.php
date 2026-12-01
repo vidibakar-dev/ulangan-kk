@@ -21,6 +21,13 @@ $nama = trim($_POST['nama'] ?? '');
 $kelas = trim($_POST['kelas'] ?? '');
 $pass = $_POST['password'] ?? '';
 
+// Tujuan setelah login berhasil. Hanya pola link ruang yang diterima, bukan
+// URL bebas (mencegah open redirect). Dipakai siswa yang membuka link ruang
+// dalam keadaan belum masuk.
+$next = trim((string) ($_POST['next'] ?? ''));
+if (!preg_match('#^ruang_siswa\.php\?ulanganid=\d{1,10}&kode=\d{4,8}$#', $next)) $next = '';
+$ekorNext = $next !== '' ? '&next=' . rawurlencode($next) : '';
+
 // peran yang dikenal + halaman login pasangannya + halaman tujuan setelah masuk.
 $petaPeran = [
   'siswa' => ['login' => 'login-siswa.php', 'masuk' => 'siswa.php'],
@@ -31,7 +38,7 @@ if (!isset($petaPeran[$peran])) $peran = 'siswa';
 $halLogin = $petaPeran[$peran]['login'];
 
 if ($nama === '' || $pass === '' || ($peran === 'siswa' && $kelas === '')) {
-  header('Location: ' . $halLogin . '?salah=1');
+  header('Location: ' . $halLogin . '?salah=1' . $ekorNext);
   exit;
 }
 
@@ -54,7 +61,7 @@ $catatan[$kunciCoba] = array_values(array_filter($catatan[$kunciCoba] ?? [], fun
 }));
 
 if (count($catatan[$kunciCoba]) >= $maksCoba) {
-  header('Location: ' . $halLogin . '?terkunci=1');
+  header('Location: ' . $halLogin . '?terkunci=1' . $ekorNext);
   exit;
 }
 
@@ -68,7 +75,7 @@ $akun = sb_rpc('login_user', [
 if (!$akun) {
   $catatan[$kunciCoba][] = $sekarang;
   @file_put_contents($berkasCoba, json_encode($catatan), LOCK_EX);
-  header('Location: ' . $halLogin . '?salah=1');
+  header('Location: ' . $halLogin . '?salah=1' . $ekorNext);
   exit;
 }
 
@@ -87,5 +94,6 @@ sesi_masuk([
 ]);
 
 $tujuan = $petaPeran[$akun['peran']]['masuk'] ?? 'siswa.php';
+if ($akun['peran'] === 'siswa' && $next !== '') $tujuan = $next;
 header('Location: ' . $tujuan);
 exit;

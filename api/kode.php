@@ -7,6 +7,7 @@ require_once __DIR__ . '/../sesi.php';
 session_write_close();
 header('Content-Type: application/json');
 require __DIR__ . '/../koneksi.php';
+require_once __DIR__ . '/../waktu.php';
 
 if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'siswa') {
   echo json_encode(['ok' => false, 'pesan' => 'belum login']);
@@ -39,7 +40,7 @@ $statusRuang = $s['status'] ?? '';
 
 // auto-tutup lazy: ruang terbuka >30 menit tanpa Mulai.
 if ($statusRuang === 'terbuka') {
-  $buka = strtotime((string) ($s['dibuka_pada'] ?? ''));
+  $buka = waktu_epoch($s['dibuka_pada'] ?? '');
   if ($buka && (time() - $buka) > 1800) {
     sb_ubah('ruang_sesi', 'sesiid=eq.' . $sesiid, ['status' => 'ditutup', 'diakhiri_pada' => gmdate('c')]);
     echo json_encode(['ok' => false, 'status' => 'ditutup', 'pesan' => 'Ruangan ditutup otomatis karena terlalu lama dibuka.']);
@@ -58,15 +59,20 @@ if (($u['status'] ?? '') !== 'aktif') {
   exit;
 }
 
+// Yang menentukan siswa boleh masuk adalah GURU, bukan jam di jadwal:
+//   ruang berjalan -> batasnya durasi ujian dari saat guru klik Mulai.
+//   ruang terbuka  -> bebas, karena ruang terbuka otomatis tertutup setelah
+//                     30 menit kalau guru tidak menekan Mulai.
+// Dulu di sini ada penolakan "Ujian belum dibuka" berdasarkan tanggal_dimulai.
+// Karena jam form tersimpan meleset 7 jam, penolakan itu yang membuat siswa
+// tidak bisa masuk walau PIN benar dan guru sudah membuka ruang.
 $sekarang = time();
-$mulai = strtotime($u['tanggal_dimulai'] ?? '');
-$selesai = strtotime($u['tanggal_selesai'] ?? '');
-if ($mulai && $sekarang < $mulai) {
-  echo json_encode(['ok' => false, 'pesan' => 'Ujian belum dibuka. Tunggu gurumu memulai.']);
-  exit;
-}
-if ($selesai && $sekarang > $selesai) {
-  echo json_encode(['ok' => false, 'pesan' => 'Waktu ujian ini sudah lewat.']);
+$durasi = (int) ($u['durasi'] ?? 0);
+$durasiDetik = max(1, $durasi) * 60;
+$tMulaiRuang = waktu_epoch($s['dimulai_pada'] ?? '');
+
+if ($statusRuang === 'berjalan' && $tMulaiRuang && ($sekarang - $tMulaiRuang) >= $durasiDetik) {
+  echo json_encode(['ok' => false, 'status' => 'berakhir', 'pesan' => 'Sesi ujian ini sudah berakhir. Minta gurumu membuka ruang baru.']);
   exit;
 }
 
@@ -81,11 +87,9 @@ if ($statusRuang !== 'diganti') {
   }
 }
 
-$durasi = (int) ($u['durasi'] ?? 0);
 $sisaDetik = null;
-if ($statusRuang === 'berjalan' && !empty($s['dimulai_pada'])) {
-  $tMulai = strtotime((string) $s['dimulai_pada']);
-  $sisaDetik = max(0, ($durasi * 60) - ($tMulai ? (time() - $tMulai) : 0));
+if ($statusRuang === 'berjalan' && $tMulaiRuang) {
+  $sisaDetik = max(0, $durasiDetik - ($sekarang - $tMulaiRuang));
 }
 
 echo json_encode([

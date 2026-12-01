@@ -5,6 +5,7 @@ require_once __DIR__ . '/../sesi.php';
 session_write_close();
 header('Content-Type: application/json');
 require __DIR__ . '/../koneksi.php';
+require_once __DIR__ . '/../waktu.php';
 
 if (empty($_SESSION['userid'])) {
   echo json_encode(['ok' => false, 'pesan' => 'belum login']);
@@ -119,7 +120,7 @@ if ($aksi === 'progres') {
         'nama' => (string) $peta[$uid]['nama_ujian'],
         'mapel' => (string) ($peta[$uid]['mapel']['nama_mapel'] ?? ''),
         'nilai' => (int) $k['nilai'],
-        'tanggal' => (string) $peta[$uid]['tanggal_dimulai'],
+        'tanggal' => (string) waktu_utc_ke_lokal($peta[$uid]['tanggal_dimulai'], 'Y-m-d'),
       ];
     }
     usort($riwayat, fn($a, $b) => strcmp($a['tanggal'], $b['tanggal']));
