@@ -1,11 +1,6 @@
-// Mode game (Quizizz-style) untuk ulangan.php.
-// Aktif jika guru menyalakan game_aktif; ulangan.php memanggil lewat event "ujian:game".
-// Skor mengikuti game-skor.js: poin kecepatan, streak, cap 100/soal, nilai dari poin.
 (function () {
   "use strict";
-
   var WAktIF = { umpan: 2600, board: 2400, hitung: 800 };
-
   var state = null;
   var audioCtx = null;
   var timerSoal = null;
@@ -13,26 +8,18 @@
   var umpanTimer = null;
   var boardTimer = null;
   var tickTerakhir = null;
-
   document.addEventListener("ujian:game", function (e) {
     mulaiGame((e && e.detail) || {});
   });
-
-  // -------------------------------------------
-  // UTIL
-  // -------------------------------------------
-
   function akar() {
     return document.getElementById("areaGame");
   }
-
   function esc(t) {
     if (typeof escapeHTML === "function") return escapeHTML(t);
     var d = document.createElement("div");
     d.textContent = t == null ? "" : String(t);
     return d.innerHTML;
   }
-
   function muatCss() {
     if (document.getElementById("gm-css")) return;
     var link = document.createElement("link");
@@ -41,21 +28,14 @@
     link.href = "assets/css/game.css";
     document.head.appendChild(link);
   }
-
   function bersihkanInterval() {
     if (timerSoal) { clearInterval(timerSoal); timerSoal = null; }
     if (umpanTimer) { clearTimeout(umpanTimer); umpanTimer = null; }
     if (boardTimer) { clearTimeout(boardTimer); boardTimer = null; }
   }
-
-  // -------------------------------------------
-  // SUARA (web audio, tanpa file)
-  // -------------------------------------------
-
   function suaraAktif() {
     return localStorage.getItem("gm_suara") !== "0";
   }
-
   function bunyi(tipe) {
     if (!suaraAktif()) return;
     try {
@@ -78,20 +58,13 @@
       else if (tipe === "tick") { nada(1000, 0, 0.05, "sine", 0.06); }
       else if (tipe === "streak") { nada(880, 0, 0.1); nada(1175, 0.09, 0.1); nada(1568, 0.18, 0.16); }
       else if (tipe === "mulai") { nada(523, 0, 0.12); nada(659, 0.11, 0.12); nada(784, 0.22, 0.2); }
-    } catch (e) { /* audio diblokir browser */ }
+    } catch (e) { }
   }
-
-  // -------------------------------------------
-  // MULAI
-  // -------------------------------------------
-
   function mulaiGame(detail) {
     if (state) return;
     muatCss();
-
     var info = document.querySelector(".info");
     if (info) info.style.display = "none";
-
     state = {
       soal: typeof semuaSoal !== "undefined" ? semuaSoal : [],
       durasi: Number(detail.durasi) || 60,
@@ -112,23 +85,18 @@
       selesai: false
     };
     state.dps = GameSkor.detikPerSoal(state.durasi, state.soal.length);
-
     window.UJIAN_GAME = { aktif: true, poin: 0, benar: 0, nilai: null };
     segarkanAvatar();
-
     layarMulai();
   }
-
   function ikon(path, mod) {
     return '<span class="gm-aturan-ikon' + (mod ? " " + mod : "") + '" aria-hidden="true">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">' +
       path + "</svg></span>";
   }
-
   function layarMulai() {
     var judulEl = document.getElementById("judulUlangan");
     var judul = ((state.nama || (judulEl && judulEl.textContent)) || "Ulangan").trim() || "Ulangan";
-
     akar().innerHTML =
       '<div class="gm-mulai-kartu">' +
       '<div class="gm-mulai-kiri">' +
@@ -161,17 +129,15 @@
       "Mulai</button>" +
       "</div>" +
       "</div>";
-
     document.getElementById("gm-mulai").addEventListener("click", function () {
       try {
         audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === "suspended") audioCtx.resume();
-      } catch (e) { /* abaikan */ }
+      } catch (e) { }
       hitungMundur(3);
     });
     document.getElementById("gm-mulai").focus();
   }
-
   function hitungMundur(n) {
     akar().innerHTML = '<div class="gm-mulai-kartu"><div class="gm-hitung" id="gm-hitung" role="status" aria-live="polite">' + n + "</div></div>";
     if (n <= 0) {
@@ -182,18 +148,12 @@
     bunyi("tick");
     setTimeout(function () { hitungMundur(n - 1); }, WAktIF.hitung);
   }
-
-  // -------------------------------------------
-  // LAYAR SOAL
-  // -------------------------------------------
-
   function layarSoal() {
     if (state.selesai) return;
     var soal = state.soal[state.idx];
     if (!soal) { layarRangkum(); return; }
     state.terkunci = false;
     tickTerakhir = null;
-
     var pilihan = (soal.jawaban || []).slice().sort(function (a, b) {
       return String(a.pilihan).localeCompare(String(b.pilihan));
     });
@@ -201,7 +161,6 @@
     var tipe = soal.tipe_soal || "pilihan ganda";
     var isKompleks = tipe === "kompleks";
     var isIsian = tipe === "isian";
-
     var html =
       '<div class="gm-baratas">' +
       '<span class="gm-pill">Soal <b>' + (state.idx + 1) + "/" + state.soal.length + "</b></span>" +
@@ -218,11 +177,9 @@
       '<div class="gm-kartu">' +
       '<div class="gm-nomor">Soal ' + (state.idx + 1) + " dari " + state.soal.length + "</div>" +
       '<div class="gm-pertanyaan" id="gm-pertanyaan" tabindex="-1">' + esc(soal.pertanyaan) + "</div>";
-
     if (soal.gambar) {
       html += '<img class="gm-foto" src="' + esc(soal.gambar) + '" alt="Foto soal">';
     }
-
     html += '<div class="gm-pilihan">';
     if (isIsian) {
       html +=
@@ -249,7 +206,6 @@
       });
     }
     html += "</div>";
-
     if (pilihan.length > 2 && !isIsian) {
       html +=
         '<div class="gm-power">' +
@@ -258,24 +214,20 @@
         '<button type="button" class="gm-power-btn' + (state.x2Aktif ? " gm-aktif" : "") + '" id="gm-x2"' + (state.kaliDua ? "" : " disabled") + ">" + (state.x2Aktif ? "2X Aktif" : "2X Poin") + "</button>" +
         "</div>";
     }
-
     html += "</div>";
     akar().innerHTML = html;
-
     document.getElementById("gm-suara").addEventListener("click", function () {
       var mati = suaraAktif();
       localStorage.setItem("gm_suara", mati ? "0" : "1");
       this.setAttribute("aria-pressed", mati ? "false" : "true");
       this.textContent = mati ? "🔇 Suara" : "🔊 Suara";
     });
-
     var tombol = akar().querySelectorAll(".gm-jawab:not(.gm-banyak)");
     tombol.forEach(function (b) {
       b.addEventListener("click", function () {
         jawab(b.getAttribute("data-pilihan"));
       });
     });
-
     var tombolBanyak = akar().querySelectorAll(".gm-jawab.gm-banyak");
     tombolBanyak.forEach(function (b) {
       b.addEventListener("click", function () {
@@ -283,7 +235,6 @@
         b.setAttribute("aria-pressed", nyala ? "true" : "false");
       });
     });
-
     var btnKunci = document.getElementById("gm-kunci");
     if (btnKunci) btnKunci.addEventListener("click", function () {
       var dipilih = Array.prototype.map.call(
@@ -292,7 +243,6 @@
       );
       jawab(dipilih);
     });
-
     var kirimIsi = document.getElementById("gm-kirim-isi");
     if (kirimIsi) {
       var jawabIsian = function () {
@@ -304,21 +254,17 @@
         if (e.key === "Enter") jawabIsian();
       });
     }
-
     var btn50 = document.getElementById("gm-fifty");
     if (btn50) btn50.addEventListener("click", buangDua);
     var btnWaktu = document.getElementById("gm-tambah");
     if (btnWaktu) btnWaktu.addEventListener("click", tambahLimaBelas);
     var btnX2 = document.getElementById("gm-x2");
     if (btnX2) btnX2.addEventListener("click", pasangDuaKali);
-
     state.deadline = Date.now() + state.dps * 1000;
     mulaiTimerSoal();
-
     var h = document.getElementById("gm-pertanyaan");
     if (h) h.focus();
   }
-
   function mulaiTimerSoal() {
     if (timerSoal) clearInterval(timerSoal);
     var bar = document.getElementById("gm-bar");
@@ -341,7 +287,6 @@
       }
     }, 150);
   }
-
   function buangDua() {
     if (!state.fifty || state.terkunci) return;
     state.fifty = false;
@@ -356,7 +301,6 @@
     var btn = document.getElementById("gm-fifty");
     if (btn) btn.disabled = true;
   }
-
   function tambahLimaBelas() {
     if (!state.tambahWaktu || state.terkunci) return;
     state.tambahWaktu = false;
@@ -365,7 +309,6 @@
     if (btn) btn.disabled = true;
     bunyi("tick");
   }
-
   function pasangDuaKali() {
     if (!state.kaliDua || state.x2Aktif || state.terkunci) return;
     state.x2Aktif = true;
@@ -385,30 +328,21 @@
     }
     bunyi("tick");
   }
-
-  // -------------------------------------------
-  // JAWAB + POIN
-  // -------------------------------------------
-
   function jawab(pilihan) {
     if (!state || state.terkunci || state.selesai) return;
     state.terkunci = true;
     if (timerSoal) { clearInterval(timerSoal); timerSoal = null; }
-
     var soal = state.soal[state.idx];
     var sisa = (state.deadline - Date.now()) / 1000;
     var elapsed = Math.max(0, state.dps - sisa);
     var benar = nilaiBenar(soal, pilihan);
-
     var adaIsi = Array.isArray(pilihan) ? pilihan.length > 0
       : (pilihan !== null && normalTeks(pilihan) !== "");
     if (adaIsi && typeof jawabanSiswa !== "undefined") {
       jawabanSiswa[soal.soalid] = Array.isArray(pilihan) ? pilihan.map(String).sort() : pilihan;
     }
-
     if (typeof window.UJIAN_WAKTU === "undefined") window.UJIAN_WAKTU = {};
     window.UJIAN_WAKTU[soal.soalid] = Math.max(0, Math.round(elapsed));
-
     var poin = 0;
     var ganda = false;
     if (benar) {
@@ -429,19 +363,15 @@
       state.x2Aktif = false;
       state.kaliDua = false;
     }
-
     window.UJIAN_GAME.poin = state.poin;
     window.UJIAN_GAME.benar = state.benar;
     window.UJIAN_GAME.nilai = GameSkor.nilaiDariPoin(state.poin, state.soal.length);
-
     kirimPoin();
     layarUmpan(benar, poin, pilihan === null, ganda);
   }
-
   function normalTeks(s) {
     return String(s == null ? "" : s).trim().toLowerCase().replace(/\s+/g, " ");
   }
-
   function nilaiBenar(soal, pilihan) {
     var tipe = soal.tipe_soal || "pilihan ganda";
     var opsi = soal.jawaban || [];
@@ -462,30 +392,24 @@
     var satu = opsi.find(function (j) { return j.benar === true; });
     return !!(pilihan && satu && String(pilihan) === String(satu.pilihan));
   }
-
   function svgIkon(path) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" ' +
       'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
       path + "</svg>";
   }
-
   var TEKS_BENAR_JUDUL = ["Keren!", "Tepat sekali!", "Luar biasa!", "Mantap!", "Hebat!"];
   var TEKS_BENAR_SUB = ["Pertahankan kecepatanmu.", "Bagus, terus seperti ini!", "Fokusmu keren!"];
   var TEKS_SALAH_JUDUL = ["Yah, meleset!", "Belum tepat!", "Aduh, salah!"];
   var TEKS_SALAH_SUB = ["Fokus ke soal berikutnya.", "Tenang, masih ada soal lain.", "Soal berikutnya pasti bisa!"];
   var TEKS_HABIS_JUDUL = ["Waktu habis!", "Kehabisan waktu!"];
   var TEKS_HABIS_SUB = ["Jawab lebih cepat di soal berikutnya.", "Fokus ke soal berikutnya."];
-
   function pilihAcak(daftar) {
     return daftar[Math.floor(Math.random() * daftar.length)];
   }
-
   function kurangGerak() {
     return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }
-
   var AVATAR_AWAL = { warna: "kuning", topi: "pesta" };
-
   function bacaAvatarCache() {
     try {
       var raw = sessionStorage.getItem("avatar_saya");
@@ -497,7 +421,6 @@
       return AVATAR_AWAL;
     }
   }
-
   function segarkanAvatar() {
     try {
       fetch("api/profil.php?aksi=avatar").then(function (r) {
@@ -505,20 +428,17 @@
       }).then(function (j) {
         if (j && j.ok && j.avatar) {
           state.avatar = j.avatar;
-          try { sessionStorage.setItem("avatar_saya", JSON.stringify(j.avatar)); } catch (e) { /* abaikan */ }
+          try { sessionStorage.setItem("avatar_saya", JSON.stringify(j.avatar)); } catch (e) { }
         }
-      }).catch(function () { /* offline: pakai cache */ });
-    } catch (e) { /* abaikan */ }
+      }).catch(function () { });
+    } catch (e) { }
   }
-
   function stikerUntuk(ekspresi) {
     var av = (state && state.avatar) || AVATAR_AWAL;
     if (typeof AvatarSVG === "undefined") return "";
     return AvatarSVG.buat({ warna: av.warna, topi: av.topi, ekspresi: ekspresi });
   }
-
   var WARNA_CONFETTI = ["#FFD60A", "#FF9F43", "#FFFFFF", "#7CD4FF", "#FF7CA5", "#9DFFB0"];
-
   function taburConfetti(wadah) {
     if (kurangGerak() || !wadah) return;
     var n = 28;
@@ -536,7 +456,6 @@
       wadah.appendChild(s);
     }
   }
-
   function hitungNaik(el, target) {
     if (!el) return;
     target = Math.max(0, Math.round(Number(target) || 0));
@@ -555,7 +474,6 @@
     }
     requestAnimationFrame(bingkai);
   }
-
   function layarUmpan(benar, poin, habis, ganda) {
     var status = habis ? "habis" : benar ? "benar" : "salah";
     var judul = habis ? pilihAcak(TEKS_HABIS_JUDUL) : benar ? pilihAcak(TEKS_BENAR_JUDUL) : pilihAcak(TEKS_SALAH_JUDUL);
@@ -569,7 +487,6 @@
           : pilihAcak(TEKS_BENAR_SUB);
     }
     var stiker = stikerUntuk(habis ? "ngantuk" : benar ? "senang" : "sedih");
-
     var el = document.createElement("div");
     el.className = "gm-umpan gm-" + status;
     el.innerHTML =
@@ -594,16 +511,12 @@
       "</div>";
     el.addEventListener("click", lanjutUmpan);
     document.body.appendChild(el);
-
     if (benar) taburConfetti(el.querySelector(".gm-confetti"));
     hitungNaik(document.getElementById("gm-angka"), benar ? poin : 0);
-
     var tombol = document.getElementById("gm-lanjut");
     if (tombol) tombol.focus();
-
     umpanTimer = setTimeout(lanjutUmpan, benar ? 3200 : WAktIF.umpan);
   }
-
   function lanjutUmpan() {
     if (umpanTimer) { clearTimeout(umpanTimer); umpanTimer = null; }
     var el = document.querySelector(".gm-umpan");
@@ -614,11 +527,6 @@
       layarBoard();
     }
   }
-
-  // -------------------------------------------
-  // LEADERBOARD (live antar soal)
-  // -------------------------------------------
-
   function kirimPoin() {
     try {
       if (typeof window.getSupabase !== "function" || !state) return;
@@ -636,39 +544,32 @@
           { onConflict: "userid,ulanganid" }
         )
         .then(function (res) {
-          if (res && res.error) { /* tabel belum dimigrasi: abaikan */ }
+          if (res && res.error) { }
         });
-    } catch (e) { /* supabase-js belum siap */ }
+    } catch (e) { }
   }
-
   function layarBoard() {
     akar().innerHTML =
       '<div class="gm-board"><h2>Peringkat Sementara</h2>' +
       '<div class="gm-board-kosong">Memuat peringkat…</div></div>' +
       '<div style="text-align:center;margin-top:16px"><button type="button" class="gm-mulai-btn" id="gm-board-lanjut">Lanjut \u2192</button></div>';
-
     document.getElementById("gm-board-lanjut").addEventListener("click", lanjutBoard);
-
     fetch("api/leaderboard.php?ulanganid=" + encodeURIComponent(ulanganid))
       .then(function (r) { return r.json(); })
       .then(function (data) { gambarBoard(data); })
-      .catch(function () { /* biarkan kosong */ });
-
+      .catch(function () { });
     boardTimer = setTimeout(lanjutBoard, WAktIF.board);
   }
-
   function avatarMini(av) {
     if (typeof AvatarSVG === "undefined") return "";
     av = av || {};
     return AvatarSVG.buat({ warna: av.warna, topi: av.topi, ekspresi: "senang" });
   }
-
   function gambarBoard(data) {
     var box = akar().querySelector(".gm-board");
     if (!box) return;
     var uid = Number(sessionStorage.getItem("userid"));
     var html = "<h2>Peringkat Sementara</h2>";
-
     if (!data || !data.ok || !data.atas || data.atas.length === 0) {
       html += '<div class="gm-board-kosong">Belum ada data peringkat.</div>';
     } else {
@@ -692,21 +593,14 @@
           "</div>";
       }
     }
-
     box.innerHTML = html;
   }
-
   function lanjutBoard() {
     if (boardTimer) { clearTimeout(boardTimer); boardTimer = null; }
     state.idx++;
     if (state.idx >= state.soal.length) layarRangkum();
     else layarSoal();
   }
-
-  // -------------------------------------------
-  // RANGKUM + SELESAI
-  // -------------------------------------------
-
   function layarRangkum() {
     if (state.selesai) return;
     state.selesai = true;
@@ -714,7 +608,6 @@
     if (pollId) { clearInterval(pollId); pollId = null; }
     kirimPoin();
     bunyi("mulai");
-
     var nilai = window.UJIAN_GAME.nilai;
     akar().innerHTML =
       '<section class="gm-podium" id="gmPodium" aria-label="Peringkat akhir">' +
@@ -736,14 +629,12 @@
         : "") +
       "</div>" +
       "</div>";
-
     function kirimSelesai(kePembahasan) {
       var tombol = document.getElementById("gm-selesai");
       var tombol2 = document.getElementById("gm-bahasan");
       if (tombol) tombol.disabled = true;
       if (tombol2) tombol2.disabled = true;
       if (kePembahasan) window.UJIAN_PEMBAHASAN = true;
-      // ringkasan untuk kartu hasil siswa (tampilan KHS di hasil_ulangan)
       try {
         sessionStorage.setItem("hasil_game", JSON.stringify({
           ulanganid: Number(new URLSearchParams(location.search).get("ulanganid") || 0),
@@ -752,26 +643,20 @@
           benar: state.benar,
           total: state.soal.length
         }));
-      } catch (e) { /* storage penuh/blokir: lewati */ }
+      } catch (e) { }
       if (typeof selesaiUjian === "function") selesaiUjian(true);
     }
     document.getElementById("gm-selesai").addEventListener("click", function () { kirimSelesai(false); });
     var btnBahas = document.getElementById("gm-bahasan");
     if (btnBahas) btnBahas.addEventListener("click", function () { kirimSelesai(true); });
-
     muatPodium(0);
-
     document.getElementById("gm-selesai").focus();
   }
-
   var MEDALI = {
     1: { warna: "#FFD60A", tepi: "#B8860B" },
     2: { warna: "#C7CCD1", tepi: "#7A8288" },
     3: { warna: "#CD7F32", tepi: "#8C5A22" }
   };
-
-  // kirimPoin() menulis poin_sementara secara async; bila leaderboard
-  // masih kosong (upsert belum mendarat), coba lagi beberapa kali.
   function muatPodium(coba) {
     fetch("api/leaderboard.php?ulanganid=" + encodeURIComponent(ulanganid))
       .then(function (r) { return r.json(); })
@@ -792,7 +677,6 @@
         if (box) box.innerHTML = '<p class="gm-podium-kosong">Peringkat belum bisa dimuat.</p>';
       });
   }
-
   function medaliSvg(peringkat) {
     var m = MEDALI[peringkat] || MEDALI[3];
     return (
@@ -804,18 +688,15 @@
       "</svg>"
     );
   }
-
   function gambarPodium(data) {
     var box = document.getElementById("gmPodiumBangku");
     if (!box) return;
     var uid = Number(sessionStorage.getItem("userid"));
     var juara = (data && data.ok && data.atas) ? data.atas.slice(0, 3) : [];
-
     if (!juara.length) {
       box.innerHTML = '<p class="gm-podium-kosong">Belum ada data peringkat.</p>';
       return;
     }
-
     var urut = [2, 1, 3];
     var html = "";
     urut.forEach(function (peringkat) {

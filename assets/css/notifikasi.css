@@ -9,7 +9,6 @@
   width: min(360px, calc(100vw - 36px));
   pointer-events: none;
 }
-
 .nt-kartu {
   pointer-events: auto;
   display: grid;
@@ -25,11 +24,9 @@
   font: 600 14px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   animation: nt-masuk .28s cubic-bezier(.2, .9, .25, 1.2);
 }
-
 .nt-kartu.nt-keluar {
   animation: nt-keluar .18s ease forwards;
 }
-
 .nt-ikon {
   width: 38px;
   height: 38px;
@@ -39,46 +36,38 @@
   place-items: center;
   flex-shrink: 0;
 }
-
 .nt-ikon svg {
   width: 20px;
   height: 20px;
   display: block;
 }
-
 .nt-sukses .nt-ikon {
   background: #DDF5E6;
   color: #0F7A3D;
 }
-
 .nt-gagal .nt-ikon {
   background: #FDE3E3;
   color: #C62828;
 }
-
 .nt-peringatan .nt-ikon {
   background: #FFF0CC;
   color: #B45309;
 }
-
 .nt-info .nt-ikon {
   background: #FFD60A;
   color: #141414;
 }
-
 .nt-teks {
   padding-top: 6px;
   white-space: pre-line;
   word-break: break-word;
   min-width: 0;
 }
-
 .nt-judul {
   display: block;
   font-weight: 800;
   margin-bottom: 2px;
 }
-
 .nt-tutup {
   border: 2px solid transparent;
   background: none;
@@ -93,42 +82,35 @@
   padding: 0;
   flex-shrink: 0;
 }
-
 .nt-tutup:hover {
   opacity: 1;
   background: #F4EFE0;
 }
-
 .nt-tutup:focus-visible {
   outline: 3px solid #141414;
   outline-offset: 2px;
   opacity: 1;
 }
-
 .nt-tutup svg {
   width: 16px;
   height: 16px;
 }
-
 @keyframes nt-masuk {
   from {
     opacity: 0;
     transform: translateX(26px);
   }
-
   to {
     opacity: 1;
     transform: none;
   }
 }
-
 @keyframes nt-keluar {
   to {
     opacity: 0;
     transform: translateX(16px) scale(.97);
   }
 }
-
 @media (max-width:600px) {
   #nt-wadah {
     top: 14px;
@@ -136,12 +118,10 @@
     left: 12px;
     width: auto;
   }
-
   .nt-kartu {
     box-shadow: 4px 4px 0 #141414;
   }
 }
-
 @media (pointer: coarse) {
   .nt-tutup {
     width: 40px;
@@ -149,7 +129,6 @@
     opacity: .8;
   }
 }
-
 .nt-modal-lapis {
   position: fixed;
   inset: 0;
@@ -160,7 +139,6 @@
   padding: 20px;
   animation: nt-lapis-masuk .18s ease;
 }
-
 .nt-modal {
   background: #fff;
   color: #141414;
@@ -173,7 +151,6 @@
   font: 600 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   animation: nt-masuk .22s cubic-bezier(.2, .9, .25, 1.2);
 }
-
 .nt-modal-judul {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 22px;
@@ -181,13 +158,11 @@
   letter-spacing: -.4px;
   margin: 0 0 8px;
 }
-
 .nt-modal-pesan {
   margin: 0;
   white-space: pre-line;
   color: #3c3c3c;
 }
-
 .nt-modal-aksi {
   display: flex;
   justify-content: flex-end;
@@ -195,7 +170,6 @@
   margin-top: 22px;
   flex-wrap: wrap;
 }
-
 .nt-modal-btn {
   border: 2.5px solid #141414;
   border-radius: 12px;
@@ -207,54 +181,44 @@
   box-shadow: 4px 4px 0 #141414;
   transition: transform .15s ease, box-shadow .15s ease;
 }
-
 .nt-modal-btn--ya {
   background: #FFD60A;
 }
-
 .nt-modal-btn:hover {
   transform: translate(2px, 2px);
   box-shadow: 2px 2px 0 #141414;
 }
-
 .nt-modal-btn:focus-visible {
   outline: 3px solid #141414;
   outline-offset: 3px;
 }
-
 @keyframes nt-lapis-masuk {
   from {
     opacity: 0;
   }
 }
-
 @media (max-width:600px) {
   .nt-modal-btn {
     flex: 1;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .nt-modal-lapis,
   .nt-modal {
     animation: none;
   }
-
   .nt-modal-btn {
     transition: none;
   }
-
   .nt-modal-btn:hover {
     transform: none;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .nt-kartu,
   .nt-kartu.nt-keluar {
     animation: none;
   }
-
   .nt-kartu.nt-keluar {
     opacity: 0;
     transition: opacity .12s linear;

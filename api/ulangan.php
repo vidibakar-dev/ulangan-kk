@@ -1,25 +1,19 @@
 <?php
-// api untuk halaman buat ulangan. dipanggil js pakai fetch.
 require_once __DIR__ . '/../sesi.php';
-// session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
 session_write_close();
 header('Content-Type: application/json');
 require __DIR__ . '/../koneksi.php';
 require_once __DIR__ . '/../waktu.php';
-
 if (empty($_SESSION['userid'])) {
   echo json_encode(['ok' => false, 'pesan' => 'belum login']);
   exit;
 }
-
 $aksi = $_REQUEST['aksi'] ?? '';
-
 if ($aksi === 'mapel') {
   $mapel = sb_ambil('mapel', 'select=mapelid,nama_mapel&order=mapelid') ?? [];
   echo json_encode(['ok' => true, 'mapel' => $mapel]);
   exit;
 }
-
 if ($aksi === 'tambah') {
   $masuk = json_decode(file_get_contents('php://input'), true) ?? [];
   $mapelid = (int) ($masuk['mapelid'] ?? 0);
@@ -34,9 +28,6 @@ if ($aksi === 'tambah') {
     echo json_encode(['ok' => false, 'pesan' => 'data belum lengkap']);
     exit;
   }
-  // Form mengirim jam lokal (WIB). Database menyimpan UTC — kalau tidak
-  // dikonversi, PostgreSQL membacanya sebagai 7 jam lebih lambat dan
-  // siswa ditolak "Ujian belum dibuka".
   $mulaiUtc = waktu_lokal_ke_utc($mulai);
   $selesaiUtc = waktu_lokal_ke_utc($selesai);
   if ($mulaiUtc === null || $selesaiUtc === null) {
@@ -56,12 +47,7 @@ if ($aksi === 'tambah') {
     'deskripsi' => $deskripsi,
   ];
   if ($kelas !== '') $baris['kelas'] = $kelas;
-
   $baru = sb_tambah('ulangan', $baris);
-
-  // Kolom `kelas` mungkin belum ada (migrasi migrations/tambah-kelas-ulangan.sql
-  // belum dijalankan). Jangan sampai guru tidak bisa membuat ulangan gara-gara
-  // satu kolom opsional: coba sekali lagi tanpa `kelas`.
   if (!$baru && isset($baris['kelas'])) {
     unset($baris['kelas']);
     $baru = sb_tambah('ulangan', $baris);
@@ -73,13 +59,11 @@ if ($aksi === 'tambah') {
   echo json_encode(['ok' => true, 'ulanganid' => (int) $baru[0]['ulanganid']]);
   exit;
 }
-
 if ($aksi === 'daftar') {
   $daftar = sb_ambil('ulangan', 'select=ulanganid,nama_ujian,status,tanggal_dimulai&order=tanggal_dimulai.desc') ?? [];
   echo json_encode(['ok' => true, 'daftar' => $daftar]);
   exit;
 }
-
 if ($aksi === 'duplikat') {
   if (($_SESSION['peran'] ?? '') !== 'guru') {
     echo json_encode(['ok' => false, 'pesan' => 'hanya guru']);
@@ -108,11 +92,8 @@ if ($aksi === 'duplikat') {
     exit;
   }
   $idBaru = (int) $baru[0]['ulanganid'];
-
-  // salin soal + kunci jawaban
   $soalAsal = sb_ambil('soal', 'ulanganid=eq.' . $asalId . '&select=soalid,pertanyaan,tipe_soal,nomor_soal,gambar,bobot&order=nomor_soal');
   if (!is_array($soalAsal)) {
-    // migrasi bobot belum jalan: ulangi tanpa kolom itu.
     $soalAsal = sb_ambil('soal', 'ulanganid=eq.' . $asalId . '&select=soalid,pertanyaan,tipe_soal,nomor_soal,gambar&order=nomor_soal');
   }
   $soalAsal = $soalAsal ?? [];
@@ -159,5 +140,4 @@ if ($aksi === 'duplikat') {
   echo json_encode(['ok' => true, 'ulanganid' => $idBaru, 'jumlah_soal' => count($sisipSoal)]);
   exit;
 }
-
 echo json_encode(['ok' => false, 'pesan' => 'aksi tidak dikenal']);

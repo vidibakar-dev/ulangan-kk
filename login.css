@@ -1,13 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap');
-
-/* login ujianku */
-
 @property --spot{
   syntax:"<length-percentage>";
   inherits:false;
   initial-value:0px;
 }
-
 :root{
   --yellow:#FFD60A;
   --yellow-deep:#F2C200;
@@ -26,7 +22,6 @@
   --shadow:10px 10px 0 var(--ink);
   --radius:16px;
 }
-
 *,*::before,*::after{box-sizing:border-box;}
 html,body{margin:0;padding:0;}
 html{color-scheme:light;}
@@ -39,8 +34,6 @@ body{
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
-
-/* latar */
 .bg-dots,.bg-spot{
   position:fixed;
   inset:-25%;
@@ -64,7 +57,6 @@ body{
   transition:--spot .35s ease;
 }
 body.is-pointer .bg-spot{--spot:130px;}
-
 @keyframes drift{
   from{background-position:0 0;}
   to{background-position:240px 240px;}
@@ -78,8 +70,6 @@ body.is-pointer .bg-spot{--spot:130px;}
   mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>");
 }
-
-/* pita */
 .ticker{
   position:fixed;
   inset-inline:0;
@@ -114,8 +104,6 @@ body.is-pointer .bg-spot{--spot:130px;}
 .ticker__group span{display:inline-flex;align-items:center;gap:26px;}
 .ticker__group .dot{width:7px;height:7px;background:var(--yellow);border-radius:50%;}
 @keyframes marquee{to{transform:translateX(-50%);}}
-
-/* tengah */
 .stage{
   position:relative;
   z-index:2;
@@ -128,8 +116,6 @@ body.is-pointer .bg-spot{--spot:130px;}
   margin-inline:auto;
   padding:clamp(88px,11vw,120px) clamp(20px,5vw,64px) clamp(110px,14vw,150px);
 }
-
-/* atas */
 .topbar{
   position:fixed;
   inset-block-start:0;
@@ -176,8 +162,6 @@ body.is-pointer .bg-spot{--spot:130px;}
   padding-inline-start:11px;
   margin-inline-start:3px;
 }
-
-/* seal */
 .seal{
   position:relative;
   width:clamp(64px,9vw,88px);
@@ -197,8 +181,6 @@ body.is-pointer .bg-spot{--spot:130px;}
 .seal__core{fill:var(--ink);}
 .seal__bolt{fill:var(--yellow);}
 @keyframes spin{to{transform:rotate(360deg);}}
-
-/* hero */
 .hero{position:relative;}
 .title{
   font-family:var(--display);
@@ -226,7 +208,6 @@ body.is-pointer .bg-spot{--spot:130px;}
 }
 .is-ready .title .ln:nth-child(2) > span{animation-delay:.08s;}
 @keyframes lineUp{from{transform:translateY(130%);}to{transform:translateY(0);}}
-
 .lede{
   max-width:34ch;
   margin:clamp(16px,2.4vw,24px) 0 0;
@@ -235,8 +216,6 @@ body.is-pointer .bg-spot{--spot:130px;}
   color:var(--ink-soft);
   text-wrap:pretty;
 }
-
-/* kartu */
 .panel{
   position:relative;
   width:min(100%,470px);
@@ -265,7 +244,6 @@ body.is-pointer .bg-spot{--spot:130px;}
 @keyframes panelIn{
   from{opacity:0;transform:translateY(38px) rotate(-4deg) scale(.97);}
 }
-
 .panel__head{
   display:flex;
   align-items:baseline;
@@ -289,8 +267,6 @@ body.is-pointer .bg-spot{--spot:130px;}
   color:var(--ink-soft);
   white-space:nowrap;
 }
-
-/* isian */
 .field{position:relative;margin-block-end:20px;}
 .field label{
   display:block;
@@ -301,7 +277,6 @@ body.is-pointer .bg-spot{--spot:130px;}
 }
 .field .wrap-in{position:relative;}
 .field .wrap-in:has(.eye) input{padding-inline-end:56px;}
-
 input{
   inline-size:100%;
   min-block-size:54px;
@@ -327,7 +302,6 @@ input:user-invalid{
   background:var(--red-bg);
 }
 input:user-invalid:focus-visible{box-shadow:5px 5px 0 var(--red);}
-
 .err{
   display:none;
   margin-block-start:7px;
@@ -336,8 +310,6 @@ input:user-invalid:focus-visible{box-shadow:5px 5px 0 var(--red);}
   color:var(--red);
 }
 .field:has(input:user-invalid) .err{display:block;}
-
-/* password eye */
 .eye{
   position:absolute;
   inset-block-start:50%;
@@ -361,8 +333,6 @@ input:user-invalid:focus-visible{box-shadow:5px 5px 0 var(--red);}
 .eye .i-off{display:none;}
 .eye.is-visible .i-on{display:none;}
 .eye.is-visible .i-off{display:block;}
-
-/* tombol */
 .cta{
   position:relative;
   isolation:isolate;
@@ -415,8 +385,6 @@ input:user-invalid:focus-visible{box-shadow:5px 5px 0 var(--red);}
 }
 .cta:hover:not(:disabled) .arrow{background:var(--ink);color:var(--yellow);transform:translateX(4px);}
 .cta svg{inline-size:19px;block-size:19px;}
-
-/* pesan */
 .msg{
   margin-block-start:18px;
   padding:12px 14px;
@@ -430,8 +398,6 @@ input:user-invalid:focus-visible{box-shadow:5px 5px 0 var(--red);}
 .msg.sukses{background:var(--green-bg);color:#0F5A32;}
 .msg:not([hidden]){animation:msgIn .4s cubic-bezier(.2,.9,.2,1) both;}
 @keyframes msgIn{from{opacity:0;transform:translateY(8px);}}
-
-/* bawah */
 .footer{
   display:flex;
   align-items:center;
@@ -443,7 +409,6 @@ input:user-invalid:focus-visible{box-shadow:5px 5px 0 var(--red);}
   font-size:.86rem;
   color:var(--ink-soft);
 }
-/* baris kedua: tautan admin, tanpa garis pemisah */
 .footer--admin{
   margin-block-start:14px;
   padding-block-start:0;
@@ -470,26 +435,20 @@ input:user-invalid:focus-visible{box-shadow:5px 5px 0 var(--red);}
 .switch:hover span,.switch:focus-visible span{background-size:100% 2px;}
 .switch svg{inline-size:16px;block-size:16px;transition:transform .25s ease;}
 .switch:hover svg{transform:translateX(3px);}
-
 .visually-hidden{
   position:absolute;
   clip-path:inset(50%);
   overflow:hidden;
   width:1px;height:1px;margin:-1px;padding:0;border:0;white-space:nowrap;
 }
-
-/* hp */
 @media (max-width:600px){
   .stage{place-content:start center;align-content:start;justify-items:stretch;padding-block-start:clamp(96px,22vw,140px);}
   .title{font-size:clamp(3rem,17vw,4.6rem);}
   .seal{width:64px;}
-  /* panel tinggi (daftar ulangan) tidak boleh miring: sudut & bayangan keluar layar */
   .panel{transform:none;}
   .panel:hover,.panel:focus-within{transform:none;box-shadow:var(--shadow);}
-  /* pita berjalan menutupi form saat layar sempit */
   .ticker{display:none;}
 }
-
 @media (prefers-reduced-motion:reduce){
   .bg-dots,.bg-spot,.ticker__track,.seal__spin{animation:none !important;}
   .is-ready .title .ln > span,
@@ -498,13 +457,6 @@ input:user-invalid:focus-visible{box-shadow:5px 5px 0 var(--red);}
   .panel{transform:none;}
   *{transition-duration:.001ms !important;}
 }
-
-/* ============================================================
-   Pita dekoratif (.ticker) memakai position:fixed di bawah layar.
-   Saat keyboard HP terbuka, elemen fixed ikut terdorong ke atas
-   sehingga garis atasnya (border 2px) tampil sebagai GARIS PANJANG
-   melintang di atas form. Sembunyikan selama kolom sedang diisi.
-   ============================================================ */
 body:has(input:focus) .ticker,
 body:has(textarea:focus) .ticker,
 body:has(select:focus) .ticker { display: none; }

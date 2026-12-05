@@ -1,4 +1,3 @@
-// meter kekuatan password: PaswordMeter.ikat(input) atau auto [data-password-meter].
 (function () {
   function skor(kata) {
     var s = 0;
@@ -11,7 +10,6 @@
   }
   var LABEL = ["Sangat lemah", "Lemah", "Sedang", "Kuat", "Sangat kuat"];
   var WARNA = ["#C62828", "#C62828", "#B45309", "#0F7A3D", "#0F7A3D"];
-
   function buatMeter(input) {
     var id = "pm-" + Math.random().toString(36).slice(2, 8);
     var wadah = document.createElement("div");
@@ -31,7 +29,6 @@
       ".pm-isi{display:block;height:100%;width:0;background:#C62828;transition:width .2s ease,background .2s ease}" +
       ".pm-label{display:block;margin-top:6px;font-size:.78rem;font-weight:700;color:var(--ink-2,#3c3c3c)}";
     document.head.appendChild(gaya);
-
     input.addEventListener("input", function () {
       var kata = input.value;
       wadah.classList.toggle("kosong", !kata);
@@ -46,9 +43,7 @@
       label.textContent = "Kekuatan: " + LABEL[n - 1];
     });
   }
-
   window.PaswordMeter = { ikat: buatMeter };
-
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll("input[type=password][data-password-meter]").forEach(buatMeter);
   });

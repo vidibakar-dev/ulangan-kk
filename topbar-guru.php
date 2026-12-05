@@ -1,6 +1,4 @@
 <?php
-// navbar guru bersama — dipakai halaman turunan guru.
-// variabel opsional: $gtop_sorot ('soal'|'jadwal'|'hasil')
 $sorot = $gtop_sorot ?? '';
 $sub = function ($kode) use ($sorot) { return $sorot === $kode ? ' aria-current="page"' : ''; };
 ?>

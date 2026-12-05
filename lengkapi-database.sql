@@ -1,32 +1,5 @@
--- ============================================================
---  LENGKAPI DATABASE — jamin semua fitur jalan tanpa error
---  UlanganKK · 2026-11-09
--- ============================================================
---  Jalankan di Supabase SQL Editor (Dashboard → SQL Editor).
---
---  ⚠️  AMAN: file ini TIDAK menghapus data apa pun. Semua
---  perintah pakai "IF NOT EXISTS / ON CONFLICT", jadi aman
---  dijalankan berkali-kali. Untuk menghapus semua data dari
---  nol, pakai rebuild-database.sql (yang itu destruktif!).
---
---  Isi:
---   1. Jaminan ekstensi & fungsi password bcrypt
---   2. Jaminan semua tabel & kolom fitur ada
---   3. Trigger otomatis (koin + avatar untuk user baru,
---      cap waktu jawaban)
---   4. Data contoh ulangan + 5 soal semua tipe (khusus kalau
---      belum ada ulangan sama sekali)
---   5. Verifikasi
--- ============================================================
-
-
--- ============================================================
---  1. JAMINAN FUNGSI & EKSTENSI
--- ============================================================
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 SET search_path = public, extensions;
-
--- login bcrypt (pakai versi yang sama dengan rebuild)
 CREATE OR REPLACE FUNCTION login_user(
   p_peran text, p_nama text, p_kelas text DEFAULT NULL, p_password text DEFAULT NULL
 ) RETURNS TABLE (userid integer, nama varchar, kelas varchar, peran peran_user)
@@ -40,7 +13,6 @@ LANGUAGE sql SECURITY DEFINER SET search_path = public, extensions AS $$
          OR lower(trim(coalesce(u.kelas,''))) = lower(trim(coalesce(p_kelas,''))))
   LIMIT 1;
 $$;
-
 CREATE OR REPLACE FUNCTION buat_siswa(p_nama text, p_kelas text, p_password text)
 RETURNS TABLE (userid integer, nama varchar, kelas varchar, peran peran_user)
 LANGUAGE sql SECURITY DEFINER SET search_path = public, extensions AS $$
@@ -48,7 +20,6 @@ LANGUAGE sql SECURITY DEFINER SET search_path = public, extensions AS $$
   VALUES (p_nama, p_kelas, '', crypt(p_password, gen_salt('bf', 10)), 'siswa')
   RETURNING userid, nama, kelas, peran;
 $$;
-
 CREATE OR REPLACE FUNCTION ubah_password(p_userid integer, p_password text)
 RETURNS TABLE (hasil boolean)
 LANGUAGE sql SECURITY DEFINER SET search_path = public, extensions AS $$
@@ -56,7 +27,6 @@ LANGUAGE sql SECURITY DEFINER SET search_path = public, extensions AS $$
   WHERE userid = p_userid;
   SELECT true;
 $$;
-
 CREATE OR REPLACE FUNCTION cek_password(p_userid integer, p_password text)
 RETURNS TABLE (hasil boolean)
 LANGUAGE sql SECURITY DEFINER SET search_path = public, extensions AS $$
@@ -65,7 +35,6 @@ LANGUAGE sql SECURITY DEFINER SET search_path = public, extensions AS $$
     FROM users WHERE userid = p_userid AND password_hash IS NOT NULL
   ), false) AS hasil;
 $$;
-
 CREATE OR REPLACE FUNCTION daftar_ulangan_aktif()
 RETURNS TABLE (ulanganid integer, nama_ujian varchar, nama_mapel varchar, durasi integer)
 LANGUAGE sql SECURITY DEFINER SET search_path = public, extensions AS $$
@@ -74,7 +43,6 @@ LANGUAGE sql SECURITY DEFINER SET search_path = public, extensions AS $$
   WHERE u.status = 'aktif'
   ORDER BY u.tanggal_dimulai;
 $$;
-
 GRANT EXECUTE ON FUNCTION
   login_user(text, text, text, text),
   buat_siswa(text, text, text),
@@ -82,11 +50,6 @@ GRANT EXECUTE ON FUNCTION
   cek_password(integer, text),
   daftar_ulangan_aktif()
 TO anon, authenticated;
-
-
--- ============================================================
---  2. JAMINAN TABEL & KOLOM FITUR (no-op kalau rebuild sudah)
--- ============================================================
 CREATE TABLE IF NOT EXISTS koin_siswa (
   userid bigint PRIMARY KEY REFERENCES users(userid) ON DELETE CASCADE,
   saldo integer NOT NULL DEFAULT 0
@@ -148,8 +111,6 @@ CREATE TABLE IF NOT EXISTS pelanggaran (
   jenis_pelanggaran varchar(40) NOT NULL,
   created_at timestamptz NOT NULL DEFAULT now()
 );
-
--- kolom fitur ulangan (aman kalau sudah ada)
 ALTER TABLE ulangan ADD COLUMN IF NOT EXISTS kkm              integer NOT NULL DEFAULT 75;
 ALTER TABLE ulangan ADD COLUMN IF NOT EXISTS kode_ruang       varchar(8);
 ALTER TABLE ulangan ADD COLUMN IF NOT EXISTS acak_soal        boolean NOT NULL DEFAULT false;
@@ -164,8 +125,6 @@ ALTER TABLE jawaban_peserta ADD COLUMN IF NOT EXISTS detik         integer NOT N
 ALTER TABLE jawaban_peserta ADD COLUMN IF NOT EXISTS nilai_koreksi numeric;
 ALTER TABLE jawaban_peserta ADD COLUMN IF NOT EXISTS komentar_guru text;
 ALTER TABLE pengerjaan      ADD COLUMN IF NOT EXISTS poin          integer NOT NULL DEFAULT 0;
-
--- index penting (aman diulang)
 CREATE UNIQUE INDEX IF NOT EXISTS idx_ulangan_kode_ruang   ON ulangan (kode_ruang) WHERE kode_ruang IS NOT NULL;
 CREATE UNIQUE INDEX IF NOT EXISTS idx_ruang_sesi_kode_hidup ON ruang_sesi (kode)   WHERE status IN ('terbuka','berjalan');
 CREATE INDEX IF NOT EXISTS idx_soal_ulangan        ON soal (ulanganid, nomor_soal);
@@ -173,10 +132,6 @@ CREATE INDEX IF NOT EXISTS idx_jawaban_soal        ON jawaban (soalid);
 CREATE INDEX IF NOT EXISTS idx_pengerjaan_siswa    ON pengerjaan (ulanganid, userid);
 CREATE INDEX IF NOT EXISTS idx_jawaban_peserta_ujian ON jawaban_peserta (ulanganid, userid);
 CREATE INDEX IF NOT EXISTS idx_pengumuman_dibuat   ON pengumuman (dibuat DESC);
-
--- enum: tambah nilai yang mungkin belum ada (aman diulang;
--- "jangan dalam transaksi" hanya berlaku kalau nilainya baru —
--- di editor Supabase perintah ini berdiri sendiri, aman)
 DO $$
 BEGIN
   BEGIN ALTER TYPE tipe_soal_enum ADD VALUE IF NOT EXISTS 'kompleks';    EXCEPTION WHEN undefined_object OR duplicate_object THEN NULL; END;
@@ -188,14 +143,6 @@ BEGIN
   BEGIN ALTER TYPE tipe_soal_enum ADD VALUE IF NOT EXISTS 'essay';       EXCEPTION WHEN undefined_object OR duplicate_object THEN NULL; END;
   BEGIN ALTER TYPE status_pengerjaan ADD VALUE IF NOT EXISTS 'berlangsung'; EXCEPTION WHEN undefined_object OR duplicate_object THEN NULL; END;
 END $$;
-
-
--- ============================================================
---  3. TRIGGER OTOMATIS
--- ============================================================
-
--- user baru otomatis dapat baris koin & avatar (biar profil &
--- toko tidak error "data tidak ada")
 CREATE OR REPLACE FUNCTION isi_data_user_baru()
 RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
@@ -205,40 +152,26 @@ BEGIN
     ON CONFLICT (userid) DO NOTHING;
   RETURN NEW;
 END $$;
-
 DROP TRIGGER IF EXISTS trg_isi_data_user_baru ON users;
 CREATE TRIGGER trg_isi_data_user_baru
   AFTER INSERT ON users
   FOR EACH ROW EXECUTE FUNCTION isi_data_user_baru();
-
--- jawaban_peserta.diperbarui otomatis saat diubah
 CREATE OR REPLACE FUNCTION cap_jawaban_diubah()
 RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
   NEW.diperbarui := now();
   RETURN NEW;
 END $$;
-
 DROP TRIGGER IF EXISTS trg_cap_jawaban_diubah ON jawaban_peserta;
 CREATE TRIGGER trg_cap_jawaban_diubah
   BEFORE UPDATE ON jawaban_peserta
   FOR EACH ROW EXECUTE FUNCTION cap_jawaban_diubah();
-
--- akun yang sudah ada sebelum trigger: isi koin & avatarnya sekarang
 INSERT INTO koin_siswa (userid, saldo)
   SELECT userid, 0 FROM users
   ON CONFLICT (userid) DO NOTHING;
 INSERT INTO avatar_siswa (userid, warna, topi)
   SELECT userid, 'kuning', 'pesta' FROM users
   ON CONFLICT (userid) DO NOTHING;
-
-
--- ============================================================
---  4. DATA CONTOH (hanya jalan kalau BELUM ada ulangan)
--- ============================================================
--- Membuat 1 ulangan latihan lengkap dgn 5 soal (semua tipe)
--- supaya semua halaman (daftar siswa, kelola soal, ruang,
--- hasil, pembahasan) punya isi saat dites.
 DO $$
 DECLARE
   v_mapel bigint;
@@ -302,27 +235,3 @@ BEGIN
 
   RAISE NOTICE 'Ulangan contoh dibuat: % (soalid 5 butuh koreksi manual guru)', v_ulangan;
 END $$;
-
-
--- ============================================================
---  5. VERIFIKASI (jalankan satu-satu kalau mau memastikan)
--- ============================================================
---  a) semua tabel ada (harus 16 baris):
---     SELECT tablename FROM pg_tables WHERE schemaname='public' ORDER BY tablename;
---
---  b) login guru & siswa contoh (masing-masing 1 baris):
---     SELECT * FROM login_user('guru', 'Bu Guru', null, 'guru123');
---     SELECT * FROM login_user('siswa', 'Siswa Contoh', 'XI RPL 2', 'siswa123');
---
---  c) ulangan aktif muncul untuk siswa (harus "Latihan Informatika"):
---     SELECT * FROM daftar_ulangan_aktif();
---
---  d) semua user punya koin & avatar (harus 0):
---     SELECT count(*) FROM users u
---       LEFT JOIN koin_siswa k ON k.userid = u.userid
---       LEFT JOIN avatar_siswa a ON a.userid = u.userid
---      WHERE k.userid IS NULL OR a.userid IS NULL;
---
---  e) soal & jawaban contoh utuh (harus 5 soal, 12 jawaban):
---     SELECT (SELECT count(*) FROM soal) AS soal,
---            (SELECT count(*) FROM jawaban) AS jawaban;

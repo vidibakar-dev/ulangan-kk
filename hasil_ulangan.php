@@ -1,6 +1,5 @@
 <?php
 require_once __DIR__ . '/sesi.php';
-// session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
 session_write_close();
 if (empty($_SESSION['userid'])) {
   header('Location: landing.php');
@@ -65,7 +64,6 @@ html,body{margin:0;padding:0;}
 <script src="assets/js/notifikasi.js"></script>
 <script src="hasil_ulangan.js"></script>
 <script>
-/* konfeti perayaan — hanya layar hasil siswa */
 (function(){
   var l=document.createElement('div');
   l.className='confetti-layer';
@@ -99,8 +97,6 @@ html,body{margin:0;padding:0;}
   --radius:20px;
   --pad-x:clamp(20px,5vw,64px);
 }
-
-
 .hasil-ulangan {
     width: 100%;
     max-width: 1400px;
@@ -109,10 +105,6 @@ html,body{margin:0;padding:0;}
     padding: 40px var(--pad-x) 70px;
     font-family: var(--ui);
 }
-
-
-/* HEADER */
-
 .hasil-header {
     display: flex;
     justify-content: space-between;
@@ -120,14 +112,12 @@ html,body{margin:0;padding:0;}
     gap: 30px;
     margin-bottom: 30px;
 }
-
 .hasil-header .eyebrow {
     color: var(--ink-soft);
     font-size: 16px;
     font-weight: 600;
     margin: 0 0 8px;
 }
-
 .hasil-header h1 {
     font-family: var(--display);
     color: var(--ink);
@@ -136,33 +126,24 @@ html,body{margin:0;padding:0;}
     letter-spacing: -3px;
     margin: 0 0 15px;
 }
-
 .hasil-header p {
     color: var(--ink-soft);
     font-size: 18px;
     line-height: 1.6;
     max-width:600px;
 }
-
-
-/* =========================
-   INFO
-========================= */
-
 .hasil-info {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 15px;
     margin-bottom: 35px;
 }
-
 .hasil-info-item {
     background: var(--yellow);
     border: var(--bd);
     border-radius: 15px;
     padding: 20px;
 }
-
 .hasil-info-item span {
     display: block;
     color: var(--ink-soft);
@@ -170,18 +151,11 @@ html,body{margin:0;padding:0;}
     font-weight: 600;
     margin-bottom: 6px;
 }
-
 .hasil-info-item strong {
     color: var(--ink);
     font-family: var(--display);
     font-size: 20px;
 }
-
-
-/* =========================
-   TOOLBAR
-========================= */
-
 .hasil-toolbar {
     display: flex;
     justify-content: space-between;
@@ -189,228 +163,143 @@ html,body{margin:0;padding:0;}
     gap: 25px;
     margin-bottom: 20px;
 }
-
 .hasil-toolbar h2 {
     font-family: var(--display);
     color: var(--ink);
     font-size: 30px;
     margin: 0 0 5px;
 }
-
 .hasil-toolbar p {
     color: var(--ink-soft);
     margin: 0;
     font-size: 15px;
 }
-
-
-/* FILTER */
-
 .hasil-filter {
     display: flex;
     align-items: center;
     gap: 10px;
 }
-
 .hasil-filter label {
     color: var(--ink);
     font-size: 14px;
     font-weight: 700;
 }
-
 .hasil-filter select {
     height: 45px;
     padding: 0 35px 0 14px;
-
     border: var(--bd);
     border-radius: 10px;
-
     background: var(--paper);
     color: var(--ink);
-
     font-family: var(--ui);
     font-size: 14px;
     font-weight: 600;
-
     cursor: pointer;
 }
-
-
-/* =========================
-   TABLE
-========================= */
-
 .hasil-table-wrapper {
     width: 100%;
     overflow-x: auto;
-
     -webkit-overflow-scrolling: touch;
-
     border: var(--bd);
     border-radius: var(--radius);
-
     background: var(--paper);
-
     box-shadow: 7px 8px 0 var(--line);
 }
-
 .hasil-table {
     width: 100%;
     min-width: 800px;
     border-collapse: collapse;
 }
-
-
-/* HEADER TABLE */
-
 .hasil-table thead {
     background: var(--ink);
     color: var(--paper);
 }
-
 .hasil-table th {
     padding: 18px 16px;
-
     text-align: left;
-
     font-size: 13px;
     font-weight: 700;
     white-space: nowrap;
 }
-
-
-/* BODY */
-
 .hasil-table td {
     padding: 18px 16px;
-
     border-bottom: 1px solid #ddd;
-
     color: var(--ink-soft);
     font-size: 14px;
 }
-
 .hasil-table tbody tr:last-child td {
     border-bottom: none;
 }
-
 .hasil-table tbody tr:hover {
     background: var(--cream);
 }
-
-
-/* NAMA */
-
 .hasil-table .nama-siswa {
     color: var(--ink);
     font-weight: 700;
 }
-
-
-/* BENAR */
-
 .hasil-table .benar {
     color: var(--green);
     font-weight: 800;
 }
-
-
-/* SALAH */
-
 .hasil-table .salah {
     color: #C62828;
     font-weight: 800;
 }
-
-
-/* NILAI */
-
 .hasil-table .nilai {
     color: var(--ink);
     font-family: var(--display);
     font-size: 20px;
     font-weight: 800;
 }
-
-
-/* =========================
-   STATUS
-========================= */
-
 .status {
     display: inline-flex;
     align-items: center;
-
     padding: 7px 11px;
-
     border-radius: 20px;
-
     font-size: 12px;
     font-weight: 800;
 }
-
 .status.selesai {
     background: #DDF5E6;
     color: var(--green);
 }
-
 .status.lulus {
     background: #DDF5E6;
     color: var(--green);
 }
-
 .status.tidak {
     background: #FDE2E1;
     color: var(--red, #C0392B);
 }
-
 .status.belum {
     background: #eee;
     color: var(--ink-soft);
 }
-
-
-/* =========================
-   SUMMARY
-========================= */
-
 .hasil-summary {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 15px;
-
     margin-top: 30px;
 }
-
 .summary-card {
     background: var(--ink);
-
     border: var(--bd);
     border-radius: 15px;
-
     padding: 22px 25px;
-
     box-shadow: 5px 6px 0 var(--line);
 }
-
 .summary-card span {
     display: block;
-
     color: var(--paper);
-
     font-size: 14px;
     margin-bottom: 8px;
 }
-
 .summary-card strong {
     color: var(--yellow);
-
     font-family: var(--display);
-
     font-size: 38px;
     line-height: 1;
 }
-
 .pantau {
     margin-top: 30px;
     background: var(--paper);
@@ -419,25 +308,21 @@ html,body{margin:0;padding:0;}
     padding: 22px 25px;
     box-shadow: 5px 6px 0 var(--line);
 }
-
 .pantau[hidden] {
     display: none;
 }
-
 .pantau-kepala {
     display: flex;
     align-items: center;
     gap: 12px;
     margin-bottom: 14px;
 }
-
 .pantau-kepala h2 {
     font-family: var(--display);
     font-size: 22px;
     margin: 0;
     color: var(--ink);
 }
-
 .pantau-badge {
     font-family: var(--display);
     font-weight: 800;
@@ -449,12 +334,10 @@ html,body{margin:0;padding:0;}
     min-width: 34px;
     text-align: center;
 }
-
 .pantau-daftar {
     display: grid;
     gap: 10px;
 }
-
 .pantau-baris {
     display: flex;
     align-items: center;
@@ -465,19 +348,16 @@ html,body{margin:0;padding:0;}
     padding: 12px 15px;
     background: var(--cream);
 }
-
 .pantau-nama {
     font-family: var(--display);
     font-weight: 700;
     font-size: 1rem;
     color: var(--ink);
 }
-
 .pantau-kelas {
     font-size: 0.85rem;
     color: var(--ink-soft);
 }
-
 .pantau-progress {
     margin-left: auto;
     font-family: var(--display);
@@ -489,79 +369,52 @@ html,body{margin:0;padding:0;}
     padding: 3px 11px;
     font-variant-numeric: tabular-nums;
 }
-
 .pantau-kosong {
     margin: 0;
     color: var(--ink-soft);
     font-size: 0.92rem;
 }
-
-
-/* =========================
-   RESPONSIVE
-========================= */
-
 @media (max-width:900px) {
-
     .hasil-header {
         flex-direction: column;
     }
-
     .hasil-info {
         grid-template-columns: 1fr;
     }
-
     .hasil-toolbar {
         align-items: flex-start;
         flex-direction: column;
     }
-
     .hasil-summary {
         grid-template-columns: 1fr;
     }
-
 }
-
-
 @media (max-width: 600px) {
-
     .hasil-ulangan {
         padding-top: 30px;
     }
-
     .hasil-header h1 {
         font-size: 45px;
         letter-spacing: -2px;
     }
-
     .hasil-filter {
         width: 100%;
     }
-
     .hasil-filter select {
         flex: 1;
     }
-
 }
 .btn-back {
     color: var(--ink);
-
     font-size: 15px;
     font-weight: 700;
-
     text-decoration: none;
-
     border: var(--bd);
     border-radius: 12px;
-
     padding: 12px 18px;
-
     background: var(--paper);
-
     box-shadow: 4px 4px 0 var(--line);
-
     white-space: nowrap;
-
     transition: .2s ease;
 }
 .btn-back:hover {
@@ -572,15 +425,9 @@ html,body{margin:0;padding:0;}
     cursor: pointer;
     font-family: inherit;
 }
-
-/* =========================
-   ANALITIK
-========================= */
-
 .analitik {
     margin-top: 34px;
 }
-
 .analitik-kepala {
     display: flex;
     justify-content: space-between;
@@ -589,21 +436,18 @@ html,body{margin:0;padding:0;}
     flex-wrap: wrap;
     margin-bottom: 16px;
 }
-
 .analitik-kepala h2 {
     font-family: var(--display);
     font-size: 28px;
     letter-spacing: -1px;
     margin: 0;
 }
-
 .analitik-ringkas {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 15px;
     margin-bottom: 18px;
 }
-
 .analitik-kartu {
     background: var(--paper);
     border: var(--bd);
@@ -611,7 +455,6 @@ html,body{margin:0;padding:0;}
     padding: 16px 18px;
     box-shadow: 5px 6px 0 var(--line);
 }
-
 .analitik-kartu span {
     display: block;
     font-size: 13px;
@@ -619,14 +462,12 @@ html,body{margin:0;padding:0;}
     color: var(--ink-soft);
     margin-bottom: 6px;
 }
-
 .analitik-kartu strong {
     font-family: var(--display);
     font-size: 32px;
     line-height: 1;
     font-variant-numeric: tabular-nums;
 }
-
 .an-soal {
     background: var(--paper);
     border: var(--bd);
@@ -635,7 +476,6 @@ html,body{margin:0;padding:0;}
     margin-bottom: 14px;
     box-shadow: 5px 6px 0 var(--line);
 }
-
 .an-soal-kepala {
     display: flex;
     align-items: center;
@@ -643,7 +483,6 @@ html,body{margin:0;padding:0;}
     flex-wrap: wrap;
     margin-bottom: 8px;
 }
-
 .an-nomor {
     width: 32px;
     height: 32px;
@@ -658,7 +497,6 @@ html,body{margin:0;padding:0;}
     font-variant-numeric: tabular-nums;
     flex: none;
 }
-
 .an-persen {
     font-size: 13px;
     font-weight: 800;
@@ -668,12 +506,10 @@ html,body{margin:0;padding:0;}
     background: #DDF5E6;
     color: var(--green);
 }
-
 .an-persen.rendah {
     background: #FDE7E7;
     color: #C62828;
 }
-
 .an-detik {
     margin-left: auto;
     font-size: 13px;
@@ -681,14 +517,12 @@ html,body{margin:0;padding:0;}
     color: var(--ink-soft);
     font-variant-numeric: tabular-nums;
 }
-
 .an-teks {
     font-size: 15px;
     font-weight: 600;
     margin: 0 0 12px;
     overflow-wrap: break-word;
 }
-
 .an-opsi {
     display: flex;
     align-items: center;
@@ -696,7 +530,6 @@ html,body{margin:0;padding:0;}
     margin-top: 6px;
     font-size: 13px;
 }
-
 .an-huruf {
     flex: none;
     width: 24px;
@@ -707,7 +540,6 @@ html,body{margin:0;padding:0;}
     background: var(--paper);
     padding: 2px 0;
 }
-
 .an-bar-luar {
     flex: 1;
     min-width: 0;
@@ -717,27 +549,22 @@ html,body{margin:0;padding:0;}
     background: #fff;
     overflow: hidden;
 }
-
 .an-bar {
     display: block;
     height: 100%;
     background: #D8D2BC;
     border-radius: 999px;
 }
-
 .an-opsi.kunci .an-bar {
     background: var(--green);
 }
-
 .an-opsi.kunci {
     border-color: var(--green);
     background: #DDF5E6;
 }
-
 .an-opsi.kunci .an-huruf {
     background: var(--yellow);
 }
-
 .an-jumlah {
     flex: none;
     min-width: 74px;
@@ -746,7 +573,6 @@ html,body{margin:0;padding:0;}
     color: var(--ink-soft);
     font-weight: 700;
 }
-
 .an-pengecoh {
     display: inline-block;
     margin-top: 10px;
@@ -757,20 +583,16 @@ html,body{margin:0;padding:0;}
     border-radius: 999px;
     padding: 5px 12px;
 }
-
 @media (max-width:900px) {
     .analitik-ringkas {
         grid-template-columns: 1fr 1fr;
     }
 }
-
 @media (max-width: 600px) {
     .analitik-ringkas {
         grid-template-columns: 1fr;
     }
 }
-
-/* tabel hasil di hp: kolom No & Nama tetap menempel saat digeser */
 @media (max-width:900px) {
     .hasil-table {
         min-width: 640px;
@@ -808,83 +630,52 @@ html,body{margin:0;padding:0;}
         background: var(--cream);
     }
 }
-
-
-/* =========================
-   FILTER HITUNG + CETAK
-========================= */
-
 .hasil-filter {
     flex-wrap: wrap;
 }
-
 .hasil-filter-hitung {
     color: var(--ink-soft);
     font-size: 13px;
     font-weight: 600;
     white-space: nowrap;
 }
-
 .btn-cetak {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-
     color: var(--ink);
     font-size: 15px;
     font-weight: 700;
     font-family: inherit;
-
     cursor: pointer;
     text-decoration: none;
-
     border: var(--bd);
     border-radius: 12px;
     padding: 12px 18px;
-
     background: var(--yellow);
-
     box-shadow: 4px 4px 0 var(--line);
-
     white-space: nowrap;
-
     transition: .2s ease;
 }
-
 .btn-cetak:hover {
     transform: translate(2px, 2px);
     box-shadow: 2px 2px 0 var(--line);
 }
-
 .btn-cetak:focus-visible {
     outline: 3px solid var(--line);
     outline-offset: 3px;
 }
-
 .btn-cetak svg {
     width: 16px;
     height: 16px;
     flex: none;
 }
-
-
-/* =========================
-   SKELETON TABEL
-========================= */
-
 .hasil-skeleton {
     padding: 16px;
 }
-
 .hasil-skeleton[hidden] {
     display: none !important;
 }
-
-
-/* =========================
-   SEBARAN NILAI
-========================= */
-
 .sebaran {
     background: var(--paper);
     border: var(--bd);
@@ -893,21 +684,18 @@ html,body{margin:0;padding:0;}
     margin-bottom: 14px;
     box-shadow: 5px 6px 0 var(--line);
 }
-
 .sebaran h3 {
     font-family: var(--display);
     font-size: 20px;
     letter-spacing: -.5px;
     margin: 0 0 14px;
 }
-
 .sebaran-plot {
     display: flex;
     align-items: stretch;
     gap: 10px;
     height: 180px;
 }
-
 .sebaran-kolom {
     flex: 1;
     min-width: 0;
@@ -916,7 +704,6 @@ html,body{margin:0;padding:0;}
     align-items: center;
     gap: 6px;
 }
-
 .sebaran-jumlah {
     font-family: var(--display);
     font-size: 13px;
@@ -924,14 +711,12 @@ html,body{margin:0;padding:0;}
     font-variant-numeric: tabular-nums;
     color: var(--ink);
 }
-
 .sebaran-tiang {
     flex: 1;
     width: 100%;
     display: flex;
     align-items: flex-end;
 }
-
 .sebaran-batang {
     width: 100%;
     min-height: 3px;
@@ -941,7 +726,6 @@ html,body{margin:0;padding:0;}
     border-radius: 8px 8px 0 0;
     box-sizing: border-box;
 }
-
 .sebaran-label {
     font-family: var(--display);
     font-size: 11px;
@@ -949,7 +733,6 @@ html,body{margin:0;padding:0;}
     color: var(--ink-soft);
     white-space: nowrap;
 }
-
 @media (max-width: 600px) {
     .sebaran-plot {
         gap: 4px;
@@ -959,23 +742,14 @@ html,body{margin:0;padding:0;}
         font-size: 9px;
     }
 }
-
-
-/* =========================
-   CETAK
-========================= */
-
 @media print {
-
     @page {
         margin: 14mm;
     }
-
     html,
     body {
         background: #fff !important;
     }
-
     .gtop,
     .no-print,
     .btn-back,
@@ -987,19 +761,16 @@ html,body{margin:0;padding:0;}
     .koreksi-isi input {
         display: none !important;
     }
-
     .hasil-ulangan {
         padding: 0 !important;
         max-width: none !important;
         min-height: 0 !important;
     }
-
     .hasil-ulangan,
     .hasil-ulangan * {
         color: #000 !important;
         box-shadow: none !important;
     }
-
     .hasil-table-wrapper,
     .hasil-info-item,
     .summary-card,
@@ -1010,35 +781,29 @@ html,body{margin:0;padding:0;}
         border-color: #000 !important;
         break-inside: avoid;
     }
-
     .hasil-table {
         min-width: 0 !important;
         width: 100% !important;
     }
-
     .hasil-table thead {
         background: #fff !important;
     }
-
     .hasil-table th,
     .hasil-table td {
         position: static !important;
         box-shadow: none !important;
     }
-
     tr,
     .hasil-summary,
     .analitik,
     .koreksi {
         break-inside: avoid;
     }
-
     .sebaran-batang {
         background: var(--yellow) !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
     }
-
 }
 </style>
 
@@ -1065,7 +830,6 @@ html,body{margin:0;padding:0;}
     <?php $gtop_sorot = 'hasil'; include __DIR__ . '/topbar-guru.php'; ?>
     <section class="hasil-ulangan">
 
-    <!-- HEADER -->
     <div class="hasil-header">
 
         <div>
@@ -1086,7 +850,6 @@ html,body{margin:0;padding:0;}
     </div>
 
 
-    <!-- INFO ULANGAN -->
     <div class="hasil-info">
 
         <div class="hasil-info-item">

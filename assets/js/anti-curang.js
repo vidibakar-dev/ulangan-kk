@@ -1,19 +1,11 @@
-// Anti-curang untuk halaman ujian (ulangan.php).
-// Blokir salin/tempel, klik kanan, seleksi teks, screenshot (PrintScreen),
-// pindah tab/jendela (jendela mengambang), DevTools, simpan/cetak halaman.
-// Tiap pelanggaran dicatat ke server: siswa dapat peringatan tiap kali,
-// dan saat mencapai batas yang disetel guru ujian selesai otomatis.
 (function () {
   "use strict";
-
   if (!document.getElementById("areaUjian")) return;
-
   var params = new URLSearchParams(window.location.search);
   var ULANGANID =
     params.get("ulanganid") ||
     sessionStorage.getItem("ulanganid");
   if (!ULANGANID) return;
-
   var jumlah = 0;
   var maksimal = 5;
   var ujianSiap = false;
@@ -21,16 +13,10 @@
   var modalTerbuka = false;
   var pernahHeuristik = false;
   var terakhir = {};
-
   var COOLDOWN = {
     "berpindah tab/jendela atau membuka aplikasi lain": 4000,
     "membuka alat pengembang (DevTools)": 6000
   };
-
-  // -------------------------------------------
-  // GAYA + ELEMEN
-  // -------------------------------------------
-
   var gaya = document.createElement("style");
   gaya.textContent = [
     "#ac-badge{position:fixed;bottom:14px;right:14px;z-index:70;display:none;background:#111;color:#ffd60a;border:2px solid #111;border-radius:999px;padding:8px 15px;font:700 13px/1 Arial,sans-serif;letter-spacing:.3px}",
@@ -73,9 +59,7 @@
       '<p class="ac-status" id="ac-status">Menyimpan jawaban...</p>' +
       "</div></div>"
   );
-
   document.body.classList.add("ac-kunci");
-
   var elBadge = document.getElementById("ac-badge");
   var elModal = document.getElementById("ac-modal");
   var elJenis = document.getElementById("ac-jenis");
@@ -83,22 +67,15 @@
   var elBerhenti = document.getElementById("ac-berhenti");
   var elAlasan = document.getElementById("ac-alasan");
   var elStatus = document.getElementById("ac-status");
-
   document.getElementById("ac-ok").addEventListener("click", function () {
     modalTerbuka = false;
     elModal.classList.remove("tampil");
   });
-
-  // -------------------------------------------
-  // TAMPILAN
-  // -------------------------------------------
-
   function perbaruiBadge() {
     elBadge.textContent =
       "Pelanggaran: " + jumlah + "/" + maksimal;
     elBadge.style.display = jumlah > 0 ? "block" : "none";
   }
-
   function tampilkanPeringatan(jenis) {
     if (ujianMati) return;
     elJenis.textContent = jenis;
@@ -107,7 +84,6 @@
     modalTerbuka = true;
     elModal.classList.add("tampil");
   }
-
   function tampilkanBerhenti(alasan) {
     modalTerbuka = false;
     elModal.classList.remove("tampil");
@@ -116,11 +92,6 @@
     elStatus.textContent = "Menyimpan jawaban...";
     elBerhenti.classList.add("tampil");
   }
-
-  // -------------------------------------------
-  // KOMUNIKASI KE SERVER
-  // -------------------------------------------
-
   async function ambilInfo() {
     try {
       var res = await fetch(
@@ -133,11 +104,8 @@
         maksimal = Number(data.maksimal) || 5;
       }
     } catch (e) {
-      /* server belum bisa dihubungi: pakai nilai awal */
     }
     perbaruiBadge();
-
-    // data kadang datang setelah ujian tampil — cek ulang batasnya.
     if (jumlah >= maksimal) {
       akhiriOtomatis(
         "Pelanggaran mencapai batas " +
@@ -148,8 +116,6 @@
       );
     }
   }
-
-  // akhiri ujian sekarang (dipanggil saat batas pelanggaran tercapai)
   async function akhiriOtomatis(alasan) {
     if (ujianMati || !ujianSiap || !window.selesaiUjian) return;
     ujianMati = true;
@@ -160,7 +126,6 @@
       elStatus.textContent = "Gagal menyimpan jawaban: " + e.message;
     }
   }
-
   async function kirimLapor(jenis) {
     try {
       var res = await fetch(
@@ -179,7 +144,6 @@
       return null;
     }
   }
-
   function masihCooldown(jenis) {
     var cd = COOLDOWN[jenis] || 1500;
     var t = Date.now();
@@ -189,15 +153,9 @@
     terakhir[jenis] = t;
     return false;
   }
-
-  // -------------------------------------------
-  // ALUR PELAPORAN / PENYELESAIAN OTOMATIS
-  // -------------------------------------------
-
   async function lapor(jenis) {
     if (ujianMati) return;
     if (masihCooldown(jenis)) return;
-
     var akanMentok = jumlah + 1 >= maksimal;
     var alasan =
       "Pelanggaran " +
@@ -207,9 +165,6 @@
       ": " +
       jenis +
       ".";
-
-    // Pelanggaran terakhir: akhiri ujian dulu (jawaban sempat disimpan),
-    // sambil laporan pelanggarannya tetap dikirim.
     if (akanMentok && ujianSiap) {
       var laporan = kirimLapor(jenis);
       await akhiriOtomatis(
@@ -219,18 +174,14 @@
       try {
         await laporan;
       } catch (e) {
-        /* abaikan */
       }
       return;
     }
-
     var data = await kirimLapor(jenis);
-
     if (data && data.ok) {
       jumlah = Number(data.jumlah) || jumlah + 1;
       maksimal = Number(data.maksimal) || maksimal;
       perbaruiBadge();
-
       if (data.selesai) {
         await akhiriOtomatis(
           "Pelanggaran mencapai batas " +
@@ -242,7 +193,6 @@
         return;
       }
     } else {
-      // server tidak terjangkau: tetap beri peringatan lokal
       jumlah++;
       perbaruiBadge();
       if (jumlah >= maksimal) {
@@ -256,11 +206,8 @@
         return;
       }
     }
-
     tampilkanPeringatan(jenis);
   }
-
-  // ujian baru tampil
   document.addEventListener("ujian:siap", function () {
     ujianSiap = true;
     if (jumlah >= maksimal) {
@@ -273,37 +220,26 @@
       );
     }
   });
-
-  // -------------------------------------------
-  // DETEKSI PELANGGARAN
-  // -------------------------------------------
-
   function dilarang(e) {
     e.preventDefault();
   }
-
   document.addEventListener("copy", function (e) {
     dilarang(e);
     lapor("menyalin teks soal/jawaban");
   });
-
   document.addEventListener("cut", function (e) {
     dilarang(e);
     lapor("memotong teks");
   });
-
   document.addEventListener("paste", function (e) {
     dilarang(e);
     lapor("menempel jawaban dari aplikasi lain");
   });
-
   document.addEventListener("contextmenu", function (e) {
     dilarang(e);
     lapor("klik kanan");
   });
-
   document.addEventListener("dragstart", dilarang);
-
   document.addEventListener("selectstart", function (e) {
     var t = e.target;
     if (
@@ -314,11 +250,9 @@
     }
     dilarang(e);
   });
-
   document.addEventListener("keydown", function (e) {
     var k = String(e.key || "").toLowerCase();
     var ctrl = e.ctrlKey || e.metaKey;
-
     if (e.key === "F12") {
       dilarang(e);
       lapor("membuka alat pengembang (DevTools)");
@@ -376,7 +310,6 @@
     }
     if (k === "printscreen") {
       lapor("mengambil screenshot layar");
-      // bersihkan clipboard supaya hasil screenshot tidak bisa ditempel
       setTimeout(function () {
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -385,26 +318,21 @@
             );
           }
         } catch (e) {
-          /* browser menolak */
         }
       }, 250);
       return;
     }
   });
-
   function pindahLayar() {
     if (ujianMati) return;
     document.body.classList.add("ac-tertutup");
     lapor("berpindah tab/jendela atau membuka aplikasi lain");
   }
-
   function kembaliFokus() {
     document.body.classList.remove("ac-tertutup");
   }
-
   window.addEventListener("blur", pindahLayar);
   window.addEventListener("focus", kembaliFokus);
-
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) {
       pindahLayar();
@@ -412,8 +340,6 @@
       kembaliFokus();
     }
   });
-
-  // DevTools dok (membuat area halaman mengecil drastis) — cukup dilaporkan sekali.
   setInterval(function () {
     if (ujianMati || pernahHeuristik) return;
     var dw = window.outerWidth - window.innerWidth;
@@ -423,10 +349,5 @@
       lapor("membuka alat pengembang (DevTools)");
     }
   }, 2500);
-
-  // -------------------------------------------
-  // MULAI
-  // -------------------------------------------
-
   ambilInfo();
 })();

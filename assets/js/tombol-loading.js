@@ -1,4 +1,3 @@
-// disabled tombol + spinner saat form submit (anti double-klik).
 (function () {
   function spinner() {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true" focusable="false" style="width:1em;height:1em;animation:tl-putar .8s linear infinite"><path d="M12 3a9 9 0 1 0 9 9"/></svg>';
@@ -8,7 +7,6 @@
     "@keyframes tl-putar{100%{transform:rotate(360deg)}}" +
     ".tl-putar-style{pointer-events:none;opacity:.75}";
   document.head.appendChild(css);
-
   window.TombolLoading = {
     aktif: function (btn, teks) {
       if (!btn || btn.dataset.tlAktif === "1") return;
@@ -26,7 +24,6 @@
       delete btn.dataset.tlAktif;
     },
   };
-
   document.addEventListener(
     "submit",
     function (e) {
@@ -39,7 +36,6 @@
     },
     true
   );
-
   window.addEventListener("pageshow", function (e) {
     if (!e.persisted) return;
     document.querySelectorAll('[data-tl-aktif="1"]').forEach(function (btn) {

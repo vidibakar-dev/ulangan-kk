@@ -1,8 +1,5 @@
-// Builder stiker avatar siswa (dipakai halaman profil, mode game, leaderboard).
-// Pilihan: warna badan (5) + topi (4). Tanpa dependensi.
 var AvatarSVG = (function () {
   "use strict";
-
   var WARNA = {
     kuning: "#FFD60A",
     hijau: "#34D399",
@@ -10,12 +7,9 @@ var AvatarSVG = (function () {
     pink: "#F9A8D4",
     ungu: "#C4B5FD"
   };
-
   var TOPI = ["tanpa", "pesta", "tidur", "bintang", "mahkota", "headphone", "sihir", "kacamata"];
   var EKSPRESI = ["senang", "sedih", "ngantuk"];
-
   var HARGA = { kacamata: 50, mahkota: 100, headphone: 150, sihir: 200 };
-
   function normalkan(opsi) {
     opsi = opsi || {};
     return {
@@ -24,7 +18,6 @@ var AvatarSVG = (function () {
       ekspresi: EKSPRESI.indexOf(opsi.ekspresi) >= 0 ? opsi.ekspresi : "senang"
     };
   }
-
   function badan(warna, ekspresi) {
     var w = WARNA[warna] || WARNA.kuning;
     var lengan;
@@ -45,7 +38,6 @@ var AvatarSVG = (function () {
       'fill="' + w + '" stroke="#fff" stroke-width="10" stroke-linejoin="round" style="paint-order:stroke"/>'
     );
   }
-
   function topiEl(topi) {
     if (topi === "pesta") {
       return (
@@ -88,8 +80,6 @@ var AvatarSVG = (function () {
     }
     return "";
   }
-
-  // Kacamata digambar setelah wajah (menutupi mata).
   function lapisWajah(topi) {
     if (topi !== "kacamata") return "";
     return (
@@ -98,7 +88,6 @@ var AvatarSVG = (function () {
       '<path d="M88 96h34" stroke="#111" stroke-width="5" stroke-linecap="round"/>'
     );
   }
-
   function wajah(ekspresi) {
     if (ekspresi === "sedih") {
       return (
@@ -131,7 +120,6 @@ var AvatarSVG = (function () {
       '<path d="M196 150l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff"/>'
     );
   }
-
   function buat(opsi) {
     var o = normalkan(opsi);
     return (
@@ -140,6 +128,5 @@ var AvatarSVG = (function () {
       "</svg>"
     );
   }
-
   return { WARNA: WARNA, TOPI: TOPI, EKSPRESI: EKSPRESI, HARGA: HARGA, normalkan: normalkan, buat: buat };
 })();

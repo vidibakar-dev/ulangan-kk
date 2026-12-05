@@ -1,26 +1,20 @@
 <?php
-// api profil siswa: avatar maskot + statistik belajar.
 require_once __DIR__ . '/../sesi.php';
-// session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
 session_write_close();
 header('Content-Type: application/json');
 require __DIR__ . '/../koneksi.php';
 require_once __DIR__ . '/../waktu.php';
-
 if (empty($_SESSION['userid'])) {
   echo json_encode(['ok' => false, 'pesan' => 'belum login']);
   exit;
 }
-
 $WARNA_OK = ['kuning' => 1, 'hijau' => 1, 'biru' => 1, 'pink' => 1, 'ungu' => 1];
 $TOPI_OK = ['tanpa' => 1, 'pesta' => 1, 'tidur' => 1, 'bintang' => 1, 'kacamata' => 1, 'mahkota' => 1, 'headphone' => 1, 'sihir' => 1];
 $TOPI_GRATIS = ['tanpa' => 1, 'pesta' => 1, 'tidur' => 1, 'bintang' => 1];
 $HARGA = ['kacamata' => 50, 'mahkota' => 100, 'headphone' => 150, 'sihir' => 200];
-
 function avatar_bawaan() {
   return ['warna' => 'kuning', 'topi' => 'pesta'];
 }
-
 function avatar_saya($userid) {
   global $WARNA_OK, $TOPI_OK;
   $r = sb_ambil('avatar_siswa', 'userid=eq.' . (int) $userid . '&select=warna,topi');
@@ -32,14 +26,11 @@ function avatar_saya($userid) {
     'topi' => isset($TOPI_OK[$t]) ? $t : 'pesta',
   ];
 }
-
 $aksi = $_REQUEST['aksi'] ?? '';
-
 if ($aksi === 'avatar') {
   echo json_encode(['ok' => true, 'avatar' => avatar_saya((int) $_SESSION['userid'])]);
   exit;
 }
-
 if ($aksi === 'simpan') {
   if (($_SESSION['peran'] ?? '') !== 'siswa') {
     echo json_encode(['ok' => false, 'pesan' => 'hanya untuk siswa']);
@@ -55,7 +46,6 @@ if ($aksi === 'simpan') {
   $userid = (int) $_SESSION['userid'];
   $ada = sb_ambil('avatar_siswa', 'userid=eq.' . $userid . '&select=userid');
   if (!isset($TOPI_GRATIS[$topi])) {
-    // aksesori premium harus sudah dibeli.
     $punya = sb_ambil('item_siswa', 'userid=eq.' . $userid . '&item=eq.' . urlencode($topi) . '&select=item');
     if (!is_array($punya) || !$punya) {
       echo json_encode(['ok' => false, 'pesan' => 'aksesori belum dibeli di toko']);
@@ -68,11 +58,9 @@ if ($aksi === 'simpan') {
     $ok = sb_tambah('avatar_siswa', ['userid' => $userid, 'warna' => $warna, 'topi' => $topi]);
     $ok = $ok !== null;
   }
-  // tabel mungkin belum dimigrasi -> anggap tersimpan lokal saja.
   echo json_encode(['ok' => true, 'tersimpan' => (bool) $ok, 'avatar' => ['warna' => $warna, 'topi' => $topi]]);
   exit;
 }
-
 if ($aksi === 'info') {
   $userid = (int) $_SESSION['userid'];
   $kerja = sb_ambil('pengerjaan', 'userid=eq.' . $userid . '&select=nilai,status') ?? [];
@@ -97,7 +85,6 @@ if ($aksi === 'info') {
   ]]);
   exit;
 }
-
 if ($aksi === 'progres') {
   if (($_SESSION['peran'] ?? '') !== 'siswa') {
     echo json_encode(['ok' => false, 'pesan' => 'hanya untuk siswa']);
@@ -128,7 +115,6 @@ if ($aksi === 'progres') {
   echo json_encode(['ok' => true, 'riwayat' => $riwayat]);
   exit;
 }
-
 if ($aksi === 'toko') {
   global $HARGA;
   $userid = (int) $_SESSION['userid'];
@@ -145,7 +131,6 @@ if ($aksi === 'toko') {
   echo json_encode(['ok' => true, 'koin' => (is_array($dompet) && $dompet) ? (int) $dompet[0]['saldo'] : 0, 'toko' => $daftar]);
   exit;
 }
-
 if ($aksi === 'beli') {
   if (($_SESSION['peran'] ?? '') !== 'siswa') {
     echo json_encode(['ok' => false, 'pesan' => 'hanya untuk siswa']);
@@ -179,7 +164,6 @@ if ($aksi === 'beli') {
   echo json_encode(['ok' => true, 'koin' => $saldo - $HARGA[$item]]);
   exit;
 }
-
 if ($aksi === 'ganti_password') {
   $masuk = json_decode(file_get_contents('php://input'), true) ?? [];
   $lama = (string) ($masuk['lama'] ?? '');
@@ -197,16 +181,13 @@ if ($aksi === 'ganti_password') {
     echo json_encode(['ok' => false, 'pesan' => 'password baru minimal 6 karakter']);
     exit;
   }
-  // verifikasi password lama lewat RPC (bcrypt di sisi database)
   $cocok = sb_rpc('cek_password', ['p_userid' => $userid, 'p_password' => $lama]);
   if (empty($cocok['hasil'])) {
     echo json_encode(['ok' => false, 'pesan' => 'password lama salah']);
     exit;
   }
-  // simpan password baru (di-hash di database)
   $ok = sb_rpc('ubah_password', ['p_userid' => $userid, 'p_password' => $baru]);
   echo json_encode(['ok' => !empty($ok['hasil']), 'pesan' => !empty($ok['hasil']) ? 'password berhasil diganti' : 'gagal menyimpan ke server']);
   exit;
 }
-
 echo json_encode(['ok' => false, 'pesan' => 'aksi tidak dikenal']);

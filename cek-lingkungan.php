@@ -1,33 +1,6 @@
 <?php
-/* ============================================================
-   cek-lingkungan.php — uji mandiri setelah aplikasi di-upload ke hosting.
-
-   Buka di browser:  https://domainmu/cek-lingkungan.php
-   Tambahkan ?teks=1 untuk keluaran teks biasa (mudah disalin ke chat).
-
-   Halaman ini HANYA bisa dibuka oleh admin (cek-lingkungan.php?teks=1).
-   Jadi login dulu lewat login-admin.php, baru buka halaman ini.
-
-   Halaman ini memeriksa hal-hal yang paling sering bikin gagal di hosting
-   bersama: versi PHP, sambungan keluar ke Supabase, hak tulis folder data/,
-   dan apakah pengerasan session dari sesi.php benar-benar aktif.
-
-   PENTING: hapus berkas ini setelah selesai dipakai.
-
-   Nilai rahasia (service_role key, isi .env, config.php) TIDAK pernah
-   ditampilkan — hanya status ada/tidak ada.
-   ============================================================ */
-
 $teks = isset($_GET['teks']) || isset($_GET['text']);
-
-/* ---------- 0. siapa yang boleh membuka halaman ini ----------
-   Isinya menyebut versi PHP, ekstensi, dan status sambungan — jangan
-   dibiarkan bisa dibaca siswa di link publik. Default: hanya admin.
-   Kalau login admin sendiri sedang rusak dan kamu butuh halaman ini untuk
-   mencari tahu sebabnya, ubah baris di bawah jadi true SEMENTARA,
-   buka halamannya, lalu kembalikan ke false dan hapus berkasnya. */
 $BUKA_TANPA_LOGIN = false;
-
 require_once __DIR__ . '/sesi.php';
 if (!$BUKA_TANPA_LOGIN) {
   if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'admin') {
@@ -35,23 +8,15 @@ if (!$BUKA_TANPA_LOGIN) {
     exit;
   }
 }
-
-/* ---------- deteksi kredensial ala koneksi.php (tanpa require dulu) ---------- */
 $ada_env   = (bool) (getenv('SUPABASE_URL') && (getenv('SUPABASE_KEY') || getenv('SUPABASE_SERVICE_KEY')));
 $ada_config = is_file(__DIR__ . '/config.php');
 $ada_dotenv = is_file(__DIR__ . '/.env');
-
-/* ---------- kumpulan uji ---------- */
 $hasil = [];
 $tambah = function (string $nama, bool $lulus, string $catatan) use (&$hasil) {
   $hasil[] = ['nama' => $nama, 'lulus' => $lulus, 'catatan' => $catatan];
 };
-
-/* 1. versi PHP */
 $v = PHP_VERSION;
 $tambah('Versi PHP', version_compare($v, '8.0.0', '>='), "$v (butuh 8.0+; disarankan 8.1+)");
-
-/* 2. ekstensi yang wajib ada */
 foreach (['curl' => 'panggilan ke Supabase', 'json' => 'baca/tulis JSON', 'openssl' => 'HTTPS ke Supabase'] as $ext => $guna) {
   $tambah("ekstensi $ext", extension_loaded($ext), extension_loaded($ext) ? "aktif ($guna)" : "TIDAK aktif — $guna akan gagal");
 }
@@ -60,15 +25,11 @@ foreach (['mbstring' => 'teks jawaban isian', 'imagick|gd' => 'olah foto soal (o
   foreach (explode('|', $ext) as $e) if (extension_loaded($e)) $ok = true;
   $tambah("ekstensi $ext", $ok, $ok ? "aktif ($guna)" : "tidak ada — $guna terbatas");
 }
-
-/* 3. sumber kredensial */
 $sumber = $ada_env ? 'variabel lingkungan' : ($ada_config ? 'config.php' : ($ada_dotenv ? '.env' : '(tidak ada)'));
 $tambah('Kredensial Supabase', $ada_env || $ada_config || $ada_dotenv, "sumber: $sumber" . ($ada_dotenv && !$ada_config && !$ada_env ? ' (tidak disarankan untuk hosting)' : ''));
-
-/* 4. sambungan keluar ke Supabase — inti aplikasi */
 if ($ada_env || $ada_config || $ada_dotenv) {
   $t0 = microtime(true);
-  require_once __DIR__ . '/koneksi.php';   // keluar kalau kredensial kosong
+  require_once __DIR__ . '/koneksi.php';
   $baris = sb_ambil('mapel', 'select=nama_mapel&limit=1');
   $ms = (int) round((microtime(true) - $t0) * 1000);
   $tambah('Sambungan ke Supabase', is_array($baris), is_array($baris)
@@ -80,8 +41,6 @@ if ($ada_env || $ada_config || $ada_dotenv) {
 } else {
   $tambah('Sambungan ke Supabase', false, 'dilewati: kredensial belum diisi');
 }
-
-/* 5. pengerasan session dari sesi.php (sudah dimuat di bagian 0) */
 $sess = [
   'httponly'  => ini_get('session.cookie_httponly') === '1',
   'samesite'  => strtolower((string) ini_get('session.cookie_samesite')) === 'lax',
@@ -94,20 +53,14 @@ $tambah('Session strict mode', $sess['strict'], $sess['strict'] ? 'aktif (tahan 
 $tambah('Session hanya cookie', $sess['onlycookie'], $sess['onlycookie'] ? 'aktif (id tidak lewat URL)' : 'TIDAK aktif');
 $tambah('Umur session (gc)', (int) ini_get('session.gc_maxlifetime') >= 3600, ini_get('session.gc_maxlifetime') . ' detik');
 $tambah('Folder session bisa ditulis', session_status() === PHP_SESSION_ACTIVE, session_status() === PHP_SESSION_ACTIVE ? 'session berjalan' : 'session GAGAL start');
-
-/* 6. folder data/ (catatan rate-limit login) */
 $dirData = __DIR__ . '/data';
 if (!is_dir($dirData)) @mkdir($dirData, 0775, true);
 $bisaTulis = is_dir($dirData) && @file_put_contents($dirData . '/.cek-tulis', 'ok') !== false;
 if ($bisaTulis) @unlink($dirData . '/.cek-tulis');
 $tambah('Folder data/ bisa ditulis', $bisaTulis, $bisaTulis ? 'ok (rate-limit login tersimpan)' : 'TIDAK bisa ditulis — rate-limit login tidak jalan (fungsional, tapi lemah)');
-
-/* 7. https aktif? */
 $https = (!empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off')
   || strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https';
 $tambah('Koneksi HTTPS', $https, $https ? 'aktif (cookie session otomatis ditandai Secure)' : 'belum https — aktifkan SSL di hosting sebelum dipakai ujian');
-
-/* 8. berkas penting ada? */
 foreach ([
   'landing.php' => 'halaman depan',
   'aksi_login.php' => 'proses login',
@@ -120,13 +73,9 @@ foreach ([
 ] as $berkas => $guna) {
   $tambah("berkas $berkas", is_file(__DIR__ . '/' . $berkas), is_file(__DIR__ . '/' . $berkas) ? "ada ($guna)" : "HILANG — $guna akan rusak");
 }
-
-/* ---------- ringkasan ---------- */
 $jumlah = count($hasil);
 $lulus  = count(array_filter($hasil, fn($h) => $h['lulus']));
 $semua  = $lulus === $jumlah;
-
-/* ---------- keluaran ---------- */
 if ($teks) {
   header('Content-Type: text/plain; charset=utf-8');
   echo "UJIANKU — CEK LINGKUNGAN\n";

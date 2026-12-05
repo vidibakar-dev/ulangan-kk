@@ -1,16 +1,11 @@
-# konteks build untuk hosting (Render/VPS): kurangi ukuran & jangan bawa rahasia
 .git
 .gitignore
 .github
 node_modules
 npm-debug.log
-
-# rahasia TIDAK ikut ke image; pakai variabel lingkungan
 .env
 .env.*
 config.php
-
-# berkas pengembangan
 audit2
 _*.mjs
 *.md
@@ -19,15 +14,9 @@ deploy-render.ps1
 tunnel-cloudflare-http2.mjs
 url-publik.txt
 .secrets
-
-# skema database tidak perlu di server web
 *.sql
 migrations
-
-# catatan rate-limit lokal jangan ikut; folder data/ tetap dibuat saat runtime
 data/*.json
-
-# hasil build lokal
 .wrangler
 .vscode
 Thumbs.db

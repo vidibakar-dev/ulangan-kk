@@ -1,32 +1,10 @@
-/* ============================================================
-   tema-natural.css — tema "Natural Clean" v7
-   Aktif hanya saat <html data-tema="natural">.
-   Dimuat SETELAH quiziz.css, jadi selector
-   html[data-tema="natural"] body ... selalu menang.
-
-   Arah rasa: kertas putih, garis tipis, aksen hijau sage, tanpa
-   bayangan 3D, tanpa blob, tanpa kabut warna. Tenang tapi rapi:
-   semua permukaan punya kedalaman lewat garis + bayangan halus,
-   bukan lewat warna ramai.
-
-   Prinsip kerja:
-   - latar bersih: gradien pastel bawaan quiziz (html::before) dan
-     titik warna melayang (body::after) DIMATIKAN.
-   - semua bingkai tebal 2px var(--ink) diubah jadi 1px var(--line).
-   - elemen berlatar aksen gelap (sage) wajib teks putih.
-   ============================================================ */
-
-/* ---------- 1. token ---------- */
 html[data-tema="natural"]{
   color-scheme:light;
-
-  /* aksen utama: hijau sage */
   --y:#4E7A5A;
   --y-deep:#3F6649;
   --y-dark:#33543C;
   --y-soft:#E7F0E6;
   --y-tint:#F4F8F2;
-
   --violet:#6B7BA4;
   --violet-deep:#4F5F86;
   --violet-soft:#EAEDF5;
@@ -41,13 +19,9 @@ html[data-tema="natural"]{
   --orange-soft:#F7EFE4;
   --sky:#5A93AC;
   --sky-soft:#E5F0F4;
-
-  /* netral hangat, bukan hitam pekat */
   --ink:#22302A;
   --ink-2:#56655C;
   --ink-3:#7F8D84;
-
-  /* permukaan */
   --paper:#FFFFFF;
   --paper-2:#FBFCFA;
   --paper-3:#F4F7F2;
@@ -57,8 +31,6 @@ html[data-tema="natural"]{
   --line-strong:#CFD8CB;
   --line-soft:#EDF1EB;
   --grafik-garis:#DCE3D8;
-
-  /* token lama tema.css ikut dioverride agar konsisten */
   --ink-soft:var(--ink-2);
   --ink-mute:var(--ink-3);
   --yellow:#4E7A5A;
@@ -72,8 +44,6 @@ html[data-tema="natural"]{
   --pink-soft:#F7EAF0;
   --teal:#43806A;
   --teal-soft:#E6F1EC;
-
-  /* sudut & bayangan: kalem, tanpa 3D */
   --r-sm:10px;
   --r:14px;
   --r-lg:18px;
@@ -88,47 +58,30 @@ html[data-tema="natural"]{
   --sh-btn-sm:0 1px 2px rgba(34,48,42,.10);
   --sh-card:0 1px 2px rgba(34,48,42,.05), 0 14px 34px -26px rgba(34,48,42,.26);
   --sh-pop:0 18px 44px -26px rgba(34,48,42,.28), 0 1px 3px rgba(34,48,42,.07);
-
-  /* font judul ikut yang tenang */
   --display:'Nunito','Inter',system-ui,sans-serif;
-
-  /* di tema ini aksen = sage gelap → teks di atasnya PUTIH */
   --on-y:#FFFFFF;
   --solid-bg:#22302A;
   --on-solid:#F4F8F2;
 }
-
-/* ---------- 2. latar & dekorasi: bersih total ---------- */
 html[data-tema="natural"] body{
   background-color:var(--bg) !important;
   background-image:linear-gradient(180deg,#FCFDFB 0%,var(--bg) 360px) !important;
 }
-/* gradien pastel bawaan quiziz — sumber "kabut warna" di atas layar */
 html[data-tema="natural"]::before{
   display:none !important; background-image:none !important;
 }
-/* pola titik + bentuk melayang dimatikan */
 html[data-tema="natural"] body::before,
 html[data-tema="natural"] body::after{ content:none !important; display:none !important }
-
-/* keramaian landing dimatikan */
 html[data-tema="natural"] .qz-hero-art{ display:none !important }
 html[data-tema="natural"] body .qz-marquee{
   background:var(--y-tint) !important; border:0 !important;
   border-block:1px solid var(--line-soft) !important;
 }
 html[data-tema="natural"] .qz-marquee__track span{ color:var(--ink-2) !important; font-weight:600 !important }
-
-/* emoji & konfeti dekorasi disembunyikan */
 html[data-tema="natural"] .dashboard-header::after,
 html[data-tema="natural"] .kartu-kode::after{ display:none !important }
 html[data-tema="natural"] .confetti-layer{ display:none !important }
-/* blob putih di kartu statistik: di kertas putih jadi noda */
 html[data-tema="natural"] body .dashboard-stats > .stat-card::after{ display:none !important }
-
-/* stabilo judul → sapuan sage di dasar teks.
-   Dipaku ke bawah kotak (bukan 64% tinggi kotak), supaya judul yang
-   membungkus 2 baris tetap rapi — tidak ada garis melintang di tengah. */
 html[data-tema="natural"] body :is(.dashboard-header h1,.hasil-header h1,.bagian__judul,
  .ulangan-header h1,.soal-header h1,.jadwal-header h1,.panel h2){
   background-image:linear-gradient(to top, var(--y-soft) 0 .38em, rgba(0,0,0,0) .38em) !important;
@@ -136,8 +89,6 @@ html[data-tema="natural"] body :is(.dashboard-header h1,.hasil-header h1,.bagian
   background-position:bottom left !important;
   border-radius:0 !important;
 }
-/* judul besar halaman login: kotaknya selebar layar, jadi sapuan
-   dipasang di baris kedua (span.role) supaya pas dengan katanya */
 html[data-tema="natural"] body.hal-login .title{ background-image:none !important }
 html[data-tema="natural"] body.hal-login .title .role{
   width:fit-content !important;
@@ -145,8 +96,6 @@ html[data-tema="natural"] body.hal-login .title .role{
   background-repeat:no-repeat !important;
   background-position:bottom left !important;
 }
-
-/* ---------- 3. topbar & navigasi ---------- */
 html[data-tema="natural"] body .topbar,
 html[data-tema="natural"] body .gtop,
 html[data-tema="natural"] body header:has(.uheader__brand),
@@ -171,7 +120,6 @@ html[data-tema="natural"] body .gtop__name,
 html[data-tema="natural"] body .uheader__nama{
   color:var(--ink) !important; letter-spacing:-.01em !important;
 }
-
 html[data-tema="natural"] body .nav a,
 html[data-tema="natural"] body .gtop__nav a{ color:var(--ink-2) !important }
 html[data-tema="natural"] body .nav a:hover,
@@ -192,9 +140,6 @@ html[data-tema="natural"] body .gtop__out:hover{
   background:var(--rose-soft) !important; color:#8A4A4E !important;
   border-color:#E7CFD1 !important; transform:none !important; box-shadow:none !important;
 }
-
-/* ---------- 4. tombol ---------- */
-/* utama: sage pekat, flat (teks putih karena aksennya gelap) */
 html[data-tema="natural"] body :is(.btn,.cta,.save-btn,.ruang-btn,.tombol,
  .primary-btn,.btn-primary,.toko-beli,.koreksi-simpan,.salin-tombol-kecil,.urutkan-tombol,
  .btn--utama,.tombol-fokus){
@@ -213,7 +158,6 @@ html[data-tema="natural"] body :is(.btn,.cta,.save-btn,.ruang-btn,.tombol,
   transform:none !important;
   box-shadow:0 2px 6px rgba(34,48,42,.16) !important;
 }
-/* tombol berbahaya di ruang ujian (Tutup / Akhiri) tetap merah */
 html[data-tema="natural"] body .ruang-btn--bahaya{
   background:var(--rose-soft) !important;
   color:#8A4A4E !important;
@@ -225,8 +169,6 @@ html[data-tema="natural"] body .ruang-btn--bahaya:hover:not(:disabled){
   border-color:#DDBCBE !important;
   box-shadow:none !important;
 }
-/* sekunder: putih bergaris tipis (Batal / Kembali / Jadwal jangan
-   ikut menyala seperti tombol utama) */
 html[data-tema="natural"] body :is(.btn--garis,.btn--ghost,.btn-secondary,.mini-btn,.delete-btn,
  .toko-milik,.foto-hapus,.jenis-btn,.btn--latihan,.btn-back,.jadwal-btn,.cancel-btn){
   background:var(--paper) !important;
@@ -249,7 +191,6 @@ html[data-tema="natural"] body .jenis-btn[aria-pressed="true"]{
   background:var(--y-soft) !important; color:var(--y-deep) !important;
   border-color:#C9DCC8 !important; box-shadow:none !important;
 }
-/* tombol keluar: putih bergaris tipis, teks rose lembut */
 html[data-tema="natural"] body .btn--keluar{
   background:var(--paper) !important;
   color:#A2555A !important;
@@ -264,15 +205,12 @@ html[data-tema="natural"] body .btn--keluar:hover:not(:disabled){
   transform:none !important;
   box-shadow:0 2px 6px rgba(34,48,42,.12) !important;
 }
-/* label kecil: sage pekat + teks putih */
 html[data-tema="natural"] body .eyebrow{
   background:var(--y) !important;
   color:#FFFFFF !important;
   border:1px solid var(--y) !important;
   box-shadow:none !important;
 }
-
-/* ---------- 5. kartu, panel, form ---------- */
 html[data-tema="natural"] body :is(.stat-card,.summary-card,.kartu,.fitur,.feature-card,.panel,
  .form-card,.ulangan-form-card,.jadwal-form-card,.kartu-kode,.soal-item,.panel-salin,.panel-impor,
  .uji-card,.keamanan,.toko,.progres,.akun-panel,.akun-backup,.info,.catatan,.flow__item,.pgm-item,
@@ -284,19 +222,15 @@ html[data-tema="natural"] body :is(.stat-card,.summary-card,.kartu,.fitur,.featu
   border-radius:var(--r-lg) !important;
   box-shadow:var(--sh-card) !important;
 }
-/* hover kartu: terangkat halus, tanpa miring */
 html[data-tema="natural"] body :is(.stat-card,.summary-card,.fitur,.feature-card,.kartu):hover{
   transform:translateY(-2px) !important;
   box-shadow:0 2px 4px rgba(34,48,42,.05), 0 18px 40px -26px rgba(34,48,42,.30) !important;
 }
 html[data-tema="natural"] body .kartu:hover{ transform:translateY(-2px) !important }
-/* strip warna di atas kartu fitur: jadi tipis, bukan pita tebal */
 html[data-tema="natural"] body .feature-card::before{ height:3px !important }
 html[data-tema="natural"] body .feature-card:nth-child(1)::before{ background:var(--y) !important }
 html[data-tema="natural"] body .feature-card:nth-child(2)::before{ background:var(--violet) !important }
 html[data-tema="natural"] body .feature-card:nth-child(3)::before{ background:var(--green) !important }
-
-/* ikon bulat: sage yang lebih tegas, glif sage gelap (bukan blob olive) */
 html[data-tema="natural"] body :is(.feature-icon,.soal-number,.question-badge,.bagian__jumlah,
  .chip-koin,.flow__no,.avatar,.karakter,.maskot,.ilustrasi,.hero-blob){
   background:#DEEBDB !important;
@@ -305,10 +239,7 @@ html[data-tema="natural"] body :is(.feature-icon,.soal-number,.question-badge,.b
   box-shadow:none !important;
 }
 html[data-tema="natural"] body .feature-card:hover .feature-icon{ transform:none !important }
-/* kartu statistik dibuat lebih ringkas, tidak menggantung kosong */
 html[data-tema="natural"] body .dashboard-stats > .stat-card{ min-height:200px !important }
-
-/* kartu statistik: putih, aksen lewat garis kiri */
 html[data-tema="natural"] body .dashboard-stats > .stat-card:nth-child(n),
 html[data-tema="natural"] body .hasil-summary > .summary-card:nth-child(n){
   background:var(--paper) !important;
@@ -326,8 +257,6 @@ html[data-tema="natural"] body .dashboard-stats > .stat-card:nth-child(1) .stat-
 html[data-tema="natural"] body .dashboard-stats > .stat-card:nth-child(2) .stat-number{ color:var(--violet-deep) !important }
 html[data-tema="natural"] body .dashboard-stats > .stat-card:nth-child(3) .stat-number{ color:var(--green-deep) !important }
 html[data-tema="natural"] body .stat-card h3{ color:var(--ink-2) !important; opacity:1 !important }
-
-/* kepala kartu/form yang tadinya gradasi kuning */
 html[data-tema="natural"] body .form-card-top,
 html[data-tema="natural"] body .time-section,
 html[data-tema="natural"] body .status-section{
@@ -341,8 +270,6 @@ html[data-tema="natural"] body .form-footer{
 }
 html[data-tema="natural"] body .kartu-3warna,
 html[data-tema="natural"] body [class*="strip"]{ background:var(--y-soft) !important }
-
-/* input */
 html[data-tema="natural"] body :is(input,select,textarea):not([type="checkbox"]):not([type="radio"]):not([type="file"]){
   background:var(--paper) !important;
   color:var(--ink) !important;
@@ -360,13 +287,10 @@ html[data-tema="natural"] body .switch .slider{
   background:var(--bg-2) !important; border-color:var(--line) !important;
 }
 html[data-tema="natural"] body .switch input:checked + .slider{ background:var(--y) !important }
-/* meter kekuatan password */
 html[data-tema="natural"] body .pm-garis{
   background:var(--bg-2) !important; border:1px solid var(--line) !important;
 }
 html[data-tema="natural"] body .pm-label{ color:var(--ink-2) !important }
-
-/* ---------- 6. tabel, chip, lencana ---------- */
 html[data-tema="natural"] body .hasil-table thead{
   background:var(--bg-2) !important; color:var(--ink-2) !important;
 }
@@ -388,8 +312,6 @@ html[data-tema="natural"] body .chip-kelas{
 html[data-tema="natural"] body .chip-game{
   background:var(--violet-soft) !important; color:var(--violet-deep) !important;
 }
-
-/* ---------- 7. kartu jawaban ujian ---------- */
 html[data-tema="natural"] body :is(label.jawaban,.pilihan > label.jawaban){
   background:var(--paper) !important;
   color:var(--ink) !important;
@@ -435,7 +357,6 @@ html[data-tema="natural"] body .matching-select{
   background:var(--paper) !important; color:var(--ink) !important;
 }
 html[data-tema="natural"] body .isian-input:focus{ box-shadow:0 0 0 3px rgba(78,122,90,.16) !important }
-/* tombol ujian (ulangan.php pakai <button> polos, tanpa class) */
 html[data-tema="natural"] body :is(#btnSebelumnya,#btnRagu,.ragu){
   background:var(--paper) !important;
   color:var(--ink) !important;
@@ -473,16 +394,12 @@ html[data-tema="natural"] body .nomor-btn.active,
 html[data-tema="natural"] body .nomor-btn[aria-current="true"]{
   background:var(--y) !important; color:#FFFFFF !important; border-color:var(--y) !important;
 }
-
-/* ---------- 8. halaman khusus ---------- */
 html[data-tema="natural"] body.hal-login .panel,
 html[data-tema="natural"] body .login-panel{
   border:1px solid var(--line) !important;
   box-shadow:var(--sh-pop) !important;
 }
 html[data-tema="natural"] body.hal-login .panel:hover{ transform:none !important; box-shadow:var(--sh-pop) !important }
-
-/* landing: hero putih bersih, tanpa bulatan kuning raksasa */
 html[data-tema="natural"] body .hero > .wrap,
 html[data-tema="natural"] body .section > .wrap{
   background:var(--paper) !important;
@@ -515,7 +432,6 @@ html[data-tema="natural"] body .demo .opt:hover{ background:var(--y-tint) !impor
 html[data-tema="natural"] body .paper__head{ border-block-end:1px solid var(--line-soft) !important }
 html[data-tema="natural"] body .paper__sub{ color:var(--ink-2) !important }
 html[data-tema="natural"] body .paper__title{ color:var(--ink) !important }
-/* kartu hasil contoh: tetap gelap (kontras), angkanya dibuat terang */
 html[data-tema="natural"] body .result{
   background:linear-gradient(160deg,#243530,#1A2723 70%) !important;
   border:1px solid #1A2723 !important;
@@ -531,8 +447,6 @@ html[data-tema="natural"] body .foot{
 html[data-tema="natural"] body .foot,
 html[data-tema="natural"] body .foot :is(p,a,span,small,b,strong){ color:var(--ink) !important }
 html[data-tema="natural"] body .foot .brand__mark{ color:var(--y-deep) !important }
-
-/* ruang / kode */
 html[data-tema="natural"] body .ruang-kode{
   background:var(--solid-bg) !important;
   color:var(--on-solid) !important;
@@ -546,13 +460,11 @@ html[data-tema="natural"] body .tunggu-pin{
   background:var(--y) !important; color:#FFFFFF !important; border-color:var(--y) !important;
   box-shadow:none !important;
 }
-/* kotak grafik progres (profil.php) */
 html[data-tema="natural"] body .progres__isi{
   background:var(--paper) !important;
   border:1px solid var(--line) !important;
   box-shadow:none !important;
 }
-/* kartu profil: bayangan lembut, bukan offset hitam tebal */
 html[data-tema="natural"] body .pratinjau,
 html[data-tema="natural"] body .keamanan__form{
   box-shadow:0 2px 8px rgba(34,48,42,.08) !important;
@@ -565,8 +477,6 @@ html[data-tema="natural"] body .progres-garis{ stroke:var(--grafik-garis) !impor
 html[data-tema="natural"] body .progres-line{ stroke:var(--ink) !important }
 html[data-tema="natural"] body .progres__kosong,
 html[data-tema="natural"] body .progres__sub{ color:var(--ink-2) !important }
-
-/* sisa kotak bergaris tebal → garis tipis */
 html[data-tema="natural"] body :is(.papan__baris,.timer,.info,.end,.akun-backup,.ruang-kosong,.kosong,
  .catatan,.papan__kosong,.salin-kosong,.pantau-kosong,.ragu-kosong,.duration-input,.info-item,
  .kkm-blok,.kode-ruang-blok,.roles > .role,.opt,.opt__key,.q__no,.matching-select,.isian-input,
@@ -581,13 +491,11 @@ html[data-tema="natural"] body :is(.time-section,.status-section,.jadwal-form-ca
   border-top-color:var(--line) !important;
 }
 html[data-tema="natural"] body .hasil-table td{ border-bottom-color:var(--line) !important }
-/* nomor soal di kartu Susun Soal: teks sage di atas mint terlalu pudar */
 html[data-tema="natural"] body .soal-number{
   background:var(--y-soft) !important;
   color:var(--ink) !important;
   border-color:var(--line) !important;
 }
-
 html[data-tema="natural"] body :is(.error,.galat){
   background:var(--rose-soft) !important;
   border:1px solid #E7CFD1 !important;
@@ -607,8 +515,6 @@ html[data-tema="natural"] body .banner-latihan strong{
   background:var(--y-soft) !important; color:var(--y-deep) !important;
   border:1px solid #CFE0CE !important; box-shadow:none !important;
 }
-
-/* stiker dekoratif */
 html[data-tema="natural"] body :is(.qz-sticker,.qz-emoji){ color:var(--ink) !important }
 html[data-tema="natural"] body .qz-sticker--1{ color:#FFFFFF !important }
 html[data-tema="natural"] body .skip{
@@ -626,8 +532,6 @@ html[data-tema="natural"] body .hilang__btn--utama{
   background:var(--y) !important; color:#FFFFFF !important; border-color:var(--y) !important;
 }
 html[data-tema="natural"] body .hilang__teks{ color:var(--ink-2) !important }
-
-/* halaman lama (murid.php) */
 html[data-tema="natural"] body .container > .card{
   background:var(--paper) !important;
   border:1px solid var(--line) !important;
@@ -636,15 +540,10 @@ html[data-tema="natural"] body .container > .card{
 html[data-tema="natural"] body .info-box{
   background:var(--y-tint) !important; border:1px solid var(--line-soft) !important;
 }
-
-/* ---------- 9. pengatur tema ---------- */
 .pengatur-tema{
   position:fixed; right:12px; bottom:12px; z-index:99990;
   font-family:var(--ui,'Nunito',system-ui,sans-serif);
 }
-/* Beri ruang di bawah halaman supaya isi (tombol) tidak pernah tertutup
-   permanen oleh tombol tema yang mengambang di kanan-bawah. Tanpa ini,
-   tombol seperti "Impor CSV / Word" bisa tertimpa saat discroll. */
 @media (max-width: 900px){
   body{ padding-bottom:82px }
 }
@@ -658,7 +557,6 @@ html[data-tema="natural"] body .info-box{
   transition:transform .15s ease, box-shadow .15s ease, opacity .15s ease;
   opacity:.72;
 }
-/* redup saat diam supaya isi di bawahnya tetap terbaca, penuh saat disentuh */
 .pengatur-tema__tombol:hover,
 .pengatur-tema__tombol:focus-visible,
 .pengatur-tema__tombol[aria-expanded="true"]{ opacity:1 }
@@ -695,8 +593,6 @@ html[data-tema="natural"] body .info-box{
 }
 .pengatur-tema__swatch--quiziz{ background:linear-gradient(135deg,#FFD60A 55%,#7C3AED 55%) }
 .pengatur-tema__swatch--natural{ background:linear-gradient(135deg,#FFFFFF 55%,#4E7A5A 55%) }
-
-/* tema natural: tombol pengatur ikut kalem */
 html[data-tema="natural"] .pengatur-tema__tombol{
   border:1px solid var(--line); box-shadow:var(--sh-btn);
 }
@@ -708,7 +604,6 @@ html[data-tema="natural"] .pengatur-tema__menu{
   box-shadow:var(--sh-pop);
 }
 html[data-tema="natural"] .pengatur-tema__pilih:hover{ background:var(--y-tint) }
-
 @media (max-width:600px){
   .pengatur-tema{ right:12px; bottom:12px }
 }

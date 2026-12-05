@@ -1,8 +1,5 @@
 <?php
-// ruang.php: lobby ruang kelas ala Quizizz (guru).
-// Buka ruang -> bagikan PIN/link -> lihat peserta masuk -> Mulai (serentak) -> Akhiri.
 require_once __DIR__ . '/sesi.php';
-// session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
 session_write_close();
 if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'guru') {
   header('Location: login-guru.php');
@@ -172,7 +169,6 @@ html, body { margin: 0; padding: 0; }
   var timerId = null;
   var sisaLokal = null;
   var sedangAksi = false;
-
   var elNama = document.getElementById("ruangNama");
   var elSub = document.getElementById("ruangSub");
   var elStatus = document.getElementById("ruangStatus");
@@ -192,26 +188,22 @@ html, body { margin: 0; padding: 0; }
   var btnTutup = document.getElementById("btnTutup");
   var btnAkhiri = document.getElementById("btnAkhiri");
   var btnBukaBaru = document.getElementById("btnBukaBaru");
-
   function linkShare(kode) {
     return window.location.origin + "/ruang_siswa.php?ulanganid=" +
       encodeURIComponent(ULANGANID) + "&kode=" + encodeURIComponent(kode);
   }
-
   function fmtTimer(detik) {
     detik = Math.max(0, detik | 0);
     var m = Math.floor(detik / 60);
     var s = detik % 60;
     return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
   }
-
   function setChip(li, teks, kelas) {
     var c = document.createElement("span");
     c.className = "chip" + (kelas ? " " + kelas : "");
     c.textContent = teks;
     li.appendChild(c);
   }
-
   function renderPeserta() {
     var daftar = state.peserta || [];
     elJumlah.textContent = daftar.length + " siswa";
@@ -244,7 +236,6 @@ html, body { margin: 0; padding: 0; }
       elDaftar.appendChild(li);
     });
   }
-
   function render() {
     var sesi = state.sesi;
     var status = sesi ? sesi.status : "belum";
@@ -269,14 +260,12 @@ html, body { margin: 0; padding: 0; }
       elStatus.textContent = "Belum Dibuka";
       elSub.textContent = "Buka ruang untuk membuat PIN dan link masuk siswa.";
     }
-
     elAreaKode.hidden = status !== "terbuka";
     if (elAreaBuka) elAreaBuka.hidden = status === "terbuka" || status === "berjalan" || status === "selesai" || status === "ditutup" || status === "diganti";
     if (status === "terbuka") {
       elKode.textContent = sesi.kode || "\u2014";
       elLink.textContent = linkShare(sesi.kode || "");
     }
-
     elAreaBerjalan.hidden = status !== "berjalan";
     if (status === "berjalan") {
       if (sisaLokal === null && sesi.sisa_detik !== null && sesi.sisa_detik !== undefined) {
@@ -286,7 +275,6 @@ html, body { margin: 0; padding: 0; }
     } else {
       sisaLokal = null;
     }
-
     btnBuka.hidden = status !== "belum";
     btnBukaBaru.hidden = !(status === "selesai" || status === "ditutup" || status === "diganti");
     btnMulai.hidden = status !== "terbuka";
@@ -296,7 +284,6 @@ html, body { margin: 0; padding: 0; }
     btnHasil.hidden = status !== "selesai";
     renderPeserta();
   }
-
   async function muat() {
     try {
       var res = await fetch("api/ruang.php?aksi=status&ulanganid=" + encodeURIComponent(ULANGANID));
@@ -315,10 +302,8 @@ html, body { margin: 0; padding: 0; }
       }
       render();
     } catch (err) {
-      // jaringan goyah: biarkan interval lanjut.
     }
   }
-
   async function aksi(nama, body) {
     if (sedangAksi) { Notifikasi.peringatan("Tunggu sebentar, aksi sebelumnya masih diproses."); return null; }
     sedangAksi = true;
@@ -329,7 +314,6 @@ html, body { margin: 0; padding: 0; }
         body: JSON.stringify(body || { ulanganid: ULANGANID })
       });
       var hasil = await res.json();
-      // terapkan hasil aksi langsung supaya UI tidak menunggu polling berikutnya.
       if (hasil && hasil.ok) {
         if (hasil.sesi) { state.sesi = hasil.sesi; state.peserta = []; }
         if (hasil.kode && state.sesi) state.sesi.kode = hasil.kode;
@@ -345,13 +329,11 @@ html, body { margin: 0; padding: 0; }
       sedangAksi = false;
     }
   }
-
   btnBuka.addEventListener("click", async function () {
     var h = await aksi("buka");
     if (h && h.ok) Notifikasi.sukses("Ruangan terbuka. Sebarkan PIN ke siswa.");
     else if (h) Notifikasi.gagal(h.pesan || "Gagal membuka ruang.");
   });
-
   btnMulai.addEventListener("click", async function () {
     var yakin = await Notifikasi.konfirmasi("Mulai sekarang? Semua siswa di lobby langsung masuk ujian dan timer berjalan serentak.", { judul: "Mulai Ujian?" });
     if (!yakin) return;
@@ -359,7 +341,6 @@ html, body { margin: 0; padding: 0; }
     if (h && h.ok) Notifikasi.sukses("Ujian dimulai untuk semua peserta.");
     else if (h) Notifikasi.gagal(h.pesan || "Gagal memulai.");
   });
-
   btnGantiPin.addEventListener("click", async function () {
     var yakin = await Notifikasi.konfirmasi("Ganti PIN? PIN lama langsung tidak berlaku. Siswa yang sudah masuk lobby tetap di tempat.", { judul: "Ganti PIN?" });
     if (!yakin) return;
@@ -367,7 +348,6 @@ html, body { margin: 0; padding: 0; }
     if (h && h.ok) Notifikasi.sukses("PIN baru: " + h.kode);
     else if (h) Notifikasi.gagal(h.pesan || "Gagal mengganti PIN.");
   });
-
   btnTutup.addEventListener("click", async function () {
     var yakin = await Notifikasi.konfirmasi("Tutup ruang sebelum dimulai? Siswa di lobby akan keluar dan PIN tidak berlaku lagi.", { judul: "Tutup Ruang?" });
     if (!yakin) return;
@@ -375,7 +355,6 @@ html, body { margin: 0; padding: 0; }
     if (h && h.ok) Notifikasi.sukses("Ruangan ditutup.");
     else if (h) Notifikasi.gagal(h.pesan || "Gagal menutup ruang.");
   });
-
   btnAkhiri.addEventListener("click", async function () {
     var yakin = await Notifikasi.konfirmasi("Akhiri ruang sekarang? Jawaban tersimpan siswa yang sedang mengerjakan tetap dinilai dan masuk rekap hasil.", { judul: "Akhiri Ruang?" });
     if (!yakin) return;
@@ -383,13 +362,11 @@ html, body { margin: 0; padding: 0; }
     if (h && h.ok) Notifikasi.sukses("Ruangan diakhiri. " + (h.disubmit || 0) + " peserta dinilai otomatis.");
     else if (h) Notifikasi.gagal(h.pesan || "Gagal mengakhiri ruang.");
   });
-
   btnBukaBaru.addEventListener("click", async function () {
     var h = await aksi("buka");
     if (h && h.ok) Notifikasi.sukses("Sesi baru terbuka dengan PIN baru.");
     else if (h) Notifikasi.gagal(h.pesan || "Gagal membuka ruang.");
   });
-
   document.getElementById("btnSalinPin").addEventListener("click", async function () {
     if (!state.sesi) return;
     try {
@@ -399,7 +376,6 @@ html, body { margin: 0; padding: 0; }
       Notifikasi.peringatan("Salin manual: " + (state.sesi.kode || ""));
     }
   });
-
   document.getElementById("btnSalinLink").addEventListener("click", async function () {
     if (!state.sesi) return;
     try {
@@ -410,14 +386,12 @@ html, body { margin: 0; padding: 0; }
       Notifikasi.peringatan("Salin manual dari kotak link.");
     }
   });
-
   setInterval(function () {
     if (state.sesi && state.sesi.status === "berjalan" && sisaLokal !== null && sisaLokal > 0) {
       sisaLokal -= 1;
       elTimer.textContent = fmtTimer(sisaLokal);
     }
   }, 1000);
-
   muat();
   timerId = setInterval(muat, 3000);
 })();

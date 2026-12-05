@@ -1,8 +1,5 @@
 <?php
 $salah = !empty($_GET['salah']); $terkunci = !empty($_GET['terkunci']);
-// Tujuan setelah login (dipakai kalau siswa membuka link ruang dalam keadaan
-// belum masuk). Hanya pola ruang_siswa.php yang diterima — bukan URL bebas,
-// supaya tidak bisa dipakai mengalihkan ke situs lain.
 $next = trim((string) ($_GET['next'] ?? ''));
 if (!preg_match('#^ruang_siswa\.php\?ulanganid=\d{1,10}&kode=\d{4,8}$#', $next)) $next = '';
 ?>

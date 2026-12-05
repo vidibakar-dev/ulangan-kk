@@ -1,22 +1,16 @@
 <?php
-// api untuk halaman soal (tambah/edit). dipanggil js pakai fetch.
 require_once __DIR__ . '/../sesi.php';
-// session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
 session_write_close();
 header('Content-Type: application/json');
 require __DIR__ . '/../koneksi.php';
-
 function gagal($pesan) {
   echo json_encode(['ok' => false, 'pesan' => $pesan]);
   exit;
 }
-
 if (empty($_SESSION['userid'])) {
   gagal('belum login');
 }
-
 $aksi = $_REQUEST['aksi'] ?? '';
-
 if ($aksi === 'template-csv') {
   header('Content-Type: text/csv; charset=utf-8');
   header('Content-Disposition: attachment; filename="template-soal-ujianku.csv"');
@@ -28,22 +22,17 @@ if ($aksi === 'template-csv') {
   echo "\"Pilih yang termasuk bilangan prima\",kompleks,2,3,4,5,\"A,B\"\n";
   exit;
 }
-
 if ($aksi === 'impor') {
   if (($_SESSION['peran'] ?? '') !== 'guru') gagal('hanya guru');
   $ulanganid = (int) ($_REQUEST['ulanganid'] ?? 0);
   if (!$ulanganid) gagal('ulanganid kosong');
   if (empty($_FILES['berkas']) || $_FILES['berkas']['error'] !== UPLOAD_ERR_OK) gagal('berkas belum dipilih');
   if ($_FILES['berkas']['size'] > 1024 * 1024) gagal('berkas terlalu besar (maks 1 MB)');
-
   $isi = file($_FILES['berkas']['tmp_name'], FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
   if (!$isi || count($isi) < 2) gagal('berkas kosong atau belum ada baris soal');
-
-  // deteksi pemisah dari baris judul
   $judul = trim((string) $isi[0]);
   $pakaiTitikKoma = (strpos($judul, ';') !== false && strpos($judul, ',') === false);
   $pemisah = $pakaiTitikKoma ? ';' : ',';
-
   $kolom = array_map(fn($k) => strtolower(trim($k, " \t\n\r\0\x0B\"")), str_getcsv($judul, $pemisah));
   $wajib = ['pertanyaan', 'tipe'];
   foreach ($wajib as $w) {
@@ -55,16 +44,13 @@ if ($aksi === 'impor') {
     if ($i < 0 || !isset($baris[$i])) return '';
     return trim((string) $baris[$i]);
   };
-
   $tipeValid = ['pilihan ganda', 'kompleks', 'isian', 'bs', 'essay'];
   $max = sb_ambil('soal', 'ulanganid=eq.' . $ulanganid . '&select=nomor_soal&order=nomor_soal.desc&limit=1');
   $nomor = ($max ? (int) $max[0]['nomor_soal'] : 0);
-
   $masuk = 0;
   $gagal = [];
   $totalBaris = count($isi);
   if ($totalBaris > 101) gagal('maksimal 100 soal per impor');
-
   for ($b = 1; $b < $totalBaris; $b++) {
     $baris = str_getcsv($isi[$b], $pemisah);
     $nomorBaris = $b + 1;
@@ -72,7 +58,6 @@ if ($aksi === 'impor') {
     if ($tanya === '') { $gagal[] = "baris $nomorBaris: pertanyaan kosong, dilewati"; continue; }
     $tipe = strtolower($ambil($baris, 'tipe'));
     if (!in_array($tipe, $tipeValid, true)) { $gagal[] = "baris $nomorBaris: tipe '$tipe' tidak dikenal, dilewati"; continue; }
-
     $opsi = [
       'A' => $ambil($baris, 'jawaban_a'),
       'B' => $ambil($baris, 'jawaban_b'),
@@ -81,7 +66,6 @@ if ($aksi === 'impor') {
     ];
     $kunci = $ambil($baris, 'kunci');
     $jawabanRows = [];
-
     if ($tipe === 'pilihan ganda' || $tipe === 'kompleks') {
       $terisi = array_filter($opsi);
       if (!$terisi) { $gagal[] = "baris $nomorBaris: pilihan jawaban kosong, dilewati"; continue; }
@@ -112,8 +96,6 @@ if ($aksi === 'impor') {
         ['pilihan' => 'S', 'isi_jawaban' => 'Salah', 'benar' => $kunciBs === 'Salah'],
       ];
     }
-    // essay: tanpa baris jawaban
-
     $nomor++;
     $baru = sb_tambah('soal', [
       'ulanganid' => $ulanganid,
@@ -130,18 +112,14 @@ if ($aksi === 'impor') {
     }
     $masuk++;
   }
-
   echo json_encode(['ok' => true, 'masuk' => $masuk, 'gagal' => $gagal]);
   exit;
 }
-
-
 if ($aksi === 'ambil') {
   $soalid = (int) ($_REQUEST['soalid'] ?? 0);
   if (!$soalid) gagal('soalid kosong');
   $r = sb_ambil('soal', 'soalid=eq.' . $soalid . '&select=soalid,ulanganid,pertanyaan,tipe_soal,nomor_soal,gambar,bobot');
   if (!is_array($r)) {
-    // migrasi kolom bobot belum jalan: ulangi tanpa kolom itu.
     $r = sb_ambil('soal', 'soalid=eq.' . $soalid . '&select=soalid,ulanganid,pertanyaan,tipe_soal,nomor_soal,gambar');
   }
   if (!$r) gagal('soal tidak ketemu');
@@ -149,7 +127,6 @@ if ($aksi === 'ambil') {
   echo json_encode(['ok' => true, 'soal' => $r[0], 'jawaban' => $jawaban]);
   exit;
 }
-
 if ($aksi === 'simpan') {
   $masuk = json_decode(file_get_contents('php://input'), true) ?? [];
   $soalid = (int) ($masuk['soalid'] ?? 0);
@@ -160,8 +137,6 @@ if ($aksi === 'simpan') {
   if ($tanya === '') gagal('pertanyaan kosong');
   $tipeValid = ['pilihan ganda', 'kompleks', 'isian', 'bs', 'essay', 'matching', 'urutkan'];
   if (!in_array($tipe, $tipeValid, true)) gagal('tipe salah');
-
-  // foto soal: kosong/null berarti tidak pakai foto.
   $ada_gambar = array_key_exists('gambar', $masuk);
   $gambar = null;
   if ($ada_gambar) {
@@ -172,11 +147,8 @@ if ($aksi === 'simpan') {
     $gambar = ($boleh && $g !== '') ? $g : null;
     $ada_gambar = true;
   }
-
   $masuk_jawaban = [];
-  // bobot soal (default 1): porsi nilai terhadap nilai akhir.
   $bobot = max(1, min(100, (int) ($masuk['bobot'] ?? 1)));
-  // kolom bobot butuh migrasi tambah-bobot-kkm.sql — probe sekali.
   $adaKolomBobot = is_array(sb_ambil('soal', 'select=bobot&limit=1'));
   if (!$adaKolomBobot && $bobot > 1) {
     gagal('jalankan migrasi tambah-bobot-kkm.sql dulu (kolom bobot belum ada)');
@@ -198,10 +170,7 @@ if ($aksi === 'simpan') {
     if ($tipe === 'pilihan ganda' && $nBenar !== 1) gagal('pilihan ganda harus punya tepat 1 kunci');
     if ($tipe === 'kompleks' && $nBenar < 2) gagal('kompleks butuh minimal 2 kunci jawaban');
   }
-
   if ($tipe === 'matching') {
-    // klien kirim: jawaban = [{kiri, kanan}]; disimpan per pasangan:
-    // pilihan = label kiri ("1".."6"), isi_jawaban = JSON {"k","b"}, benar = true.
     $no = 0;
     foreach ($masuk['jawaban'] ?? [] as $j) {
       $kiri = trim((string) ($j['kiri'] ?? ''));
@@ -219,10 +188,7 @@ if ($aksi === 'simpan') {
     }
     if (count($masuk_jawaban) < 2) gagal('matching butuh minimal 2 pasangan');
   }
-
   if ($tipe === 'urutkan') {
-    // klien kirim: jawaban = [teks item...] (urutan = posisi benar).
-    // disimpan: pilihan = posisi ("1".."n"), isi_jawaban = teks item, benar = true.
     $no = 0;
     foreach (($masuk['jawaban'] ?? []) as $j) {
       $isi = is_string($j) ? trim($j) : trim((string) ($j['isi_jawaban'] ?? ''));
@@ -238,7 +204,6 @@ if ($aksi === 'simpan') {
     }
     if (count($masuk_jawaban) < 2) gagal('urutkan butuh minimal 2 item');
   }
-
   if ($tipe === 'isian') {
     foreach ($masuk['jawaban'] ?? [] as $j) {
       $isi = trim((string) ($j['isi_jawaban'] ?? ''));
@@ -249,17 +214,14 @@ if ($aksi === 'simpan') {
     }
     if (!$masuk_jawaban) gagal('jawaban isian kosong');
   }
-
   if ($tipe === 'bs') {
     $kunci = trim((string) ($masuk['kunci'] ?? ''));
     if ($kunci !== 'Benar' && $kunci !== 'Salah') gagal('kunci benar-salah salah');
-    // pilihan satu huruf (kolom pilihan char(1)): B = Benar, S = Salah.
     $masuk_jawaban = [
       ['pilihan' => 'B', 'isi_jawaban' => 'Benar', 'benar' => $kunci === 'Benar'],
       ['pilihan' => 'S', 'isi_jawaban' => 'Salah', 'benar' => $kunci === 'Salah'],
     ];
   }
-
   if ($soalid) {
     $ubah = ['pertanyaan' => $tanya, 'tipe_soal' => $tipe];
     if ($adaKolomBobot) $ubah['bobot'] = $bobot;
@@ -276,7 +238,6 @@ if ($aksi === 'simpan') {
     echo json_encode(['ok' => true, 'soalid' => $soalid]);
     exit;
   }
-
   $max = sb_ambil('soal', 'ulanganid=eq.' . $ulanganid . '&select=nomor_soal&order=nomor_soal.desc&limit=1');
   $nomor = ($max ? (int) $max[0]['nomor_soal'] : 0) + 1;
   $barisBaru = [
@@ -298,21 +259,18 @@ if ($aksi === 'simpan') {
   echo json_encode(['ok' => true, 'soalid' => $sid]);
   exit;
 }
-
 if ($aksi === 'daftar') {
   if (($_SESSION['peran'] ?? '') !== 'guru') gagal('hanya guru');
   $ulanganid = (int) ($_REQUEST['ulanganid'] ?? 0);
   if (!$ulanganid) gagal('ulanganid kosong');
   $daftar = sb_ambil('soal', 'ulanganid=eq.' . $ulanganid . '&select=soalid,pertanyaan,tipe_soal,nomor_soal,bobot&order=nomor_soal');
   if (!is_array($daftar)) {
-    // migrasi kolom bobot belum jalan: ulangi tanpa kolom itu.
     $daftar = sb_ambil('soal', 'ulanganid=eq.' . $ulanganid . '&select=soalid,pertanyaan,tipe_soal,nomor_soal&order=nomor_soal');
   }
   $daftar = $daftar ?? [];
   echo json_encode(['ok' => true, 'daftar' => $daftar]);
   exit;
 }
-
 if ($aksi === 'salin') {
   if (($_SESSION['peran'] ?? '') !== 'guru') gagal('hanya guru');
   $masuk = json_decode(file_get_contents('php://input'), true) ?? [];
@@ -323,18 +281,14 @@ if ($aksi === 'salin') {
   if ($dari === $ke) gagal('ulangan asal dan tujuan sama');
   if (!$pilih) gagal('belum ada soal yang dipilih');
   if (count($pilih) > 200) gagal('maksimal 200 soal per salin');
-
   $soalAsal = sb_ambil('soal', 'soalid=in.(' . implode(',', $pilih) . ')&ulanganid=eq.' . $dari . '&select=soalid,pertanyaan,tipe_soal,nomor_soal,gambar,bobot');
   if (!is_array($soalAsal)) {
-    // migrasi bobot belum jalan: ulangi tanpa kolom itu.
     $soalAsal = sb_ambil('soal', 'soalid=in.(' . implode(',', $pilih) . ')&ulanganid=eq.' . $dari . '&select=soalid,pertanyaan,tipe_soal,nomor_soal,gambar');
   }
   $soalAsal = $soalAsal ?? [];
   if (!$soalAsal) gagal('soal asal tidak ditemukan');
-
   $max = sb_ambil('soal', 'ulanganid=eq.' . $ke . '&select=nomor_soal&order=nomor_soal.desc&limit=1');
   $nomor = ($max ? (int) $max[0]['nomor_soal'] : 0);
-
   $sisip = [];
   $petaId = [];
   foreach ($soalAsal as $s) {
@@ -354,10 +308,8 @@ if ($aksi === 'salin') {
   }
   $hasil = sb_tambah('soal', $sisip);
   if (!$hasil) gagal('gagal menyalin soal');
-
   $idBaru = [];
   foreach ($hasil as $i => $r) { $idBaru[$petaId[$i]] = (int) $r['soalid']; }
-
   $opsi = sb_ambil('jawaban', 'soalid=in.(' . implode(',', $petaId) . ')&select=soalid,pilihan,isi_jawaban,benar') ?? [];
   $sisipOpsi = [];
   foreach ($opsi as $o) {
@@ -376,5 +328,4 @@ if ($aksi === 'salin') {
   echo json_encode(['ok' => true, 'jumlah' => count($sisip)]);
   exit;
 }
-
 gagal('aksi tidak dikenal');

@@ -23,108 +23,76 @@
     width: 100%;
     max-width: 1000px;
     box-sizing: border-box;
-
     margin: 0 auto;
-
     padding: 40px var(--pad-x) 70px;
-
     font-family: var(--ui);
 }
 .form-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-
     gap: 25px;
-
     margin-bottom: 35px;
 }
 .form-header .eyebrow {
     color: var(--ink-soft);
-
     font-size: 16px;
     font-weight: 600;
-
     margin: 0 0 8px;
 }
 .form-header h1 {
     font-family: var(--display);
-
     color: var(--ink);
-
     font-size: clamp(45px, 6vw, 65px);
     line-height: .95;
-
     letter-spacing: -3px;
-
     margin: 0 0 15px;
 }
 .form-header p:last-child {
     color: var(--ink-soft);
-
     font-size: 17px;
-
     margin: 0;
 }
 .form-card {
     background: var(--paper);
-
     border: var(--bd);
     border-radius: var(--radius);
-
     padding: 32px;
-
     box-shadow: 7px 8px 0 var(--line);
 }
 .form-card-top {
     display: flex;
     align-items: center;
-
     gap: 15px;
-
     padding-bottom: 25px;
-
     margin-bottom: 28px;
-
     border-bottom: 2px solid var(--line);
 }
 .question-badge {
     width: 55px;
     height: 55px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     background: var(--yellow);
-
     border: var(--bd);
     border-radius: 13px;
-
     color: var(--ink);
-
     font-family: var(--display);
-
     font-size: 18px;
     font-weight: 800;
 }
 .form-card-top span {
     display: block;
-
     color: var(--ink-soft);
-
     font-size: 13px;
     font-weight: 600;
-
     margin-bottom: 4px;
 }
 .form-card-top h2 {
     font-family: var(--display);
-
     color: var(--ink);
-
     font-size: 24px;
-
     margin: 0;
 }
 .form-group {
@@ -132,84 +100,57 @@
 }
 .form-group label {
     display: block;
-
     color: var(--ink);
-
     font-size: 15px;
     font-weight: 800;
-
     margin-bottom: 9px;
 }
 .form-group textarea,
 .form-group input[type="text"],
 .form-group input[type="number"] {
-
     width: 100%;
-
     box-sizing: border-box;
-
     background: var(--cream);
-
     color: var(--ink);
-
     border: 2px solid var(--line);
     border-radius: 11px;
-
     padding: 14px 16px;
-
     font-family: var(--ui);
     font-size: 15px;
-
     outline: none;
-
     transition: .2s ease;
 }
 .form-group textarea {
     resize: vertical;
-
     min-height: 130px;
 }
 .form-group textarea:focus,
 .form-group input[type="text"]:focus,
 .form-group input[type="number"]:focus {
-
     background: var(--paper);
-
     box-shadow: 4px 4px 0 var(--yellow);
 }
 .answer-list {
     display: flex;
-
     flex-direction: column;
-
     gap: 12px;
 }
 .answer-input {
     display: flex;
-
     align-items: center;
-
     gap: 10px;
 }
 .answer-input > span {
-
     width: 42px;
     height: 42px;
-
     flex-shrink: 0;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     background: var(--ink);
-
     color: var(--yellow);
-
     border-radius: 9px;
-
     font-family: var(--display);
-
     font-weight: 800;
 }
 .answer-input input[type="text"] {
@@ -217,60 +158,40 @@
 }
 .answer-input input[type="radio"],
 .answer-input input[type="checkbox"] {
-
     width: 20px;
     height: 20px;
-
     accent-color: var(--ink);
-
     cursor: pointer;
 }
 .form-group small {
-
     display: block;
-
     color: var(--ink-soft);
-
     font-size: 12px;
-
     margin-top: 9px;
 }
 .form-group input[type="file"] {
     display: block;
-
     width: 100%;
-
     font-family: var(--ui);
     font-size: 14px;
-
     color: var(--ink-soft);
 }
 .form-group input[type="file"]::file-selector-button {
     border: var(--bd);
-
     border-radius: 10px;
-
     background: var(--yellow);
-
     color: var(--ink);
-
     font-family: var(--ui);
     font-weight: 700;
     font-size: 13px;
-
     padding: 8px 14px;
-
     margin-right: 12px;
-
     cursor: pointer;
 }
 .foto-preview {
     display: flex;
-
     align-items: center;
-
     gap: 14px;
-
     margin-top: 12px;
 }
 .foto-preview[hidden] {
@@ -278,30 +199,20 @@
 }
 .foto-preview img {
     max-width: min(320px, 100%);
-
     max-height: 200px;
-
     border: var(--bd);
-
     border-radius: 12px;
-
     display: block;
 }
 .foto-hapus {
     border: var(--bd);
-
     border-radius: 10px;
-
     background: var(--paper);
-
     color: #B3261E;
-
     font-family: var(--ui);
     font-weight: 700;
     font-size: 13px;
-
     padding: 8px 14px;
-
     cursor: pointer;
 }
 .foto-hapus:hover {
@@ -309,110 +220,76 @@
 }
 .form-row {
     display: grid;
-
     grid-template-columns: 180px;
-
     gap: 20px;
 }
 .form-footer {
-
     display: flex;
-
     justify-content: flex-end;
-
     align-items: center;
-
     gap: 12px;
-
     padding-top: 25px;
-
     margin-top: 5px;
-
     border-top: 1px solid #D5D5D5;
 }
 .cancel-btn,
 .save-btn {
-
     border: var(--bd);
     border-radius: 11px;
-
     padding: 12px 18px;
-
     font-family: var(--ui);
-
     font-size: 14px;
     font-weight: 800;
-
     cursor: pointer;
-
     text-decoration: none;
-
     transition: transform .2s ease, box-shadow .2s ease;
 }
 .cancel-btn {
-
     background: var(--paper);
-
     color: var(--ink);
 }
 .save-btn {
-
     background: var(--ink);
-
     color: var(--yellow);
-
     box-shadow: 4px 4px 0 var(--line);
 }
 .cancel-btn:hover,
 .save-btn:hover {
-
     transform: translate(2px, 2px);
 }
 .save-btn:hover {
-
     box-shadow: 2px 2px 0 var(--line);
 }
 .save-btn:disabled,
 .save-btn:disabled:hover {
-
     opacity: .65;
     cursor: progress;
     transform: none;
     box-shadow: 4px 4px 0 var(--line);
 }
 @media (max-width:600px) {
-
     .form-soal {
         padding-top: 30px;
     }
-
     .form-header {
         align-items: flex-start;
-
         flex-direction: column;
     }
-
     .form-header h1 {
         font-size: 45px;
-
         letter-spacing: -2px;
     }
-
     .form-card {
         padding: 22px;
     }
-
     .answer-input > span {
         width: 36px;
         height: 36px;
     }
-
     .form-footer {
         flex-direction: column-reverse;
-
         align-items: stretch;
     }
-
     .cancel-btn,
     .save-btn {
         text-align: center;
@@ -420,23 +297,15 @@
 }
 .btn-back {
     color: var(--ink);
-
     font-size: 15px;
     font-weight: 700;
-
     text-decoration: none;
-
     border: var(--bd);
     border-radius: 12px;
-
     padding: 12px 18px;
-
     background: var(--paper);
-
     box-shadow: 4px 4px 0 var(--line);
-
     white-space: nowrap;
-
     transition: .2s ease;
 }
 .btn-back:hover {

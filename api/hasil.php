@@ -1,27 +1,21 @@
 <?php
-// api untuk halaman hasil. dipanggil js pakai fetch.
 require_once __DIR__ . '/../sesi.php';
-// session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
 session_write_close();
 header('Content-Type: application/json');
 require __DIR__ . '/../koneksi.php';
-
 if (empty($_SESSION['userid'])) {
   echo json_encode(['ok' => false, 'pesan' => 'belum login']);
   exit;
 }
-
 $aksi = $_REQUEST['aksi'] ?? '';
 $ulanganid = (int) ($_REQUEST['ulanganid'] ?? 0);
 if (!$ulanganid) {
   echo json_encode(['ok' => false, 'pesan' => 'ulanganid kosong']);
   exit;
 }
-
 if ($aksi === 'info') {
   $r = sb_ambil('ulangan', 'ulanganid=eq.' . $ulanganid . '&select=nama_ujian,mapel(nama_mapel),kkm');
   if (!is_array($r) || !$r) {
-    // migrasi kolom kkm belum jalan: ulangi tanpa kolom itu.
     $r = sb_ambil('ulangan', 'ulanganid=eq.' . $ulanganid . '&select=nama_ujian,mapel(nama_mapel)');
   }
   if (!$r) {
@@ -35,7 +29,6 @@ if ($aksi === 'info') {
   ]]);
   exit;
 }
-
 if ($aksi === 'daftar') {
   if (($_SESSION['peran'] ?? '') !== 'guru') {
     echo json_encode(['ok' => false, 'pesan' => 'hanya untuk guru']);
@@ -46,7 +39,6 @@ if ($aksi === 'daftar') {
   if (is_array($uInfo) && $uInfo && isset($uInfo[0]['kkm'])) {
     $kkm = max(0, min(100, (int) $uInfo[0]['kkm']));
   }
-  // hanya yang selesai — baris 'berlangsung' (sedang ujian) belum jadi hasil.
   $r = sb_ambil('pengerjaan', 'ulanganid=eq.' . $ulanganid . '&status=eq.selesai&select=*,users(nama,kelas)') ?? [];
   $stat = statistik_ujian($ulanganid);
   $keluar = [];
@@ -70,7 +62,6 @@ if ($aksi === 'daftar') {
   echo json_encode(['ok' => true, 'data' => $keluar, 'kkm' => $kkm]);
   exit;
 }
-
 if ($aksi === 'analitik') {
   if (($_SESSION['peran'] ?? '') !== 'guru') {
     echo json_encode(['ok' => false, 'pesan' => 'hanya untuk guru']);
@@ -84,8 +75,6 @@ if ($aksi === 'analitik') {
   echo json_encode(['ok' => true, 'ada_data' => true, 'data' => $stat]);
   exit;
 }
-
-// pantau live: siapa sedang mengerjakan (baris 'berlangsung') + ringkasan jumlah.
 if ($aksi === 'pantau') {
   if (($_SESSION['peran'] ?? '') !== 'guru') {
     echo json_encode(['ok' => false, 'pesan' => 'hanya untuk guru']);
@@ -93,15 +82,12 @@ if ($aksi === 'pantau') {
   }
   $jumlahSoalBaris = sb_ambil('soal', 'ulanganid=eq.' . $ulanganid . '&select=soalid');
   $jumlahSoal = is_array($jumlahSoalBaris) ? count($jumlahSoalBaris) : 0;
-
   $kerja = sb_ambil('pengerjaan', 'ulanganid=eq.' . $ulanganid . '&select=pengerjaanid,userid,status,waktu_mulai,nilai') ?? [];
   $jawab = sb_ambil('jawaban_peserta', 'ulanganid=eq.' . $ulanganid . '&select=userid,soalid') ?? [];
-
   $terjawabPerUser = [];
   foreach ($jawab as $j) {
     $terjawabPerUser[(int) $j['userid']][(int) $j['soalid']] = true;
   }
-
   $berlangsung = [];
   $selesai = 0;
   foreach ($kerja as $k) {
@@ -116,11 +102,8 @@ if ($aksi === 'pantau') {
       'terjawab' => isset($terjawabPerUser[$uid]) ? count($terjawabPerUser[$uid]) : 0,
     ];
   }
-
-  // patokan "belum": semua siswa (peran siswa) di sistem.
   $totalBaris = sb_ambil('users', 'peran=eq.siswa&select=userid');
   $totalSiswa = is_array($totalBaris) ? count($totalBaris) : 0;
-
   if ($berlangsung) {
     $idsB = [];
     foreach ($berlangsung as $b) { $idsB[] = $b['userid']; }
@@ -134,7 +117,6 @@ if ($aksi === 'pantau') {
     }
     unset($b);
   }
-
   echo json_encode([
     'ok' => true,
     'jumlah_soal' => $jumlahSoal,
@@ -145,7 +127,6 @@ if ($aksi === 'pantau') {
   ]);
   exit;
 }
-
 function statistik_ujian($ulanganid) {
   $semua = sb_ambil('soal', 'ulanganid=eq.' . (int) $ulanganid . '&select=soalid,nomor_soal,pertanyaan,tipe_soal&order=nomor_soal');
   if (!is_array($semua) || !$semua) return null;
@@ -156,7 +137,6 @@ function statistik_ujian($ulanganid) {
     $ids[] = $sid;
     $tipeSoal[$sid] = $s['tipe_soal'] ?? 'pilihan ganda';
   }
-
   $daftarOpsi = sb_ambil('jawaban', 'soalid=in.(' . implode(',', $ids) . ')&select=soalid,pilihan,isi_jawaban,benar&order=pilihan') ?? [];
   $opsiSoal = [];
   $petaKunci = [];
@@ -165,10 +145,8 @@ function statistik_ujian($ulanganid) {
     $opsiSoal[$sid][] = $d;
     if (!empty($d['benar'])) $petaKunci[$sid] = (string) $d['pilihan'];
   }
-
   $jawab = sb_ambil('jawaban_peserta', 'ulanganid=eq.' . (int) $ulanganid . '&select=userid,soalid,pilihan,detik') ?? [];
   $kerja = sb_ambil('pengerjaan', 'ulanganid=eq.' . (int) $ulanganid . '&status=eq.selesai&select=userid,nilai,status') ?? [];
-  // jawaban autosave milik siswa yang belum selesai tidak ikut analitik.
   $selesaiSet = [];
   foreach ($kerja as $k) { $selesaiSet[(int) $k['userid']] = true; }
   $jawab = array_values(array_filter($jawab, fn($j) => isset($selesaiSet[(int) $j['userid']])));
@@ -182,13 +160,10 @@ function statistik_ujian($ulanganid) {
       foreach ($pengguna as $u) { $namaPengguna[(int) $u['userid']] = $u; }
     }
   }
-
-  // petakan jawaban per siswa per soal
   $perSiswaJawab = [];
   foreach ($jawab as $j) {
     $perSiswaJawab[(int) $j['userid']][(int) $j['soalid']] = $j;
   }
-
   $siswa = [];
   $nilaiSemua = [];
   foreach ($kerja as $k) {
@@ -214,7 +189,6 @@ function statistik_ujian($ulanganid) {
     ];
     if ($k['nilai'] !== null) $nilaiSemua[] = (int) $k['nilai'];
   }
-
   $perSoal = [];
   foreach ($semua as $s) {
     $sid = (int) $s['soalid'];
@@ -228,7 +202,6 @@ function statistik_ujian($ulanganid) {
         'kunci' => !empty($o['benar']),
       ];
     }
-    // isian: distribusi dari jawaban siswa yang dinormalkan.
     $distribusiIsian = [];
     $b = 0;
     $detikTotal = 0;
@@ -265,7 +238,6 @@ function statistik_ujian($ulanganid) {
       }
     }
     if ($tipe === 'isian') {
-      // tandai varian yang diterima sebagai kunci, urut terbanyak dulu (maks 8).
       foreach ($distribusiIsian as $norm => &$d) {
         foreach (($opsiSoal[$sid] ?? []) as $o) {
           if (!empty($o['benar']) && normal_teks($o['isi_jawaban'] ?? '') === $norm) { $d['kunci'] = true; break; }
@@ -277,7 +249,6 @@ function statistik_ujian($ulanganid) {
     }
     $pesertaSoal = 0;
     foreach ($perSiswaJawab as $peta) { if (isset($peta[$sid])) $pesertaSoal++; }
-    // pengecoh terbanyak = opsi salah paling banyak dipilih
     $pengecoh = null;
     foreach ($distribusi as $pil => $d) {
       if ($d['kunci']) continue;
@@ -297,14 +268,11 @@ function statistik_ujian($ulanganid) {
       'pengecoh_top' => $pengecoh,
     ];
   }
-
-  // urut tersulit dulu (pct terkecil)
   usort($perSoal, function ($a, $b) {
     $pa = $a['pct_benar'] === null ? 101 : $a['pct_benar'];
     $pb = $b['pct_benar'] === null ? 101 : $b['pct_benar'];
     return $pa <=> $pb;
   });
-
   $n = count($nilaiSemua);
   return [
     'n_peserta' => count($siswa),
@@ -315,7 +283,6 @@ function statistik_ujian($ulanganid) {
     'soal' => $perSoal,
   ];
 }
-
 if ($aksi === 'saya') {
   $userid = (int) $_SESSION['userid'];
   $r = sb_ambil('pengerjaan', 'ulanganid=eq.' . $ulanganid . '&userid=eq.' . $userid . '&status=eq.selesai&select=*,users(nama,kelas)') ?? [];
@@ -335,7 +302,6 @@ if ($aksi === 'saya') {
   ]]);
   exit;
 }
-
 if ($aksi === 'review') {
   $userid = (int) $_SESSION['userid'];
   $barisUlangan = sb_ambil('ulangan', 'ulanganid=eq.' . $ulanganid . '&select=buka_pembahasan');
@@ -372,7 +338,6 @@ if ($aksi === 'review') {
   echo json_encode(['ok' => true, 'dibuka' => true, 'soal' => $keluar]);
   exit;
 }
-
 if ($aksi === 'koreksi-daftar') {
   if (($_SESSION['peran'] ?? '') !== 'guru') {
     echo json_encode(['ok' => false, 'pesan' => 'hanya untuk guru']);
@@ -392,7 +357,6 @@ if ($aksi === 'koreksi-daftar') {
   }
   $jawab = sb_ambil('jawaban_peserta', 'ulanganid=eq.' . $ulanganid . '&soalid=in.(' . implode(',', $ids) . ')&select=userid,soalid,isi_teks,nilai_koreksi,komentar_guru') ?? [];
   $kerja = sb_ambil('pengerjaan', 'ulanganid=eq.' . $ulanganid . '&status=eq.selesai&select=userid,nilai') ?? [];
-  // hanya siswa selesai yang masuk daftar koreksi (jawaban autosave berjalan tidak ikut).
   $kerjaSet = [];
   foreach ($kerja as $k) { $kerjaSet[(int) $k['userid']] = true; }
   $jawab = array_values(array_filter($jawab, fn($j) => isset($kerjaSet[(int) $j['userid']])));
@@ -430,10 +394,7 @@ if ($aksi === 'koreksi-daftar') {
   echo json_encode(['ok' => true, 'ada_essay' => true, 'soal' => array_values($petaSoal), 'siswa' => array_values($perSiswa)]);
   exit;
 }
-
 echo json_encode(['ok' => false, 'pesan' => 'aksi tidak dikenal']);
-
-// daftar essay milik satu siswa (untuk kartu hasil).
 function essay_siswa($ulanganid, $userid) {
   $soalEssay = sb_ambil('soal', 'ulanganid=eq.' . (int) $ulanganid . '&tipe_soal=eq.essay&select=soalid,nomor_soal,pertanyaan&order=nomor_soal') ?? [];
   if (!$soalEssay) return [];

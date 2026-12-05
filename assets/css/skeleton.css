@@ -6,7 +6,6 @@
   border-radius: 14px;
   min-height: 72px;
 }
-
 .sk-blok::after {
   content: "";
   position: absolute;
@@ -15,18 +14,15 @@
   background: linear-gradient(90deg, transparent, rgba(17, 17, 17, .07), transparent);
   animation: sk-sinar 1.2s ease-in-out infinite;
 }
-
 @keyframes sk-sinar {
   100% {
     transform: translateX(100%);
   }
 }
-
 .sk-baris {
   display: grid;
   gap: 12px;
 }
-
 @media (prefers-reduced-motion: reduce) {
   .sk-blok::after {
     animation: none;

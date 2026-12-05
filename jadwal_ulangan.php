@@ -1,6 +1,5 @@
 <?php
 require_once __DIR__ . '/sesi.php';
-// session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
 session_write_close();
 if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'guru') {
   header('Location: login-guru.php');
@@ -128,16 +127,12 @@ if (empty($_GET['ulanganid'])) {
 .jadwal-form-card .question-badge {
     width: 56px;
     height: 56px;
-
     flex-shrink: 0;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     background: var(--yellow);
     color: var(--ink);
-
     border: var(--bd);
     border-radius: 14px;
 }
@@ -171,7 +166,6 @@ if (empty($_GET['ulanganid'])) {
 .jadwal-ulangan .form-group {
     margin-bottom: 20px;
 }
-
 .jadwal-ulangan .form-group label {
     display: block;
     color: var(--ink);
@@ -183,18 +177,13 @@ if (empty($_GET['ulanganid'])) {
     width: 100%;
     height: 52px;
     box-sizing: border-box;
-
     border: var(--bd);
     border-radius: 12px;
-
     background: var(--cream);
     color: var(--ink);
-
     padding: 14px 16px;
-
     font-family: var(--ui);
     font-size: 15px;
-
     outline: none;
 }
 .jadwal-ulangan input:focus {
@@ -230,20 +219,14 @@ if (empty($_GET['ulanganid'])) {
 .duration-input span {
     height: 52px;
     box-sizing: border-box;
-
     display: flex;
     align-items: center;
-
     padding: 0 18px;
-
     background: var(--ink);
     color: var(--paper);
-
     border: var(--bd);
     border-left: none;
-
     border-radius: 0 12px 12px 0;
-
     font-size: 14px;
     font-weight: 700;
 }
@@ -257,9 +240,7 @@ if (empty($_GET['ulanganid'])) {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     padding: 25px 0;
-
     border-top: 1px solid #ddd;
 }
 .status-section h3 {
@@ -287,31 +268,21 @@ if (empty($_GET['ulanganid'])) {
 .slider {
     position: absolute;
     inset: 0;
-
     cursor: pointer;
-
     background: #ccc;
-
     border: 2px solid var(--line);
     border-radius: 30px;
-
     transition: .2s;
 }
 .slider::before {
     content: "";
-
     position: absolute;
-
     width: 24px;
     height: 24px;
-
     left: 2px;
     top: 2px;
-
     background: var(--paper);
-
     border-radius: 50%;
-
     transition: .2s;
 }
 .switch input:checked + .slider {
@@ -384,10 +355,8 @@ if (empty($_GET['ulanganid'])) {
     justify-content: flex-end;
     align-items: center;
     gap: 15px;
-
     margin-top: 10px;
     padding-top: 25px;
-
     border-top: 1px solid #ddd;
 }
 .jadwal-form-card .cancel-btn {
@@ -400,20 +369,14 @@ if (empty($_GET['ulanganid'])) {
 .jadwal-form-card .save-btn {
     border: var(--bd);
     border-radius: 12px;
-
     background: var(--yellow);
     color: var(--ink);
-
     padding: 14px 22px;
-
     font-family: var(--ui);
     font-size: 15px;
     font-weight: 800;
-
     cursor: pointer;
-
     box-shadow: 4px 4px 0 var(--line);
-
     transition: .2s ease;
 }
 .jadwal-form-card .save-btn:hover {
@@ -421,46 +384,37 @@ if (empty($_GET['ulanganid'])) {
     box-shadow: 6px 6px 0 var(--line);
 }
 @media (max-width:900px) {
-
     .jadwal-header {
         flex-direction: column;
     }
-
     .jadwal-info {
         grid-template-columns: 1fr;
     }
-
     .time-inputs {
         grid-template-columns: minmax(0, 1fr);
         gap: 0;
     }
-
     .jadwal-form-card {
         padding: 25px;
     }
-
     .jadwal-ulangan input[type="date"],
     .jadwal-ulangan input[type="time"] {
         padding: 12px 8px;
     }
-
     .jadwal-ulangan input[type="date"]::-webkit-calendar-picker-indicator,
     .jadwal-ulangan input[type="time"]::-webkit-calendar-picker-indicator {
         display: none;
     }
 }
 @media (max-width: 600px) {
-
     .jadwal-header h1 {
         font-size: 45px;
         letter-spacing: -2px;
     }
-
     .jadwal-form-card .form-footer {
         flex-direction: column-reverse;
         align-items: stretch;
     }
-
     .jadwal-form-card .save-btn,
     .jadwal-form-card .cancel-btn {
         text-align: center;
@@ -468,23 +422,15 @@ if (empty($_GET['ulanganid'])) {
 }
 .btn-back {
     color: var(--ink);
-
     font-size: 15px;
     font-weight: 700;
-
     text-decoration: none;
-
     border: var(--bd);
     border-radius: 12px;
-
     padding: 12px 18px;
-
     background: var(--paper);
-
     box-shadow: 4px 4px 0 var(--line);
-
     white-space: nowrap;
-
     transition: .2s ease;
 }
 .btn-back:hover {

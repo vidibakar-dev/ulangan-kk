@@ -7,16 +7,11 @@ if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'admin') {
   exit;
 }
 $nama_admin = $_SESSION['nama'] ?? 'Admin';
-// session tidak ditulis lagi setelah titik ini: tutup agar request lain
-// (css/js/api) tidak antre nunggu kunci session file.
 session_write_close();
-
 $daftar_guru  = sb_ambil('users', 'peran=eq.guru&select=nama') ?? [];
 $jml_guru     = count($daftar_guru);
-
 $daftar_admin = sb_ambil('users', 'peran=eq.admin&select=nama') ?? [];
 $jml_admin    = count($daftar_admin);
-
 $daftar_siswa = sb_ambil('users', 'peran=eq.siswa&select=kelas') ?? [];
 $jml_siswa    = count($daftar_siswa);
 $hitung_kelas = [];
@@ -64,7 +59,6 @@ html, body {
 .topbar__in{
   max-width:1400px;margin:0 auto;box-sizing:border-box;
   display:flex;align-items:center;justify-content:space-between;gap:16px;
-  /* boleh wrap SELALU — lihat catatan di guru.php */
   flex-wrap:wrap;row-gap:8px;
   padding:10px var(--pad-x);
 }
@@ -96,7 +90,6 @@ html, body {
 }
 .nav a.nav--keluar:hover{background:var(--paper);transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink-shade,var(--ink));}
 .nav a.nav--keluar:active{transform:none;box-shadow:none;}
-
 .dashboard {
     width: 100%;
     max-width: 1400px;
@@ -270,14 +263,10 @@ html, body {
     border-radius: 12px;
     padding: 12px 14px;
     background: var(--cream);
-
-    /* WAJIB: tanpa ini width:100% + min-height menambah padding,
-       field melebar keluar kartu dan jadi terlalu tinggi. */
     box-sizing: border-box;
     width: 100%;
     max-width: 100%;
     min-height: 46px;
-
     transition: border-color .15s ease;
 }
 .akun-field input:focus-visible,
@@ -440,19 +429,12 @@ html, body {
     .akun-backup .btn { width: 100%; }
     .akun-tabel th:nth-child(3),
     .akun-tabel td:nth-child(3) { display: none; }
-    /* tabel akun tidak bisa menyusut di bawah lebar isinya; beri gulir
-       supaya kolom AKSI tidak terpotong di layar kecil. */
     .akun-daftar { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .akun-tabel { font-size: 13px; }
     .akun-tabel th,
     .akun-tabel td { padding: 8px; }
     .akun-tabel .btn { padding: 8px 12px; font-size: .8rem; }
 }
-/* ============================================================
-   PERBAIKAN: menu atas meluber di lebar tablet (<=900px).
-   .nav berisi banyak tautan nowrap dan .topbar__in tidak boleh
-   wrap, jadi tautan "Log Out" terdorong keluar layar.
-   ============================================================ */
 @media (max-width: 900px) {
     .topbar__in { flex-wrap: wrap; row-gap: 8px; }
     .nav { flex-wrap: wrap; gap: 14px; justify-content: flex-end; }
@@ -574,7 +556,6 @@ html, body {
 
     </section>
 
-    <!-- ==================== AKUN GURU ==================== -->
     <section id="akun-guru">
         <div class="section-title">
             <h2>Akun Guru</h2>
@@ -634,7 +615,6 @@ html, body {
         </div>
     </section>
 
-    <!-- ==================== AKUN SISWA ==================== -->
     <section id="akun-siswa">
         <div class="section-title">
             <h2>Akun Siswa</h2>
@@ -700,7 +680,6 @@ html, body {
         </div>
     </section>
 
-    <!-- ==================== KEAMANAN ==================== -->
     <section id="akun">
         <div class="section-title">
             <h2>Akun &amp; Keamanan</h2>
@@ -764,27 +743,22 @@ html, body {
     <script src="assets/js/password.js?v=2"></script>
 
     <script>
-    // ============ ganti password admin sendiri ============
     (function () {
         var form = document.getElementById("formGantiPassword");
         if (!form) return;
-
         var lama = document.getElementById("passwordLama");
         var baru = document.getElementById("passwordBaru");
         var konfirmasi = document.getElementById("passwordKonfirmasi");
         var pesanKonfirmasi = document.getElementById("pesanKonfirmasi");
         var tombol = document.getElementById("tombolGantiPassword");
-
         function cekKonfirmasi() {
             var salah = baru.value !== "" && konfirmasi.value !== "" && baru.value !== konfirmasi.value;
             konfirmasi.setAttribute("aria-invalid", salah ? "true" : "false");
             pesanKonfirmasi.classList.toggle("tampil", salah);
             return !salah;
         }
-
         baru.addEventListener("input", cekKonfirmasi);
         konfirmasi.addEventListener("input", cekKonfirmasi);
-
         form.addEventListener("submit", async function (e) {
             e.preventDefault();
             if (!lama.value || !baru.value || !konfirmasi.value) {
@@ -829,10 +803,8 @@ html, body {
     </script>
 
     <script>
-    // ============ kelola akun guru & siswa ============
     (function () {
         var API = "api/admin.php";
-
         function esc(s) {
             return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
                 return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -843,8 +815,6 @@ html, body {
             el.textContent = teks;
             el.className = "akun-hasil " + (kelas || "");
         }
-
-        // -------- satu pengelola akun per peran --------
         function kelolaAkun(cfg) {
             var form      = document.getElementById(cfg.form);
             var formBanyak= document.getElementById(cfg.formBanyak);
@@ -852,9 +822,7 @@ html, body {
             var hasilBanyak = document.getElementById(cfg.hasilBanyak);
             var wadah     = document.getElementById(cfg.daftar);
             var jumlahEl  = document.getElementById(cfg.jumlah);
-
             var kolomKelas = cfg.peran === "siswa";
-
             async function muatDaftar() {
                 try {
                     var res = await fetch(API + "?aksi=daftar&peran=" + cfg.peran);
@@ -887,11 +855,9 @@ html, body {
                     wadah.innerHTML = '<p class="kosong">Gagal menghubungi server.</p>';
                 }
             }
-
             wadah.addEventListener("click", async function (e) {
                 var tombolReset = e.target.closest(".reset-pass");
                 var tombolHapus = e.target.closest(".hapus-akun");
-
                 if (tombolReset) {
                     var userid = tombolReset.getAttribute("data-userid");
                     var nama = tombolReset.getAttribute("data-nama");
@@ -919,7 +885,6 @@ html, body {
                     }
                     return;
                 }
-
                 if (tombolHapus) {
                     var uid = tombolHapus.getAttribute("data-userid");
                     var nm = tombolHapus.getAttribute("data-nama");
@@ -941,15 +906,12 @@ html, body {
                     }
                 }
             });
-
-            // -------- form satu akun --------
             form.addEventListener("submit", async function (e) {
                 e.preventDefault();
                 var tombol = document.getElementById(cfg.tombol);
                 var nama = document.getElementById(cfg.nama).value.trim();
                 var kelas = cfg.kelas ? document.getElementById(cfg.kelas).value.trim() : "";
                 var pass = document.getElementById(cfg.pass).value.trim();
-
                 if (!nama || (cfg.peran === "siswa" && !kelas)) {
                     hasil(hasilSatu, cfg.peran === "siswa" ? "Nama dan kelas wajib diisi." : "Nama wajib diisi.", "gagal");
                     return;
@@ -978,14 +940,11 @@ html, body {
                     tombol.disabled = false;
                 }
             });
-
-            // -------- form banyak akun --------
             formBanyak.addEventListener("submit", async function (e) {
                 e.preventDefault();
                 var tombol = document.getElementById(cfg.tombolBanyak);
                 var isi = document.getElementById(cfg.banyak).value;
                 var passBanyak = document.getElementById(cfg.passBanyak).value.trim();
-
                 var daftar = isi.split("\n").map(function (baris) {
                     var bagian = baris.split("|").map(function (t) { return t.trim(); });
                     if (cfg.peran === "siswa") {
@@ -995,7 +954,6 @@ html, body {
                 }).filter(function (a) {
                     return a.nama && (cfg.peran !== "siswa" || a.kelas);
                 });
-
                 if (!daftar.length) {
                     hasil(hasilBanyak,
                         cfg.peran === "siswa" ? "Tidak ada baris valid. Format: Nama | Kelas" : "Tidak ada baris valid. Format: Nama",
@@ -1003,7 +961,6 @@ html, body {
                     return;
                 }
                 if (passBanyak) daftar.forEach(function (a) { a.password = passBanyak; });
-
                 tombol.disabled = true;
                 try {
                     var res = await fetch(API + "?aksi=buat", {
@@ -1027,10 +984,8 @@ html, body {
                     tombol.disabled = false;
                 }
             });
-
             muatDaftar();
         }
-
         kelolaAkun({
             peran: "guru",
             form: "formGuru", nama: "guruNama", kelas: null, pass: "guruPassword", tombol: "tombolGuru", hasil: "hasilGuru",
@@ -1040,7 +995,6 @@ html, body {
             kosong: "Belum ada akun guru. Buat yang pertama lewat form di atas.",
             bawaan: "guru123"
         });
-
         kelolaAkun({
             peran: "siswa",
             form: "formSiswa", nama: "siswaNama", kelas: "siswaKelas", pass: "siswaPassword", tombol: "tombolSiswa", hasil: "hasilSiswa",

@@ -1,14 +1,4 @@
-/* ============================================================
-   tema.css — Ujianku v4 Quizizz Professional + Kuning Sekolah
-   Dimuat PALING AKHIR. Semua override pakai `body `.
-   Konsep: Quizizz yang rapi & profesional. Background putih
-   bersih + dot halus, bukan kuning full. Kuning #FFD60A jadi
-   hero CTA + karakter/ilustrasi. Brutalism dihaluskan: border
-   2.5px, shadow 5px, tanpa rotate berantakan. Font Baloo 2
-   heading + Nunito body. Pop stagger halus.
-   ============================================================ */
 @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap');
-
 html:root{
   --yellow:#FFD60A; --yellow-deep:#EAB308; --yellow-soft:#FEF9C3;
   --purple:#6D28D9; --purple-2:#7C3AED; --purple-soft:#EDE9FE; --purple-deep:#4C1D95;
@@ -28,8 +18,6 @@ html:root{
   --display:'Baloo 2',cursive;
   --ui:'Nunito',system-ui,sans-serif;
 }
-
-/* ---------- dasar ---------- */
 html{color-scheme:light;scroll-behavior:smooth}
 body{
   font-family:var(--ui); color:var(--ink);
@@ -53,8 +41,6 @@ body [hidden]{display:none !important}
 body .grain{display:none !important}
 body .bg-dots{opacity:.35}
 body .bg-spot{opacity:.18}
-
-/* ---------- topbar — putih bersih, kompak ---------- */
 body .topbar,body .gtop{
   background:var(--paper) !important;
   -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
@@ -69,9 +55,6 @@ body .brand__mark,body .gtop__mark,body .uheader__mark{
 }
 body .brand__mark svg,body .gtop__mark svg{width:20px !important; height:20px !important; color:var(--ink) !important}
 body .brand__name,body .gtop__name,body .uheader__nama{color:var(--ink) !important; font-family:var(--display) !important; font-weight:800 !important; font-size:1.1rem !important}
-/* footer landing berlatar GELAP: tanpa ini nama "Ujianku" di footer
-   ditimpa --ink (gelap) di atas latar gelap → tidak terlihat sama sekali.
-   Ditemukan saat audit kontras tema Kaca; bug ini ada di semua tema. */
 body .foot .brand__name{color:inherit !important}
 body .nav a,body .gtop__nav a{
   color:var(--ink-soft) !important; font-weight:700 !important; font-size:.9rem !important;
@@ -86,8 +69,6 @@ body .nav a.nav--keluar,body .gtop__out,body .entry__link{
   color:var(--ink) !important;
 }
 body .nav a.nav--keluar:hover,body .gtop__out:hover{transform:translate(1px,1px) !important; box-shadow:1px 1px 0 var(--ink-shade,var(--ink)) !important; background:var(--yellow) !important}
-
-/* ---------- tombol — kuning sekolah hero, chunky rapi ---------- */
 body :is(.btn,.cta,.save-btn,.ruang-btn,.cancel-btn,.btn-back,.tombol,.primary-btn,.btn-primary,.toko-beli,.koreksi-simpan,.salin-tombol-kecil,.urutkan-tombol){
   border:2.5px solid var(--ink-line,var(--ink)) !important; border-radius:12px !important;
   font-family:var(--display) !important; font-weight:800 !important; font-size:.95rem !important;
@@ -112,8 +93,6 @@ body .edit-btn{background:var(--blue-soft) !important; color:var(--blue) !import
 body :is(.ruang-btn--bahaya){background:#EF4444 !important; color:#fff !important}
 body :is(.ruang-btn--jalan){background:var(--teal) !important; color:#fff !important}
 body :is(.ruang-btn--utama,.btn--kuning,.btn--utama){background:var(--yellow) !important; color:var(--ink) !important}
-
-/* ---------- form — rapi, border jelas ---------- */
 body :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select){
   border:2px solid var(--ink-line,var(--ink)) !important; border-radius:12px !important;
   background:var(--paper) !important; color:var(--ink) !important;
@@ -131,8 +110,6 @@ body .form-group input[type="file"]::file-selector-button{
   border:2px solid var(--ink-line,var(--ink)) !important; border-radius:999px !important;
   padding:7px 14px !important; font-family:var(--display) !important; font-weight:800 !important;
 }
-
-/* ---------- kartu — putih bersih, shadow tegas tapi rapi ---------- */
 body :is(.kartu,.panel,.feature-card,.jadwal-form-card,.form-card,.question-box,.card,.info-card,.stat-card,.soal-item,.list-item,.ulangan-form-card,.soal-card,.kartu-kode,.ruang-kartu,.tunggu-kartu,.analitik-kartu,.summary-card,.koreksi-kartu,.toko-baris,.item,.paper,.panel-salin,.panel-impor,.ujian-info,.salin-item,.papan__baris,.banner-latihan,.profil-inti,.stat){
   background:var(--paper) !important; border:2.5px solid var(--ink-line,var(--ink)) !important;
   border-radius:18px !important; box-shadow:var(--shadow) !important;
@@ -145,8 +122,6 @@ body .form-card-top,body .time-section,body .status-section{
 body .duration-input,body .info-item,body .kkm-blok,body .kode-ruang-blok{
   border:2px solid var(--ink-line,var(--ink)) !important; border-radius:14px !important; background:var(--paper) !important;
 }
-
-/* ---------- karakter / kartun OTOMATIS KUNING ---------- */
 body :is(.karakter,.maskot,.ilustrasi,.avatar,.hero-blob,.brand__mark,.feature-icon,.soal-number,.ruang-kode,.chip-koin,.bagian__jumlah){
   background:var(--yellow) !important; color:var(--ink) !important;
   border:2.5px solid var(--ink-line,var(--ink)) !important; box-shadow:var(--shadow-sm) !important;
@@ -158,8 +133,6 @@ body .ruang-kosong,body .kosong,body .catatan,body .papan__kosong{
   border-radius:18px !important; color:var(--ink) !important;
 }
 body .foto-soal{border:2.5px solid var(--ink-line,var(--ink)) !important; border-radius:14px !important; background:var(--paper) !important; max-width:100%}
-
-/* ---------- stat — kuning hero + 2 warna pendukung ---------- */
 body .dashboard-stats{display:grid; gap:18px}
 body .dashboard-stats > .stat-card{
   border:2.5px solid var(--ink-line,var(--ink)) !important; border-radius:20px !important;
@@ -177,15 +150,11 @@ body .feature-card{padding:20px !important}
 body .feature-card h3{font-size:1.05rem !important; margin:12px 0 6px !important}
 body .feature-card p{font-size:.9rem !important; line-height:1.5 !important; color:var(--ink-soft) !important}
 body .feature-card a{font-weight:800 !important; color:var(--ink) !important; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:3px}
-
-/* ---------- lencana ---------- */
 body :is(.chip,.badge,.pildot,.chip-status){border-radius:999px !important; font-weight:800 !important; font-size:.78rem !important; border:2px solid var(--ink-line,var(--ink)) !important}
 body .chip.is-selesai{background:var(--teal-soft) !important; color:var(--teal) !important}
 body .chip.is-mengerjakan{background:var(--yellow-soft) !important; color:var(--ink) !important}
 body .chip-status--siap{background:var(--yellow) !important; color:var(--ink) !important}
 body .chip-status--selesai{background:var(--teal) !important; color:#fff !important}
-
-/* ---------- notifikasi & modal ---------- */
 body .nt-kartu{border:2.5px solid var(--ink-line,var(--ink)) !important; border-radius:16px !important; box-shadow:var(--shadow) !important; padding:14px 16px !important}
 body .nt-ikon{border-radius:12px !important; width:36px !important; height:36px !important}
 body .nt-modal{border:2.5px solid var(--ink-line,var(--ink)) !important; border-radius:20px !important; box-shadow:var(--shadow-lg) !important; padding:28px !important}
@@ -194,8 +163,6 @@ body .nt-modal-btn{border:2.5px solid var(--ink-line,var(--ink)) !important; bor
 body .nt-modal-btn:hover{transform:translateY(1px) !important; box-shadow:0 1px 0 var(--ink-shade,var(--ink)) !important}
 body .nt-modal-btn--ya{background:var(--yellow) !important; color:var(--ink) !important}
 body .nt-modal-lapis{overscroll-behavior:contain; background:rgba(23,23,23,.45) !important; backdrop-filter:blur(4px)}
-
-/* ---------- landing ---------- */
 body .shell{max-width:1120px !important; margin:0 auto !important; padding:0 20px !important}
 body .hero > .wrap,body .section > .wrap{
   background:var(--paper) !important; border:2.5px solid var(--ink-line,var(--ink)) !important;
@@ -209,8 +176,6 @@ body .flow__item,body .roles > .role{
 }
 body .flow__no{background:var(--yellow) !important; color:var(--ink) !important; border:2px solid var(--ink-line,var(--ink)) !important; width:36px !important; height:36px !important; font-weight:800 !important}
 body .paper{border:2.5px solid var(--ink-line,var(--ink)) !important; border-radius:18px !important; box-shadow:var(--shadow-sm) !important}
-
-/* ---------- login — FIX TOTAL: kembali ke layout asli, hanya skin kuning ---------- */
 body.hal-login{background:var(--bg) !important}
 body.hal-login::before{opacity:.04 !important}
 body.hal-login .topbar{padding:10px 16px !important; min-height:56px !important; gap:12px !important}
@@ -257,8 +222,6 @@ body.hal-login .ticker{border-top:2.5px solid var(--ink-line,var(--ink)) !import
   body.hal-login .panel{transform:none !important}
   body.hal-login .panel:hover{transform:none !important}
 }
-
-/* ---------- siswa ---------- */
 body .stage--lebar{max-inline-size:min(100%,900px) !important; padding-top:28px !important}
 body .kepala__nama{font-family:var(--display) !important; font-weight:800 !important; font-size:1.6rem !important}
 body .kartu{
@@ -274,8 +237,6 @@ body .kartu--aktif{background:var(--yellow-soft) !important; border-color:var(--
 body .papan__baris{border:2px solid var(--ink-line,var(--ink)) !important; border-radius:14px !important}
 body .papan__baris--saya{background:var(--yellow-soft) !important}
 body .catatan,body .kosong{border:2px dashed var(--ink-line,var(--ink)) !important; background:var(--yellow-soft) !important}
-
-/* ---------- ruang ---------- */
 body .ruang-page{background:var(--bg) !important}
 body .ruang-page::before{display:none}
 body .ruang-kosong:not([hidden]){
@@ -286,8 +247,6 @@ body .ruang-kosong:not([hidden]){
 body .ruang-kode{background:var(--ink) !important; color:var(--yellow) !important; border:2.5px solid var(--ink-line,var(--ink)) !important; border-radius:14px !important; font-family:var(--display) !important; font-weight:800 !important; letter-spacing:.04em !important}
 body .tunggu-kartu{border:2.5px solid var(--ink-line,var(--ink)) !important; border-radius:20px !important; box-shadow:var(--shadow) !important}
 body .tunggu-pin{background:var(--yellow) !important; color:var(--ink) !important; border:2.5px solid var(--ink-line,var(--ink)) !important; font-family:var(--display) !important; font-weight:800 !important}
-
-/* ---------- ujian ---------- */
 body .container{max-width:900px !important; margin:0 auto !important; padding:24px 16px !important}
 body .info{background:var(--paper) !important; border:2.5px solid var(--ink-line,var(--ink)) !important; border-radius:18px !important; box-shadow:var(--shadow-sm) !important; padding:20px !important}
 body .info h1{font-family:var(--display) !important; font-weight:800 !important}
@@ -304,8 +263,6 @@ body .nomor-btn.active,body .nomor-btn[aria-current="true"]{background:var(--ink
 body .nomor-btn.dijawab{background:var(--yellow) !important; color:var(--ink) !important}
 body .navigasi{border:2.5px solid var(--ink-line,var(--ink)) !important; border-radius:16px !important; background:var(--paper) !important; padding:14px !important}
 body .isian-input,body .matching-select{border:2px solid var(--ink-line,var(--ink)) !important; border-radius:12px !important}
-
-/* ---------- hasil ---------- */
 body .hasil-summary{display:grid !important; gap:14px !important}
 body .summary-card{border:2.5px solid var(--ink-line,var(--ink)) !important; border-radius:16px !important; padding:18px !important}
 body .hasil-summary > .summary-card:nth-child(1){background:var(--yellow) !important; color:var(--ink) !important}
@@ -314,14 +271,9 @@ body .hasil-summary > .summary-card:nth-child(3){background:var(--paper) !import
 body .hasil-table-wrapper{border:2.5px solid var(--ink-line,var(--ink)) !important; border-radius:16px !important; overflow-x:auto !important; overflow-y:hidden !important; -webkit-overflow-scrolling:touch; box-shadow:var(--shadow-sm) !important}
 body .hasil-table thead{background:var(--ink) !important; color:var(--yellow) !important}
 body .hasil-table th{font-family:var(--display) !important; font-weight:800 !important; color:var(--yellow) !important}
-
-/* ---------- meter & foto ---------- */
 body .pm-garis{height:10px !important; border:2px solid var(--ink-line,var(--ink)) !important; border-radius:999px !important; background:#F4F4F5 !important}
 body .pm-label{font-weight:800 !important; font-size:.78rem !important}
 body .foto-soal{border:2.5px solid var(--ink-line,var(--ink)) !important; border-radius:16px !important}
-
-/* ---------- FIX UX — tombol Kembali & kontras ---------- */
-/* Tombol Kembali universal — sticky kiri atas semua halaman child */
 body .btn-back-universal{
   position:fixed !important; top:80px !important; left:20px !important; z-index:999 !important;
   background:var(--paper) !important; border:2.5px solid var(--ink-line,var(--ink)) !important;
@@ -338,23 +290,18 @@ body .btn-back-universal:hover{
 body .btn-back-universal svg{
   width:16px !important; height:16px !important; flex:none !important;
 }
-
-/* Fix kontras — teks .muted terlalu terang, sulit dibaca */
 body :is(.muted,.text-muted,.subtitle,.stat-card h3){
-  color:#5A5A50 !important; /* dari #8A8A80 → darker, ratio 5.2:1 WCAG AA ✓ */
+  color:#5A5A50 !important;
 }
 body :is(.kosong,.ruang-kosong,.papan__kosong) p,
 body :is(.kosong,.ruang-kosong,.papan__kosong) .subtitle{
-  color:#6B6B60 !important; /* empty state subtitle lebih gelap */
+  color:#6B6B60 !important;
 }
-/* Pastikan teks di kartu kuning tetap hitam (kontras tinggi) */
 body .stat-card:nth-child(1) h3,
 body .stat-card:nth-child(1) p,
 body .stat-card:nth-child(1) .stat-detail{
   color:var(--ink) !important; opacity:.8 !important;
 }
-
-/* ---------- animasi ---------- */
 @keyframes popIn{0%{transform:scale(.94) translateY(12px);opacity:0}100%{transform:scale(1) translateY(0);opacity:1}}
 @keyframes floatY{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-4px) rotate(0)}}
 body .feature-card,body .stat-card,body .soal-card{animation:popIn .42s ease both}
@@ -362,14 +309,6 @@ body .feature-card:nth-child(2){animation-delay:.06s} body .feature-card:nth-chi
 body .stat-card:nth-child(2){animation-delay:.06s} body .stat-card:nth-child(3){animation-delay:.12s}
 body.hal-login .panel{animation:floatY 4.5s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important}}
-
-/* ============================================================
-   PERBAIKAN GLOBAL: tombol tidak boleh melewati kotak induknya.
-   .btn di setiap halaman tidak menyetel box-sizing, jadi memakai
-   default `content-box`: width/inline-size 100% + padding 22px
-   membuat tombol 44px LEBIH LEBAR dari wadahnya. Itu penyebab
-   "Unduh Backup Data" (dan tombol lain) keluar dari kartu di HP.
-   ============================================================ */
 html body .btn,
 html body a.btn,
 html body button.btn{

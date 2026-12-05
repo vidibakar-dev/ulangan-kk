@@ -1,7 +1,5 @@
-// Halaman profil siswa: pratinjau + pilih maskot + statistik.
 (function () {
   "use strict";
-
   var NAMA_WARNA = {
     kuning: "Kuning",
     hijau: "Hijau",
@@ -9,7 +7,6 @@
     pink: "Pink",
     ungu: "Ungu"
   };
-
   var NAMA_TOPI = {
     tanpa: "Tanpa topi",
     pesta: "Topi pesta",
@@ -20,24 +17,19 @@
     headphone: "Headphone",
     sihir: "Topi penyihir"
   };
-
   var HARGA = { kacamata: 50, mahkota: 100, headphone: 150, sihir: 200 };
-
   var pilihan = { warna: "kuning", topi: "pesta" };
   var milik = { tanpa: true, pesta: true, tidur: true, bintang: true };
   var saldo = 0;
-
   function el(id) {
     return document.getElementById(id);
   }
-
   function gambarUlang() {
     if (typeof AvatarSVG === "undefined") return;
     el("pratinjauAvatar").innerHTML =
       AvatarSVG.buat({ warna: pilihan.warna, topi: pilihan.topi, ekspresi: "senang" });
     gambarTopi();
   }
-
   function gambarTopi() {
     var wadah = el("pilihTopi");
     Array.prototype.forEach.call(wadah.querySelectorAll(".mini"), function (m, i) {
@@ -47,9 +39,7 @@
         : "";
     });
   }
-
   var pendengarTerpasang = false;
-
   function bangunOpsi() {
     var wadahWarna = el("pilihWarna");
     var wadahTopi = el("pilihTopi");
@@ -65,10 +55,9 @@
         "<span>" + NAMA_WARNA[kunci] + "</span>";
       wadahWarna.appendChild(label);
     });
-
     var wadahTopi = el("pilihTopi");
     AvatarSVG.TOPI.forEach(function (kunci) {
-      if (!milik[kunci]) return; // terkunci: beli dulu di toko bawah
+      if (!milik[kunci]) return;
       var label = document.createElement("label");
       label.className = "pilihan";
       label.innerHTML =
@@ -78,7 +67,6 @@
         "<span>" + NAMA_TOPI[kunci] + "</span>";
       wadahTopi.appendChild(label);
     });
-
     if (!pendengarTerpasang) {
       pendengarTerpasang = true;
       document.getElementById("formAvatar").addEventListener("change", function (e) {
@@ -93,11 +81,9 @@
       });
     }
   }
-
   function gambarSaldo() {
     el("saldoKoin").textContent = saldo;
   }
-
   function gambarToko(daftar) {
     var wadah = el("daftarToko");
     wadah.innerHTML = "";
@@ -119,7 +105,6 @@
       btn.addEventListener("click", function () { beli(btn.getAttribute("data-item")); });
     });
   }
-
   async function beli(item) {
     var harga = HARGA[item] || 0;
     var yakin = window.Notifikasi && Notifikasi.konfirmasi
@@ -139,11 +124,10 @@
         saldo = hasil.koin;
         gambarSaldo();
       }
-      // pakai langsung + tandai dimiliki di kustomizer
       pilihan.topi = item;
       try {
         sessionStorage.setItem("avatar_saya", JSON.stringify(pilihan));
-      } catch (err) { /* abaikan */ }
+      } catch (err) { }
       muatUlangOpsi();
       gambarUlang();
       muatToko();
@@ -154,14 +138,12 @@
       }
     }
   }
-
   function muatUlangOpsi() {
     el("pilihTopi").innerHTML = "";
     el("pilihWarna").innerHTML = "";
     bangunOpsi();
     gambarUlang();
   }
-
   async function muatToko() {
     try {
       const res = await fetch("api/profil.php?aksi=toko");
@@ -180,7 +162,6 @@
       if (wadah) wadah.innerHTML = '<p class="progres__kosong">Toko belum bisa dimuat.</p>';
     }
   }
-
   async function muat() {
     try {
       const res = await fetch("api/profil.php?aksi=info");
@@ -200,15 +181,12 @@
         saldo = hasil.data.koin;
         gambarSaldo();
       }
-    } catch (e) { /* offline: pakai bawaan */ }
-    // tampilkan maskot + pilihan dulu (jangan nunggu toko yang lambat),
-    // supaya bagian atas profil tidak kosong kelamaan.
+    } catch (e) { }
     if (!milik[pilihan.topi]) pilihan.topi = "pesta";
     bangunOpsi();
     gambarUlang();
     await muatToko();
   }
-
   async function simpan(e) {
     e.preventDefault();
     const tombol = el("btnSimpanAvatar");
@@ -223,7 +201,7 @@
       if (!hasil.ok) throw new Error(hasil.pesan || "gagal");
       try {
         sessionStorage.setItem("avatar_saya", JSON.stringify(pilihan));
-      } catch (err) { /* abaikan */ }
+      } catch (err) { }
       if (window.Notifikasi) {
         Notifikasi.sukses(hasil.tersimpan ? "Maskot tersimpan!" : "Maskot dipakai di perangkat ini.");
       }
@@ -234,38 +212,27 @@
     }
     tombol.disabled = false;
   }
-
   document.addEventListener("DOMContentLoaded", function () {
     if (typeof AvatarSVG === "undefined") return;
     muat();
     document.getElementById("formAvatar").addEventListener("submit", simpan);
   });
 })();
-
-// ==========================================
-// GRAFIK PROGRES NILAI (SVG buatan sendiri)
-// ==========================================
-
 (function () {
-
   const WARNA_MAPEL = ["#FFD60A", "#1F9D55", "#4C7BD9", "#E4572E", "#9B5DE5", "#00B4D8"];
-
   function warnaMapel(nama) {
     let h = 0;
     for (let i = 0; i < nama.length; i++) h = (h * 31 + nama.charCodeAt(i)) >>> 0;
     return WARNA_MAPEL[h % WARNA_MAPEL.length];
   }
-
   function pendek(teks, maks) {
     teks = String(teks || "-");
     return teks.length > maks ? teks.slice(0, maks - 3) + "..." : teks;
   }
-
   function gambarProgres(riwayat) {
     const wadah = document.getElementById("progresNilai");
     if (!wadah) return;
     wadah.innerHTML = "";
-
     if (!riwayat.length) {
       const p = document.createElement("p");
       p.className = "progres__kosong";
@@ -273,20 +240,15 @@
       wadah.appendChild(p);
       return;
     }
-
     const H = 250;
-    // lebar menyesuaikan ruang yang tersedia (tidak melar/terpotong di HP)
-    // dan melebar bila titiknya banyak (boleh digeser horizontal).
     const wadahW = Math.max(260, (wadah.clientWidth || 640) - 28);
     const W = Math.max(wadahW, 170 + riwayat.length * 78);
     const kiri = 36, kanan = 14, atas = 22, bawah = 52;
     const lebar = W - kiri - kanan;
     const tinggi = H - atas - bawah;
-
     const xs = riwayat.map((_, i) =>
       riwayat.length === 1 ? kiri + lebar / 2 : kiri + (i * lebar) / (riwayat.length - 1));
     const ys = riwayat.map((r) => atas + ((100 - Math.max(0, Math.min(100, r.nilai))) / 100) * tinggi);
-
     const ns = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(ns, "svg");
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -295,7 +257,6 @@
     svg.setAttribute("role", "img");
     svg.setAttribute("aria-label",
       "Grafik progres nilai dari " + riwayat.length + " ulangan, terakhir " + riwayat[riwayat.length - 1].nilai);
-
     function garis(x1, y1, x2, y2) {
       const l = document.createElementNS(ns, "line");
       l.setAttribute("x1", x1); l.setAttribute("y1", y1);
@@ -303,7 +264,6 @@
       l.setAttribute("class", "progres-garis");
       svg.appendChild(l);
     }
-
     [0, 50, 100].forEach((v) => {
       const y = atas + ((100 - v) / 100) * tinggi;
       garis(kiri, y, W - kanan, y);
@@ -314,17 +274,13 @@
       t.textContent = v;
       svg.appendChild(t);
     });
-
     const poli = document.createElementNS(ns, "polyline");
     poli.setAttribute("points", xs.map((x, i) => `${x},${ys[i]}`).join(" "));
     poli.setAttribute("class", "progres-line");
     svg.appendChild(poli);
-
     const sembunyiLabel = riwayat.length > 8;
-
     riwayat.forEach((r, i) => {
       const warna = warnaMapel(r.mapel || "-");
-
       const c = document.createElementNS(ns, "circle");
       c.setAttribute("cx", xs[i]); c.setAttribute("cy", ys[i]);
       c.setAttribute("r", 6);
@@ -334,7 +290,6 @@
       judul.textContent = `${r.nama} (${r.mapel}) — nilai ${r.nilai}`;
       c.appendChild(judul);
       svg.appendChild(c);
-
       const skor = document.createElementNS(ns, "text");
       skor.setAttribute("x", xs[i] + (i === 0 ? 10 : 0));
       skor.setAttribute("y", ys[i] - 12);
@@ -342,7 +297,6 @@
       skor.setAttribute("class", "progres-skor");
       skor.textContent = r.nilai;
       svg.appendChild(skor);
-
       if (!sembunyiLabel || i % 2 === 0) {
         const lb = document.createElementNS(ns, "text");
         lb.setAttribute("x", xs[i]); lb.setAttribute("y", H - 26);
@@ -351,7 +305,6 @@
         lb.textContent = pendek(r.nama, 12);
         svg.appendChild(lb);
       }
-
       if (r.mapel) {
         const mp = document.createElementNS(ns, "text");
         mp.setAttribute("x", xs[i]); mp.setAttribute("y", H - 11);
@@ -362,9 +315,7 @@
         svg.appendChild(mp);
       }
     });
-
     wadah.appendChild(svg);
-
     const legendaMap = {};
     riwayat.forEach((r) => { if (r.mapel) legendaMap[r.mapel] = warnaMapel(r.mapel); });
     if (Object.keys(legendaMap).length) {
@@ -381,7 +332,6 @@
       wadah.appendChild(leg);
     }
   }
-
   document.addEventListener("DOMContentLoaded", async () => {
     const wadah = document.getElementById("progresNilai");
     if (!wadah) return;
@@ -398,5 +348,4 @@
       wadah.appendChild(p);
     }
   });
-
 })();

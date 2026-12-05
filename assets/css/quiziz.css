@@ -1,28 +1,12 @@
-/* ============================================================
-   quiziz.css — skin v5 "Ujianku"
-   Dimuat PALING AKHIR di semua halaman (setelah tema.css).
-   Arah rasa: Quizizz — kartu besar membulat, warna cerah,
-   tombol 3D empuk, jawaban berwarna, latar berlapis.
-   Kuning #FFD60A tetap jadi warna utama.
-   ============================================================ */
-
 html:root{
-  /* kontras teks di atas permukaan aksen (dioverride tiap tema):
-     --on-y      = teks di atas elemen ber-background var(--y)
-     --solid-bg  = warna permukaan untuk elemen "pekat" (tadinya var(--ink))
-     --on-solid  = teks di atas --solid-bg */
   --on-y:#161616;
   --solid-bg:#161616;
   --on-solid:var(--y);
-
-  /* kuning — warna utama */
   --y:#FFD60A;
   --y-deep:#E9B800;
   --y-dark:#C79A00;
   --y-soft:#FFF3C4;
   --y-tint:#FFFAE6;
-
-  /* pendukung */
   --violet:#7C3AED;
   --violet-deep:#5B21B6;
   --violet-soft:#EDE9FE;
@@ -37,8 +21,6 @@ html:root{
   --orange-soft:#FFEDD5;
   --sky:#0EA5E9;
   --sky-soft:#E0F2FE;
-
-  /* netral */
   --ink:#161616;
   --ink-2:#4B4B4B;
   --ink-3:#8A8A8A;
@@ -47,36 +29,27 @@ html:root{
   --bg-2:#FFF8E3;
   --line:#161616;
   --line-soft:rgba(22,22,22,.14);
-
   --r-sm:12px;
   --r:18px;
   --r-lg:26px;
   --r-xl:34px;
   --r-pill:999px;
-
   --bd:2px solid var(--ink);
   --bd-soft:2px solid var(--line-soft);
-
   --sh-btn:0 4px 0 var(--ink);
   --sh-btn-sm:0 3px 0 var(--ink);
   --sh-card:0 2px 0 rgba(22,22,22,.08), 0 22px 40px -28px rgba(22,22,22,.45);
   --sh-pop:0 30px 60px -30px rgba(22,22,22,.45), 0 4px 0 rgba(22,22,22,.10);
-
   --display:'Baloo 2','Bricolage Grotesque',system-ui,sans-serif;
   --ui:'Nunito','Inter',system-ui,sans-serif;
 }
-
-/* ---------- 1. dasar & latar berlapis ---------- */
 body{
   font-family:var(--ui);
   color:var(--ink);
   background-color:var(--bg) !important;
-  background-image:none !important; /* gradien pindah ke html::before (fixed, digambar sekali) */
+  background-image:none !important;
   -webkit-font-smoothing:antialiased;
 }
-/* gradien latar dipindah ke lapisan fixed beneran (pseudo html::before):
-   TANPA background-attachment:fixed — itu yang bikin scroll patah-patah
-   karena seluruh latar di-repaint tiap frame. Lapisan ini digambar sekali. */
 html::before{
   content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
   background-image:
@@ -85,7 +58,6 @@ html::before{
     radial-gradient(700px 560px at 50% 108%, #D6F5E3 0%, rgba(214,245,227,0) 62%),
     radial-gradient(520px 420px at -6% 82%, #FFE3D3 0%, rgba(255,227,211,0) 60%);
 }
-
 body::before{
   content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
   background-image:radial-gradient(rgba(22,22,22,.16) 1.1px, transparent 1.2px);
@@ -94,7 +66,6 @@ body::before{
   -webkit-mask-image:radial-gradient(120% 90% at 50% 0%, #000 0%, rgba(0,0,0,.25) 55%, transparent 90%);
   mask-image:radial-gradient(120% 90% at 50% 0%, #000 0%, rgba(0,0,0,.25) 55%, transparent 90%);
 }
-
 body h1,body h2,body h3,body h4,h1,h2,h3,h4{
   font-family:var(--display);
   font-weight:800;
@@ -103,14 +74,11 @@ body h1,body h2,body h3,body h4,h1,h2,h3,h4{
   color:var(--ink);
 }
 p,li,label,span{ text-wrap:pretty }
-
-/* lapisan dekorasi bawaan halaman login — dibuat lembut */
 body .bg-dots,body .bg-spot{
   opacity:.16 !important;
   background-image:radial-gradient(circle, rgba(22,22,22,.55) 1.2px, transparent 1.3px) !important;
 }
 body .grain{ display:none !important }
-
 .eyebrow{
   display:inline-flex !important; align-items:center; gap:7px;
   background:var(--y) !important; color:var(--on-y) !important;
@@ -122,18 +90,13 @@ body .grain{ display:none !important }
   box-shadow:2px 2px 0 var(--ink-shade,var(--ink)) !important;
   margin:0 0 14px !important;
 }
-
-/* ---------- 2. topbar ---------- */
 body .topbar,body .gtop{
   background:rgba(255,255,255,.92) !important;
-  /* backdrop-filter blur di topbar fixed = blur dihitung ulang tiap frame
-     scroll (berat). Latar .92 hampir opaque, blur-nya tak terlihat — dibuang. */
   border-block-end:2px solid var(--ink-line,var(--ink)) !important;
   min-height:68px !important;
   box-shadow:0 8px 24px -20px rgba(22,22,22,.6) !important;
 }
 body .topbar__in,body .gtop__in{ padding-block:10px !important }
-
 body .brand__mark,body .gtop__mark,body .uheader__mark{
   background:linear-gradient(150deg,#FFE45C,var(--y) 55%,#F0BE00) !important;
   color:var(--ink) !important;
@@ -150,7 +113,6 @@ body .brand__name,body .gtop__name,body .uheader__nama{
   font-size:1.22rem !important; letter-spacing:-.03em !important; color:var(--ink) !important;
 }
 body .brand__tag{ color:var(--ink-3) !important; font-weight:700 !important }
-
 body .nav,body .gtop__nav{ gap:6px !important }
 body .nav a,body .gtop__nav a{
   color:var(--ink-2) !important; font-weight:800 !important; font-size:.9rem !important;
@@ -175,8 +137,6 @@ body .nav a.nav--keluar:hover,body .gtop__out:hover{
   background:var(--rose) !important; color:#fff !important;
   transform:translateY(1px) !important; box-shadow:0 2px 0 var(--ink-shade,var(--ink)) !important;
 }
-
-/* ---------- 3. tombol ---------- */
 body :is(.btn,.cta,.save-btn,.ruang-btn,.tombol,.primary-btn,.btn-primary,.toko-beli,.koreksi-simpan,.salin-tombol-kecil,.urutkan-tombol){
   border:2px solid var(--ink-line,var(--ink)) !important;
   border-radius:14px !important;
@@ -200,8 +160,6 @@ body :is(.btn,.cta,.save-btn,.ruang-btn,.btn-back,.primary-btn,.btn-primary,.jad
   transform:translateY(3px) !important; box-shadow:0 1px 0 var(--ink-shade,var(--ink)) !important;
 }
 body :is(.btn,.cta,.save-btn):disabled{ opacity:.5 !important; box-shadow:0 3px 0 var(--ink-shade,var(--ink)) !important; transform:none !important; cursor:not-allowed }
-
-/* sekunder — putih, tetap tebal */
 body :is(.btn--garis,.btn--ghost,.btn-secondary,.mini-btn,.delete-btn,.toko-milik,.foto-hapus,.jenis-btn,.btn--latihan,.btn-back,.jadwal-btn,.cancel-btn){
   background:var(--paper) !important; color:var(--ink) !important;
   border:2px solid var(--ink-line,var(--ink)) !important; box-shadow:0 3px 0 var(--ink-shade,var(--ink)) !important;
@@ -224,8 +182,6 @@ body :is(.ruang-btn--bahaya){ background:linear-gradient(180deg,#F4686C,var(--ro
 body :is(.ruang-btn--jalan){ background:linear-gradient(180deg,#25BD6B,var(--green)) !important; color:#fff !important; box-shadow:0 4px 0 var(--green-deep) !important }
 body :is(.ruang-btn--utama,.btn--kuning,.btn--utama){ background:linear-gradient(180deg,#FFDF45,var(--y) 60%,#F5C800) !important; color:var(--ink) !important }
 body .btn--profil{ background:var(--violet) !important; color:#fff !important; box-shadow:0 4px 0 var(--violet-deep) !important }
-
-/* tombol keluar (logout) — dipakai halaman siswa, sejajar dengan tombol guru */
 body .btn--keluar{
   background:var(--paper) !important;
   color:var(--rose) !important;
@@ -244,8 +200,6 @@ body .btn--keluar:hover:not(:disabled){
 }
 body .btn--keluar svg{ width:15px !important; height:15px !important; flex:none !important }
 body .btn--kode{ background:linear-gradient(180deg,#FFDF45,var(--y) 60%,#F5C800) !important }
-
-/* ---------- 4. form ---------- */
 body :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select){
   border:2px solid var(--ink-line,var(--ink)) !important;
   border-radius:14px !important;
@@ -269,8 +223,6 @@ body .form-group input[type="file"]::file-selector-button{
   border:2px solid var(--ink-line,var(--ink)) !important; border-radius:var(--r-pill) !important;
   padding:8px 16px !important; font-family:var(--display) !important; font-weight:800 !important;
 }
-
-/* ---------- 5. kartu umum ---------- */
 body :is(.kartu,.panel,.feature-card,.jadwal-form-card,.form-card,.question-box,.card,.info-card,.stat-card,.soal-item,.list-item,.ulangan-form-card,.soal-card,.kartu-kode,.ruang-kartu,.tunggu-kartu,.analitik-kartu,.summary-card,.koreksi-kartu,.toko-baris,.item,.paper,.panel-salin,.panel-impor,.ujian-info,.salin-item,.papan__baris,.banner-latihan,.profil-inti,.stat){
   background:var(--paper) !important;
   border:2px solid var(--ink-line,var(--ink)) !important;
@@ -281,7 +233,6 @@ body :is(.feature-card,.soal-card):hover{
   transform:translateY(-4px) !important;
   box-shadow:0 3px 0 rgba(22,22,22,.08), 0 28px 46px -26px rgba(22,22,22,.5) !important;
 }
-/* blok judul di dalam kartu form */
 body .form-card-top{
   display:flex !important; align-items:center !important; gap:16px !important;
   background:linear-gradient(120deg,var(--y-soft),#FFFBE0) !important;
@@ -293,8 +244,6 @@ body .form-card-top{
 }
 body .form-card-top span{ color:var(--ink-2) !important; font-weight:800 !important; font-size:.8rem !important; letter-spacing:.06em !important; text-transform:uppercase !important }
 body .form-card-top h2{ margin:2px 0 0 !important; font-size:1.4rem !important }
-
-/* blok pengaturan waktu / status di kartu jadwal */
 body .time-section,body .status-section{
   background:#FFFDF7 !important;
   border:2px solid var(--ink-line,var(--ink)) !important;
@@ -311,8 +260,6 @@ body .time-section p,body .status-section p{ color:var(--ink-2) !important; font
 body .duration-input,body .info-item,body .kkm-blok,body .kode-ruang-blok{
   border:2px solid var(--ink-line,var(--ink)) !important; border-radius:16px !important; background:var(--paper) !important;
 }
-
-/* ---------- 6. ikon / lencana bundar ---------- */
 body :is(.karakter,.maskot,.ilustrasi,.avatar,.hero-blob,.brand__mark,.feature-icon,.soal-number,.ruang-kode,.chip-koin,.bagian__jumlah,.question-badge){
   background:linear-gradient(150deg,#FFE45C,var(--y) 58%,#F0BE00) !important;
   color:var(--ink) !important;
@@ -324,7 +271,6 @@ body .feature-card:hover .feature-icon{ transform:rotate(-8deg) scale(1.06) !imp
 body .feature-icon svg{ width:26px !important; height:26px !important }
 body .soal-number{ width:38px !important; height:38px !important; border-radius:12px !important; font-family:var(--display) !important; font-weight:800 !important }
 body .question-badge{ width:56px !important; height:56px !important; border-radius:18px !important; display:grid !important; place-items:center !important; font-family:var(--display) !important; font-weight:800 !important; font-size:1.5rem !important }
-
 body .ruang-kosong,body .kosong,body .catatan,body .papan__kosong,body .salin-kosong,body .pantau-kosong,body .ragu-kosong{
   background:linear-gradient(180deg,#FFFDF4,var(--y-tint)) !important;
   border:2px dashed rgba(22,22,22,.45) !important;
@@ -333,8 +279,6 @@ body .ruang-kosong,body .kosong,body .catatan,body .papan__kosong,body .salin-ko
   font-weight:700 !important;
 }
 body .foto-soal{ border:2px solid var(--ink-line,var(--ink)) !important; border-radius:16px !important; background:var(--paper) !important; max-width:100% }
-
-/* ---------- 7. statistik dasbor ---------- */
 body .dashboard-stats{ display:grid !important; gap:20px !important }
 body .dashboard-stats > .stat-card{
   border:2px solid var(--ink-line,var(--ink)) !important;
@@ -387,12 +331,9 @@ body .stat-detail{
 }
 body .stat-detail span{ opacity:.72 !important }
 body .stat-detail strong{ font-family:var(--display) !important; font-weight:800 !important; font-size:1rem !important }
-/* kartu statistik sekarang berlatar terang -> teks rincian wajib gelap */
 body .dashboard-stats > .stat-card .stat-detail,
 body .dashboard-stats > .stat-card .stat-detail strong{ color:var(--ink) !important }
 body .dashboard-stats > .stat-card .stat-line{ background:rgba(22,22,22,.18) !important }
-
-/* ---------- 8. fitur ---------- */
 body .features,body #akun{ margin-top:52px }
 body .section-title h2{ font-size:clamp(1.6rem,2.4vw,2.2rem) !important; margin:0 0 4px !important }
 body .section-title p{ color:var(--ink-2) !important; font-weight:700 !important; margin:0 0 20px !important }
@@ -423,8 +364,6 @@ body .feature-card a{
   border-bottom:2px solid var(--y-deep); padding-bottom:2px !important;
 }
 body .feature-card a:hover{ border-bottom-color:var(--ink-line,var(--ink)) !important }
-
-/* ---------- 9. lencana / chip ---------- */
 body :is(.chip,.badge,.pildot,.chip-status,.chip-kelas,.chip-game,.chip-status--siap,.chip-status--selesai){
   border-radius:var(--r-pill) !important; font-weight:900 !important; font-size:.76rem !important;
   border:2px solid var(--ink-line,var(--ink)) !important; padding:4px 12px !important;
@@ -436,10 +375,6 @@ body .chip-status--siap{ background:var(--y) !important; color:var(--on-y) !impo
 body .chip-status--selesai{ background:var(--green) !important; color:#fff !important }
 body .chip-kelas{ background:var(--violet) !important; color:#fff !important }
 body .chip-game{ background:var(--orange) !important; color:#fff !important }
-
-/* ---------- 10. landing ---------- */
-/* .shell WAJIB selebar layar: topbar & footer nempel penuh kiri-kanan.
-   yang dibatasi cukup .wrap (isi konten) saja. */
 body .shell{
   max-width:none !important; width:100% !important;
   margin:0 !important; padding:0 !important;
@@ -451,7 +386,6 @@ body .shell > .wrap,body .shell .wrap{
 }
 body .shell > .topbar{ width:100% !important; margin:0 !important }
 body .shell > .foot{ width:100% !important; margin-inline:0 !important }
-
 body .hero{ padding-block:clamp(34px,5vw,60px) 16px !important }
 body .hero > .wrap{
   position:relative; overflow:hidden;
@@ -493,7 +427,6 @@ body .facts li{
   box-shadow:0 2px 0 var(--ink-shade,var(--ink)) !important;
 }
 body .facts svg{ color:var(--green) !important }
-
 body .section{ padding-block:14px !important }
 body .section > .wrap{
   background:var(--paper) !important;
@@ -504,7 +437,6 @@ body .section > .wrap{
 }
 body .head h2{ font-size:clamp(1.6rem,2.4vw,2.3rem) !important }
 body .head p{ color:var(--ink-2) !important; font-size:.98rem !important }
-
 body .demo{ gap:22px !important }
 body .paper{ background:linear-gradient(180deg,#FFFDF6,#FFF8E0) !important; box-shadow:0 2px 0 rgba(22,22,22,.1) !important }
 body .paper__head{ border-block-end:2px dashed rgba(22,22,22,.25) !important }
@@ -534,7 +466,6 @@ body .opt__key{
 }
 body .opt:has(input:checked){ background:var(--y) !important; color:var(--on-y) !important; box-shadow:0 3px 0 var(--ink-shade,var(--ink)) !important; transform:translateY(-1px) !important }
 body .opt:has(input:checked) .opt__key{ background:var(--solid-bg) !important; color:var(--on-solid) !important }
-
 body .result{
   background:linear-gradient(160deg,#2A2140,#191325 70%) !important;
   border:2px solid var(--ink-line,var(--ink)) !important; border-radius:var(--r-lg) !important;
@@ -542,7 +473,6 @@ body .result{
 }
 body .result__score{ color:var(--y) !important; font-family:var(--display) !important }
 body .result__label{ color:rgba(245,241,255,.7) !important }
-
 body .roles{ gap:22px !important }
 body .roles > .role{
   background:linear-gradient(180deg,#FFFFFF,#FBF8FF) !important;
@@ -558,7 +488,6 @@ body .roles > .role li::before{
   background:var(--y) !important; border:2px solid var(--ink-line,var(--ink)) !important;
   border-radius:50% !important; width:10px !important; height:10px !important;
 }
-
 body .flow{ gap:22px !important }
 body .flow__item{
   background:var(--paper) !important; border:2px solid var(--ink-line,var(--ink)) !important;
@@ -576,7 +505,6 @@ body .flow__no{
 }
 body .flow__item h3{ font-size:1.18rem !important; margin:0 0 6px !important }
 body .flow__item p{ color:var(--ink-2) !important; font-weight:600 !important }
-
 body .end{
   background:linear-gradient(120deg,var(--y-soft),#FFFDF3) !important;
   border:2px solid var(--ink-line,var(--ink)) !important; border-radius:var(--r-xl) !important;
@@ -586,8 +514,6 @@ body .end{
 body .foot{ background:var(--ink) !important; color:#F5F1FF !important; border-block-start:2px solid var(--ink-line,var(--ink)) !important }
 body .foot .brand__mark{ background:var(--y) !important; color:var(--on-y) !important }
 body .foot__links a{ font-weight:800 !important }
-
-/* ---------- 11. login ---------- */
 body.hal-login{ background-color:var(--bg) !important }
 body.hal-login .stage{
   max-inline-size:min(100%,1080px) !important;
@@ -636,8 +562,6 @@ body.hal-login .ticker{ background:var(--solid-bg) !important; color:var(--on-so
   body.hal-login .stage{ grid-template-columns:1fr !important; padding:40px 16px 88px !important; justify-items:center !important }
   body.hal-login .title{ font-size:clamp(2.2rem,9vw,3rem) !important }
 }
-
-/* ---------- 12. dasbor siswa ---------- */
 body .stage--lebar{ max-inline-size:min(100%,980px) !important; padding-top:34px !important }
 body .panel--datar{
   border:2px solid var(--ink-line,var(--ink)) !important; border-radius:var(--r-xl) !important;
@@ -679,11 +603,8 @@ body .papan__baris{ border:2px solid var(--ink-line,var(--ink)) !important; bord
 body .papan__baris--saya{ background:var(--y-soft) !important }
 body .papan__baris:nth-child(1) .papan__peringkat,
 body .papan__baris:nth-child(1) .papan__no{ background:var(--y) !important; color:var(--on-y) !important }
-
-/* ---------- 13. halaman ujian ---------- */
 body header:has(.uheader__brand){
   background:rgba(255,255,255,.94) !important;
-  /* backdrop-filter dibuang: sama seperti topbar, bikin scroll berat */
   border-block-end:2px solid var(--ink) !important;
   box-shadow:0 8px 22px -20px rgba(22,22,22,.7) !important;
   padding:10px clamp(16px,4vw,40px) !important;
@@ -712,7 +633,6 @@ body .info{
 body .info::before{ content:""; position:absolute; inset:0 auto 0 0; width:8px; background:var(--y) }
 body .info h1{ font-size:1.6rem !important; margin:0 0 6px !important }
 body .info p{ color:var(--ink-2) !important; font-weight:700 !important; font-size:.9rem !important }
-
 body .question-box{
   background:var(--paper) !important;
   border:2px solid var(--ink-line,var(--ink)) !important;
@@ -730,8 +650,6 @@ body .nomor{
 }
 body .pertanyaan{ font-size:clamp(1.1rem,2vw,1.35rem) !important; font-weight:800 !important; line-height:1.45 !important; margin:0 0 22px !important }
 body .petunjuk-ganda,.matching-hint,.isian-label{ color:var(--ink-2) !important; font-weight:800 !important; font-size:.84rem !important }
-
-/* jawaban berwarna ala quiz */
 body .pilihan{ display:grid !important; gap:13px !important }
 body .pilihan > label.jawaban{
   --tile:var(--blue);
@@ -781,14 +699,12 @@ body .pilihan > label.jawaban.selected::after{
   content:"✓"; background:#fff; border-color:#fff;
 }
 body .pilihan > label.jawaban input{ display:none !important }
-
 body .isian-input,body .matching-select{
   border:2px solid var(--ink-line,var(--ink)) !important; border-radius:14px !important;
   background:var(--paper) !important; font-family:var(--ui) !important; font-weight:700 !important;
 }
 body .isian-input:focus{ box-shadow:0 0 0 4px rgba(255,214,10,.55) !important }
 body .matching-baris{ border-radius:14px !important }
-
 body .navigasi{
   border:2px solid var(--ink-line,var(--ink)) !important; border-radius:var(--r-lg) !important;
   background:linear-gradient(180deg,#FFFDF5,#FFF8E2) !important;
@@ -811,7 +727,6 @@ body .navigasi button.ragu{ background:var(--orange-soft) !important; border-col
 body .navigasi button.ragu.aktif{ background:var(--orange) !important; color:#fff !important }
 body .navigasi #btnSelanjutnya{ background:linear-gradient(180deg,#FFDF45,var(--y) 60%,#F5C800) !important }
 body .navigasi button.selesai{ background:linear-gradient(180deg,#25BD6B,var(--green)) !important; color:#fff !important; box-shadow:0 3px 0 var(--green-deep) !important }
-
 body .nomor-soal{
   display:flex !important; flex-wrap:wrap !important; gap:8px !important;
   border:2px solid var(--ink-line,var(--ink)) !important; border-radius:var(--r-lg) !important;
@@ -849,8 +764,6 @@ body .banner-latihan{
   border:2px solid var(--violet) !important; color:var(--violet-deep) !important;
   border-radius:var(--r) !important; font-weight:800 !important;
 }
-
-/* ---------- 13b. mode game (game.css) disamakan ---------- */
 body .gm-kartu,body .gm-mulai-kartu,body .gm-rangkum,body .gm-podium,body .gm-board{
   border:2px solid var(--ink-line,var(--ink)) !important;
   border-radius:var(--r-lg) !important;
@@ -866,8 +779,6 @@ body .gm-mulai-btn:hover,body .gm-rangkum-btn:hover{ transform:translateY(-2px) 
 body .gm-pill,body .gm-suara{ border:2px solid var(--ink-line,var(--ink)) !important; font-weight:800 !important }
 body .gm-waktu-track{ border:2px solid var(--ink-line,var(--ink)) !important; height:14px !important }
 body .gm-umpan-btn{ border-radius:16px !important; font-weight:800 !important }
-
-/* ---------- 14. hasil & analitik ---------- */
 body .hasil-summary{ display:grid !important; gap:16px !important }
 body .hasil-summary > .summary-card{
   border:2px solid var(--ink-line,var(--ink)) !important; border-radius:var(--r-lg) !important;
@@ -898,8 +809,6 @@ body .summary-card h3{ font-family:var(--ui) !important; font-weight:900 !import
 body .hasil-table-wrapper{
   border:2px solid var(--ink-line,var(--ink)) !important; border-radius:var(--r-lg) !important;
   overflow:auto !important; box-shadow:var(--sh-card) !important; background:var(--paper) !important;
-  /* border 2px tiap sisi ikut terhitung, tanpa ini wadah 4px lebih lebar
-     dari kartu induknya (melewati batas kotak). */
   box-sizing:border-box !important;
   max-width:100% !important;
 }
@@ -915,8 +824,6 @@ body .hasil-info-item{ border:2px solid var(--ink-line,var(--ink)) !important; b
 body .pantau-badge{ border:2px solid var(--ink-line,var(--ink)) !important; border-radius:var(--r-pill) !important; font-weight:900 !important }
 body .sebaran-plot{ border:2px solid var(--ink-line,var(--ink)) !important; border-radius:var(--r) !important; background:var(--paper) !important }
 body .koreksi-kartu{ border:2px solid var(--ink-line,var(--ink)) !important; border-radius:var(--r-lg) !important; box-shadow:0 2px 0 rgba(22,22,22,.1) !important }
-
-/* ---------- 15. halaman guru (buat / jadwal / kelola / soal) ---------- */
 body :is(.buat-ulangan,.jadwal-ulangan,.susun-soal,.form-soal,.hasil-ulangan,.ruang-page){
   max-width:1160px !important; margin-inline:auto !important;
   padding-inline:clamp(16px,3vw,32px) !important;
@@ -926,8 +833,6 @@ body .ulangan-header h1,body .soal-header h1,body .jadwal-header h1{
   line-height:.98 !important; letter-spacing:-.035em !important;
 }
 body .ulangan-header p,body .jadwal-header p,body .soal-header p{ color:var(--ink-2) !important; font-weight:700 !important }
-
-/* tiga kotak info ulangan */
 body .ujian-info{ display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:14px !important }
 body .ujian-info > div{
   border:2px solid var(--ink-line,var(--ink)) !important; border-radius:var(--r-lg) !important;
@@ -941,7 +846,6 @@ body .ujian-info > div:nth-child(3){ background:linear-gradient(150deg,#F0FCF4,v
 body .ujian-info > div:hover{ transform:translateY(-3px) !important; box-shadow:0 4px 0 rgba(22,22,22,.12), 0 20px 30px -24px rgba(22,22,22,.5) !important }
 body .ujian-info span{ color:var(--ink-2) !important; font-weight:800 !important; font-size:.72rem !important; letter-spacing:.1em !important; text-transform:uppercase !important }
 body .ujian-info h2{ font-size:1.35rem !important; margin:6px 0 0 !important }
-
 body .ulangan-form-card,body .jadwal-form-card,body .form-card{ overflow:hidden !important; padding:clamp(18px,2.4vw,30px) !important }
 body .form-footer{
   border-block-start:2px dashed rgba(22,22,22,.22) !important;
@@ -963,13 +867,11 @@ body .soal-actions{ display:flex !important; flex-wrap:wrap !important; gap:9px 
 body .soal-toolbar,body .hasil-toolbar{ display:flex !important; flex-wrap:wrap !important; gap:12px !important; align-items:center !important }
 body .panel-salin,body .panel-impor{ border:2px solid var(--ink-line,var(--ink)) !important; border-radius:var(--r-lg) !important; box-shadow:var(--sh-card) !important }
 body .salin-baris,body .panel-impor-baris{ border-block-start:1px solid rgba(22,22,22,.1) !important }
-
-/* ---------- 16. ruang (kode & papan) ---------- */body .ruang-page{ background:transparent !important }
+body .ruang-page{ background:transparent !important }
 body .ruang-kartu{
   border:2px solid var(--ink-line,var(--ink)) !important; border-radius:var(--r-xl) !important;
   box-shadow:var(--sh-card) !important; background:var(--paper) !important;
 }
-/* badge status inline-flex menempel ke kotak di bawahnya -> jadikan blok */
 body .ruang-status{
   display:flex !important; width:max-content; max-width:100%;
   margin-block-end:14px;
@@ -994,8 +896,6 @@ body .ruang-kosong{ text-align:center !important; padding:30px 22px !important }
 body .ruang-kosong__ilusi{ width:150px !important; height:auto !important; max-width:70% !important; display:block !important; margin:0 auto 12px !important }
 body .ruang-kosong__judul{ font-family:var(--display) !important; font-weight:800 !important; font-size:1.1rem !important; color:var(--ink) !important; margin:0 0 6px !important; text-align:center !important }
 body .ruang-kosong__teks{ color:var(--ink-2) !important; font-size:.9rem !important; font-weight:600 !important; margin:0 auto !important; max-width:46ch !important; text-align:center !important }
-
-/* ---------- 16b. layar tunggu siswa (ruang_siswa) ---------- */
 body .tunggu-wadah{
   background:transparent !important;
   padding:32px 18px !important;
@@ -1036,8 +936,6 @@ body .tunggu-kembali{
   font-family:var(--display) !important; font-weight:800 !important; font-size:.95rem !important;
   padding:12px 20px !important;
 }
-
-/* ---------- 16c. halaman 404 ---------- */
 body .hilang{
   max-width:600px !important;
   margin:0 auto !important;
@@ -1058,8 +956,7 @@ body .hilang__btn{
   box-shadow:0 4px 0 var(--ink-shade,var(--ink)) !important;
 }
 body .hilang__btn--utama{ background:linear-gradient(180deg,#FFDF45,var(--y) 60%,#F5C800) !important }
-
-/* ---------- 16d. kepala panel (login / pilih ulangan) ---------- */body .panel__head{
+body .panel__head{
   display:flex !important; align-items:center !important; justify-content:space-between !important;
   gap:12px !important;
   border-block-end:2px dashed rgba(22,22,22,.18) !important;
@@ -1077,9 +974,6 @@ body .panel__no a{
   border-radius:var(--r-pill) !important; padding:4px 12px !important;
   display:inline-block !important;
 }
-
-/* meter kekuatan password (dibuat oleh password.js) — hanya trek & label,
-   warna isi tetap dari JS (merah/kuning/hijau sesuai kekuatan) */
 body .pm-wadah{ margin:8px 0 14px !important }
 body .pm-garis{
   height:12px !important;
@@ -1090,8 +984,6 @@ body .pm-garis{
 }
 body .pm-isi{ border-radius:0 !important }
 body .pm-label{ color:var(--ink-2) !important; font-weight:800 !important; font-size:.78rem !important }
-
-/* ---------- 17. notifikasi & modal ---------- */
 body .nt-kartu{ border:2px solid var(--ink-line,var(--ink)) !important; border-radius:var(--r) !important; box-shadow:var(--sh-card) !important }
 body .nt-ikon{ border-radius:12px !important }
 body .nt-modal{ border:2px solid var(--ink-line,var(--ink)) !important; border-radius:var(--r-xl) !important; box-shadow:var(--sh-pop) !important }
@@ -1099,8 +991,6 @@ body .nt-modal-judul{ font-family:var(--display) !important; font-weight:800 !im
 body .nt-modal-btn{ border:2px solid var(--ink-line,var(--ink)) !important; border-radius:var(--r-pill) !important; font-family:var(--display) !important; font-weight:800 !important; box-shadow:0 3px 0 var(--ink-shade,var(--ink)) !important }
 body .nt-modal-btn--ya{ background:linear-gradient(180deg,#FFDF45,var(--y) 60%,#F5C800) !important }
 body .nt-modal-lapis{ background:rgba(22,18,34,.55) !important; backdrop-filter:blur(6px) !important }
-
-/* ---------- 18. profil ---------- */
 body .profil-inti{ border:2px solid var(--ink-line,var(--ink)) !important; border-radius:var(--r-xl) !important; box-shadow:var(--sh-card) !important }
 body .statistik{ display:grid !important; gap:12px !important }
 body .stat{
@@ -1115,9 +1005,6 @@ body .progres__isi{ background:#FFFDF6 !important; border:2px solid var(--ink-li
 body .keamanan{ border:2px solid var(--ink-line,var(--ink)) !important; border-radius:var(--r-lg) !important; background:var(--paper) !important; box-shadow:var(--sh-card) !important; padding:22px !important }
 body .toko{ border:2px solid var(--ink-line,var(--ink)) !important; border-radius:var(--r-lg) !important; background:var(--paper) !important; box-shadow:var(--sh-card) !important; padding:22px !important }
 body .toko-baris{ border:2px solid var(--ink-line,var(--ink)) !important; border-radius:var(--r) !important; box-shadow:0 2px 0 rgba(22,22,22,.08) !important }
-
-/* ---------- 19. animasi halus ---------- */
-/* scroll lembut saat pindah jangkar/nav internal */
 html{ scroll-behavior:smooth }
 @keyframes qz-pop{0%{transform:scale(.96) translateY(10px);opacity:0}100%{transform:none;opacity:1}}
 body .feature-card,body .stat-card,body .soal-card,body .daftar > .kartu{animation:qz-pop .4s cubic-bezier(.34,1.3,.64,1) both}
@@ -1125,27 +1012,20 @@ body .feature-card:nth-child(2),body .daftar > .kartu:nth-child(2){animation-del
 body .feature-card:nth-child(3),body .daftar > .kartu:nth-child(3){animation-delay:.1s}
 body .stat-card:nth-child(2){animation-delay:.05s}
 body .stat-card:nth-child(3){animation-delay:.1s}
-
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important; transition:none !important}
   body :is(.btn,.cta,.save-btn):hover{transform:none !important}
 }
-
-/* ---------- 19b. mode hemat (watchdog FPS di tema.js) ----------
-   Perangkat tidak kuat → semua animasi dekoratif dimatikan,
-   hanya animasi fungsional (pop sekali jalan) yang tersisa. */
-html.mode-hemat body::after,               /* titik drift */
-html.mode-hemat .dashboard-header::after,  /* emoji 📌 melayang */
-html.mode-hemat .kartu-kode::after,        /* emoji 🔑 melayang */
-html.mode-hemat .qz-sticker{               /* stiker hero */
+html.mode-hemat body::after,
+html.mode-hemat .dashboard-header::after,
+html.mode-hemat .kartu-kode::after,
+html.mode-hemat .qz-sticker{
   animation:none !important;
 }
 html.mode-hemat .qz-marquee__track{ animation:none !important }
 html.mode-hemat .confetti-layer{ display:none !important }
 html.mode-hemat .qz-hero-art{ display:none !important }
 html.mode-hemat body :is(.btn,.cta,.save-btn):hover{ transform:none !important }
-
-/* ---------- 20. layar kecil ---------- */
 @media (max-width:900px){
   body .dashboard-stats{ grid-template-columns:1fr 1fr !important }
   body .dashboard-stats > .stat-card:first-child{ grid-column:1/-1 !important; min-height:0 !important }
@@ -1169,15 +1049,7 @@ html.mode-hemat body :is(.btn,.cta,.save-btn):hover{ transform:none !important }
   body .nav a,body .gtop__nav a{ padding:7px 10px !important; font-size:.84rem !important }
   body .stage--lebar{ padding-top:20px !important }
 }
-
-/* ============================================================
-   21. PERBAIKAN LAYAR HP (360–640px)
-   Tujuan: tidak ada elemen yang bertabrakan / terpotong.
-   Diletakkan paling akhir supaya menang atas override tema.
-   ============================================================ */
 @media (max-width:600px){
-
-  /* --- 21.1 login: judul tidak tertutup header fixed --- */
   body.hal-login .stage{
     padding:96px 18px 92px !important;
     justify-items:stretch !important;
@@ -1191,7 +1063,6 @@ html.mode-hemat body :is(.btn,.cta,.save-btn):hover{ transform:none !important }
     letter-spacing:-.035em !important;
     overflow:visible !important;
   }
-  /* .ln memakai overflow:hidden + line-height rapat -> huruf terpotong */
   body.hal-login .title .ln{
     overflow:visible !important;
     padding-block:0 !important;
@@ -1214,8 +1085,6 @@ html.mode-hemat body :is(.btn,.cta,.save-btn):hover{ transform:none !important }
   }
   body.hal-login .panel__head{ margin-bottom:16px !important }
   body.hal-login .footer{ margin-top:20px !important; padding-top:16px !important }
-
-  /* --- 21.2 target sentuh minimal 44px --- */
   body.hal-login .switch{
     display:inline-flex !important; align-items:center !important;
     min-height:44px !important; padding-inline:4px !important;
@@ -1227,12 +1096,7 @@ html.mode-hemat body :is(.btn,.cta,.save-btn):hover{ transform:none !important }
     display:inline-flex !important; align-items:center !important;
     min-height:0 !important; padding-block:12px !important;
   }
-
-  /* --- 21.3 tombol Kembali melayang menutupi judul --- */
-  /* halaman jadwal & kelola soal sudah punya tombol Kembali sendiri */
   body .btn-back-universal{ display:none !important }
-
-  /* --- 21.4 cegah halaman melebar (profil, dll) --- */
   body .stage,body .panel,body .profil-inti,body .kepala,
   body .dashboard-stats,body .ujian-info,body .soal-toolbar,
   body .toko-baris,body .hasil-filter,body .statistik{ min-width:0 !important }
@@ -1241,27 +1105,17 @@ html.mode-hemat body :is(.btn,.cta,.save-btn):hover{ transform:none !important }
   body .toko-baris{ flex-wrap:wrap !important; row-gap:10px !important }
   body .toko-nama{ flex:1 1 100% !important }
   body .toko-beli{ flex:1 1 0 !important; min-width:0 !important }
-
-  /* --- 21.5 kartu ringkas soal: 3 kolom terlalu sempit --- */
   body .ujian-info{ grid-template-columns:1fr !important; gap:10px !important }
   body .ujian-info > div{ padding:14px 16px !important }
   body .ujian-info span{ font-size:.66rem !important }
   body .ujian-info h2{ font-size:1.15rem !important }
-
-  /* --- 21.6 statistik profil tetap 3 kolom tapi ringkas --- */
   body .statistik{ grid-template-columns:repeat(3,minmax(0,1fr)) !important }
   body .stat{ padding:10px 6px !important }
   body .stat span{ font-size:.58rem !important; letter-spacing:.02em !important }
   body .stat strong{ font-size:1.25rem !important }
-
-  /* --- 21.7 tabel hasil bisa digeser, tidak terpotong --- */
   body .hasil-table-wrapper{ overflow-x:auto !important; -webkit-overflow-scrolling:touch }
   body .hasil-table{ min-width:620px !important }
-
-  /* --- 21.8 kartu daftar: tombol jangan meluber --- */
   body .kartu-aksi,body .aksi{ flex-wrap:wrap !important }
-
-  /* --- 21.9 baris status (kode ruang & switch) --- */
   body .status-section{
     flex-wrap:wrap !important; gap:10px !important; align-items:flex-start !important;
   }
@@ -1275,8 +1129,6 @@ html.mode-hemat body :is(.btn,.cta,.save-btn):hover{ transform:none !important }
   }
   body .kode-ruang-blok .mini-btn{ flex:0 0 auto !important }
 }
-
-/* --- 21.10 layar sangat kecil (≤380px) --- */
 @media (max-width:380px){
   body .brand__name,body .gtop__name{ font-size:.98rem !important }
   body .brand__tag{ display:none !important }
@@ -1288,15 +1140,6 @@ html.mode-hemat body :is(.btn,.cta,.save-btn):hover{ transform:none !important }
   body.hal-login .title{ font-size:clamp(2.2rem,12vw,3rem) !important }
   body .stat span{ font-size:.54rem !important }
 }
-
-/* ============================================================
-   V6 — lapisan "RAMAI"
-   Bentuk melayang, animasi masuk, stabilo judul, stiker,
-   marquee, konfeti. Semua tambahan HTML opsional & aman.
-   ============================================================ */
-
-/* --- 22. bentuk-bentuk melayang di latar (drift pelan) --- */
-/* drift pakai TRANSFORM (GPU) — bukan background-position (repaint tiap frame) */
 @keyframes qz-drift{
   0%,100%{ transform:translate3d(0,0,0) }
   25%    { transform:translate3d(-28px, 18px, 0) }
@@ -1318,8 +1161,6 @@ body::after{
   animation:qz-drift 26s ease-in-out infinite;
   will-change:transform;
 }
-
-/* --- 23. stabilo kuning di bawah judul --- */
 body :is(.dashboard-header h1,.hasil-header h1,.bagian__judul,.ulangan-header h1,
 .soal-header h1,.jadwal-header h1,.panel h2,.title){
   width:fit-content; max-width:100%;
@@ -1330,8 +1171,6 @@ body :is(.dashboard-header h1,.hasil-header h1,.bagian__judul,.ulangan-header h1
   background-position:0 88%;
   border-radius:4px;
 }
-
-/* --- 24. kartu muncul dengan pop (jeda bertingkat) --- */
 @keyframes qz-pop{
   from{ opacity:0; transform:translateY(18px) scale(.96) }
   to{ opacity:1; transform:none }
@@ -1344,8 +1183,6 @@ body :is(.stat-card,.summary-card,.kartu,.fitur):nth-child(2){ animation-delay:.
 body :is(.stat-card,.summary-card,.kartu,.fitur):nth-child(3){ animation-delay:.21s }
 body :is(.stat-card,.summary-card,.kartu,.fitur):nth-child(4){ animation-delay:.29s }
 body :is(.stat-card,.summary-card,.kartu,.fitur):nth-child(n+5){ animation-delay:.37s }
-
-/* --- 25. mikro-interaksi: kartu "melompat" saat disorot --- */
 body :is(.stat-card,.summary-card,.kartu,.fitur,.panel,.form-card){
   transition:transform .18s ease, box-shadow .18s ease !important;
 }
@@ -1354,15 +1191,12 @@ body :is(.stat-card,.summary-card,.fitur):hover{
   box-shadow:0 4px 0 rgba(22,22,22,.12), 0 30px 44px -30px rgba(22,22,22,.5) !important;
 }
 body .kartu:hover{ transform:translateY(-3px) !important }
-
-/* --- 26. dekorasi halaman: dasbor & kartu kode --- */
 body .dashboard-header,body .kartu-kode{ position:relative !important }
 body .dashboard-header::after{
   content:"📌"; position:absolute; right:6px; top:-8px; font-size:42px;
   transform:rotate(14deg); pointer-events:none;
   animation:qz-floaty 6s ease-in-out infinite;
 }
-/* emoji dekorasi ini dulu menutupi tombol "Masuk" di form kode ruang → dimatikan */
 body .kartu-kode::after{ display:none !important }
 @keyframes qz-floaty{
   0%,100%{ transform:translateY(0) rotate(var(--tilt,-6deg)) }
@@ -1371,8 +1205,6 @@ body .kartu-kode::after{ display:none !important }
 @media (max-width:900px){
   body .dashboard-header::after,body .kartu-kode::after{ display:none !important }
 }
-
-/* --- 27. landing: stiker, emoji, bentuk, marquee --- */
 body .hero{ position:relative !important; overflow:hidden !important }
 body .hero .wrap{ position:relative; z-index:2 }
 .qz-hero-art{ position:absolute; inset:0; z-index:1; pointer-events:none }
@@ -1408,7 +1240,6 @@ body .hero .wrap{ position:relative; z-index:2 }
 @media (max-width:900px){
   .qz-hero-art{ display:none !important }
 }
-
 .qz-marquee{
   overflow:hidden; background:var(--ink);
   border-block:2px solid var(--ink-line,var(--ink)); user-select:none;
@@ -1424,8 +1255,6 @@ body .hero .wrap{ position:relative; z-index:2 }
   letter-spacing:.07em; text-transform:uppercase; color:var(--y);
 }
 @keyframes qz-marq{ to{ transform:translateX(-50%) } }
-
-/* --- 28. konfeti halaman hasil --- */
 .confetti-layer{
   position:fixed; inset:0; z-index:9999;
   pointer-events:none; overflow:hidden;
@@ -1460,8 +1289,6 @@ body .hero .wrap{ position:relative; z-index:2 }
   0%{ opacity:1; transform:translateY(-6vh) rotate(0deg) }
   100%{ opacity:.85; transform:translateY(108vh) rotate(720deg) }
 }
-
-/* --- 29. hormati preferensi kurangi gerak --- */
 @media (prefers-reduced-motion:reduce){
   body::after,.qz-blob,.qz-emoji,.qz-sticker,
   .confetti-layer i,.qz-marquee__track,
@@ -1470,8 +1297,6 @@ body .hero .wrap{ position:relative; z-index:2 }
     animation:none !important;
   }
 }
-
-/* ---------- pengumuman (dasbor guru & siswa) ---------- */
 body .pgm-daftar{ display:grid !important; gap:12px !important }
 body .pgm-item{
   background:var(--paper) !important;
@@ -1485,15 +1310,11 @@ body .pgm-judul{ font-family:var(--display) !important; font-weight:800 !importa
 body .pgm-isi{ margin:8px 0 6px !important; color:var(--ink) !important; font-weight:600 !important; line-height:1.55 !important }
 body .pgm-meta{ margin:0 !important; font-size:.78rem !important; font-weight:800 !important; color:var(--ink-3) !important }
 body .pgm-hapus{ flex:none !important }
-
-/* tema natural & gelap: kartu pengumuman jadi bergaris tipis */
 html[data-tema="natural"] body .pgm-item,
 html[data-tema="gelap"] body .pgm-item{
   border:1px solid var(--line) !important;
   box-shadow:var(--sh-card) !important;
 }
-
-/* ---------- grafik progres nilai (dasbor siswa) ---------- */
 body .grafik-wrap{
   background:var(--paper) !important;
   border:2px solid var(--ink-line,var(--ink)) !important;
@@ -1512,8 +1333,6 @@ body .gp-nilai{
   fill:var(--ink); font-size:12.5px; font-weight:900; text-anchor:middle; font-family:var(--display);
 }
 body .gp-nama{ fill:var(--ink-2); font-size:10.5px; font-weight:700; text-anchor:middle; font-family:var(--ui) }
-
-/* tema natural & gelap: bergaris tipis */
 html[data-tema="natural"] body .grafik-wrap,
 html[data-tema="gelap"] body .grafik-wrap{
   border:1px solid var(--line) !important;

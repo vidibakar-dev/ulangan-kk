@@ -1,19 +1,14 @@
 <?php
-// api untuk halaman jadwal. dipanggil js pakai fetch.
 require_once __DIR__ . '/../sesi.php';
-// session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
 session_write_close();
 header('Content-Type: application/json');
 require __DIR__ . '/../koneksi.php';
 require_once __DIR__ . '/../waktu.php';
-
 if (empty($_SESSION['userid'])) {
   echo json_encode(['ok' => false, 'pesan' => 'belum login']);
   exit;
 }
-
 $aksi = $_REQUEST['aksi'] ?? '';
-
 if ($aksi === 'ambil') {
   $ulanganid = (int) ($_REQUEST['ulanganid'] ?? 0);
   if (!$ulanganid) {
@@ -44,7 +39,6 @@ if ($aksi === 'ambil') {
   ]]);
   exit;
 }
-
 if ($aksi === 'simpan') {
   $masuk = json_decode(file_get_contents('php://input'), true) ?? [];
   $ulanganid = (int) ($masuk['ulanganid'] ?? 0);
@@ -60,8 +54,6 @@ if ($aksi === 'simpan') {
     echo json_encode(['ok' => false, 'pesan' => 'status salah']);
     exit;
   }
-  // Jam dari form = waktu lokal (WIB). Simpan sebagai UTC, kalau tidak
-  // jadwal bergeser 7 jam dan penjaga waktu di api/kode.php salah menolak.
   $mulaiUtc = waktu_lokal_ke_utc($mulai);
   $selesaiUtc = waktu_lokal_ke_utc($selesai);
   if ($mulaiUtc === null || $selesaiUtc === null) {
@@ -99,7 +91,6 @@ if ($aksi === 'simpan') {
   if (array_key_exists('acak_opsi', $masuk)) {
     $opsional['acak_opsi'] = !empty($masuk['acak_opsi']);
   }
-  // null = jangan sentuh (mis. klien tidak mengirim field ini); "" = kosongkan.
   if (array_key_exists('kode_ruang', $masuk) && $masuk['kode_ruang'] !== null) {
     $nilaiKode = trim((string) ($masuk['kode_ruang'] ?? ''));
     if ($nilaiKode !== '' && !preg_match('/^\d{4,8}$/', $nilaiKode)) {
@@ -117,7 +108,6 @@ if ($aksi === 'simpan') {
     $opsional['kkm'] = $kkm;
   }
   if (!sb_ubah('ulangan', 'ulanganid=eq.' . $ulanganid, $data + $opsional)) {
-    // kolom opsional mungkin belum dibuat (migrasi belum jalan) — coba simpan inti saja.
     if (!sb_ubah('ulangan', 'ulanganid=eq.' . $ulanganid, $data)) {
       echo json_encode(['ok' => false, 'pesan' => 'gagal simpan jadwal']);
       exit;
@@ -126,5 +116,4 @@ if ($aksi === 'simpan') {
   echo json_encode(['ok' => true]);
   exit;
 }
-
 echo json_encode(['ok' => false, 'pesan' => 'aksi tidak dikenal']);

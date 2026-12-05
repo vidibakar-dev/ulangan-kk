@@ -21,7 +21,6 @@ http_response_code(404);
     padding: 0 20px;
     text-align: center;
   }
-
   .hilang__kode {
     font-family: var(--display, ui-sans-serif, system-ui, sans-serif);
     font-weight: 800;
@@ -30,7 +29,6 @@ http_response_code(404);
     letter-spacing: -.04em;
     margin: 0;
   }
-
   .hilang__kode span {
     background: var(--yellow, #FFD60A);
     border: 3px solid var(--ink, #111);
@@ -39,7 +37,6 @@ http_response_code(404);
     padding: 2px 18px 6px;
     display: inline-block;
   }
-
   .hilang__teks {
     margin: 26px auto 0;
     max-width: 38ch;
@@ -47,7 +44,6 @@ http_response_code(404);
     font-size: 1.02rem;
     line-height: 1.55;
   }
-
   .hilang__aksi {
     margin-top: 30px;
     display: flex;
@@ -55,7 +51,6 @@ http_response_code(404);
     justify-content: center;
     flex-wrap: wrap;
   }
-
   .hilang__btn {
     display: inline-flex;
     align-items: center;
@@ -73,16 +68,13 @@ http_response_code(404);
     box-shadow: 4px 4px 0 var(--ink, #111);
     touch-action: manipulation;
   }
-
   .hilang__btn--utama {
     background: var(--yellow, #FFD60A);
   }
-
   .hilang__btn:active {
     transform: translate(2px, 2px);
     box-shadow: none;
   }
-
   .hilang__btn:focus-visible {
     outline: 3px solid var(--ink, #111);
     outline-offset: 3px;

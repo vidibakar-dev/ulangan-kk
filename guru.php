@@ -7,15 +7,11 @@ if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'guru') {
   exit;
 }
 $nama_guru = $_SESSION['nama'] ?? 'Guru';
-// session tidak ditulis lagi setelah titik ini: tutup agar request lain
-// (css/js/api) tidak antre nunggu kunci session file.
 session_write_close();
-
 $daftar_ulangan = sb_ambil('ulangan', 'select=status') ?? [];
 $jml_ulangan = count($daftar_ulangan);
 $aktif = 0;
 foreach ($daftar_ulangan as $u) { if (($u['status'] ?? '') === 'aktif') $aktif++; }
-
 $daftar_soal = sb_ambil('soal', 'select=tipe_soal') ?? [];
 $jml_soal = count($daftar_soal);
 $hitung_tipe = [];
@@ -32,7 +28,6 @@ $label_tipe = [
   'essay' => 'Essay',
 ];
 $urutan_tipe = ['pilihan ganda', 'kompleks', 'isian', 'bs', 'essay'];
-
 $daftar_siswa = sb_ambil('users', 'peran=eq.siswa&select=kelas') ?? [];
 $jml_siswa = count($daftar_siswa);
 $hitung_kelas = [];
@@ -79,9 +74,6 @@ html, body {
 .topbar__in{
   max-width:1400px;margin:0 auto;box-sizing:border-box;
   display:flex;align-items:center;justify-content:space-between;gap:16px;
-  /* boleh wrap SELALU, bukan cuma di <=900px. Tanpa ini menu meluber
-     tepat di 1px atas breakpoint (mis. 901px) — batas breakpoint cuma
-     menggeser masalahnya, bukan menghilangkannya. */
   flex-wrap:wrap;row-gap:8px;
   padding:10px var(--pad-x);
 }
@@ -112,7 +104,6 @@ html, body {
 .entry{display:flex;align-items:center;gap:16px;}
 .entry__link{color:var(--ink);text-decoration:none;font-weight:600;font-size:.93rem;}
 .entry__link:hover,.entry__link:focus-visible{text-decoration:underline;text-underline-offset:3px;}
-
 .dashboard {
     width: 100%;
     max-width: 1400px;
@@ -124,14 +115,12 @@ html, body {
 .dashboard-header {
     margin-bottom: 35px;
 }
-
 .dashboard-header .eyebrow {
     color: var(--ink-soft);
     font-size: 16px;
     font-weight: 600;
     margin-bottom: 8px;
 }
-
 .dashboard-header h1 {
     font-family: var(--display);
     font-size: clamp(42px, 6vw, 72px);
@@ -140,7 +129,6 @@ html, body {
     color: var(--ink);
     margin: 0 0 15px;
 }
-
 .dashboard-header p {
     color: var(--ink-soft);
     font-size: 18px;
@@ -155,116 +143,85 @@ html, body {
 .stat-card {
     background: var(--ink);
     color: var(--paper);
-
     border: var(--bd);
     border-radius: var(--radius);
-
     padding: 30px;
-
     min-height: 270px;
-
     box-shadow: 7px 8px 0 var(--line);
-
     font-family: var(--ui);
 }
 .stat-card h3 {
     color: var(--paper);
-
     font-size: 18px;
     font-weight: 600;
-
     margin: 0 0 18px;
 }
 .stat-number {
     font-family: var(--display);
-
     color: var(--yellow);
-
     font-size: clamp(55px, 6vw, 75px);
     font-weight: 800;
-
     line-height: .95;
     letter-spacing: -3px;
-
     margin-bottom: 22px;
 }
 .stat-number span {
     color: var(--paper);
-
     font-family: var(--ui);
-
     font-size: 20px;
     font-weight: 600;
-
     letter-spacing: -1px;
-
     margin-left: 6px;
 }
 .stat-line {
     height: 1px;
     background: #444;
-
     margin-bottom: 5px;
 }
 .stat-detail {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     padding: 13px 0;
-
     border-bottom: 1px solid #383838;
-
     color: var(--paper);
-
     font-size: 16px;
 }
 .stat-detail:last-child {
     border-bottom: none;
 }
-
 .stat-detail strong {
     color: var(--paper);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
 }
 @media (max-width:900px) {
-
     .dashboard-stats {
         grid-template-columns: 1fr;
     }
-
     .dashboard-header h1 {
         letter-spacing: -2px;
     }
-
 }
-
 @media (max-width: 600px) {
-
     .dashboard {
         padding-top: 30px;
         padding-bottom: 34px;
     }
-
     .features {
         padding-top: 30px;
         padding-bottom: 44px;
     }
-
     .dashboard-header h1 {
         font-size: 42px;
     }
-
     .dashboard-header p {
         font-size: 16px;
     }
-
     .stat-card {
         min-height: auto;
         padding: 25px;
     }
-
 }
 .features {
     width: 100%;
@@ -299,23 +256,17 @@ html, body {
 .feature-card {
     background: var(--paper);
     color: var(--ink);
-
     border: var(--bd);
     border-radius: var(--radius);
-
     padding: 30px;
     min-height: 240px;
-
     box-shadow: 7px 8px 0 var(--line);
-
     display: flex;
     flex-direction: column;
-
     transition:
         transform .2s ease,
         box-shadow .2s ease;
 }
-
 .feature-card:hover {
     transform: translateY(-5px);
     box-shadow: 9px 13px 0 var(--line);
@@ -323,19 +274,14 @@ html, body {
 .feature-icon {
     width: 58px;
     height: 58px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     background: var(--yellow);
     color: var(--ink);
-
     border: var(--bd);
     border-radius: 14px;
-
     font-size: 28px;
-
     margin-bottom: 22px;
 }
 .feature-icon svg {
@@ -350,40 +296,28 @@ html, body {
 .feature-card h3 {
     font-family: var(--display);
     color: var(--ink);
-
     font-size: 28px;
     line-height: 1.1;
     letter-spacing: -1px;
-
     margin: 0 0 12px;
 }
 .feature-card p {
     color: var(--ink-soft);
-
     font-size: 16px;
     line-height: 1.6;
-
     margin: 0 0 25px;
 }
 .feature-card a {
     margin-top: auto;
-
     display: inline-flex;
     align-items: center;
-
     width: fit-content;
-
     color: var(--ink);
-
     font-size: 16px;
     font-weight: 800;
-
     text-decoration: none;
-
     border-bottom: 3px solid var(--yellow);
-
     padding-bottom: 4px;
-
     transition: .2s ease;
 }
 .feature-card a:hover {
@@ -395,93 +329,70 @@ html, body {
     outline-offset: 4px;
 }
 @media (max-width: 900px) {
-
     .feature-grid {
         grid-template-columns: 1fr;
     }
-
     .feature-card {
         min-height: auto;
     }
-
 }
 @media (max-width:900px) {
-
     .topbar__in {
         flex-wrap: wrap;
         row-gap: 10px;
     }
-
     .nav a[href^="#"] {
         display: none;
     }
-
 }
 @media (max-width: 600px) {
-
     .nav {
         gap: 12px;
         margin: 0;
     }
-
     .nav a {
         font-size: .82rem;
         white-space: nowrap;
     }
-
     .features {
         padding-top: 30px;
     }
-
     .section-title h2 {
         font-size: 42px;
         letter-spacing: -2px;
     }
-
     .section-title p {
         font-size: 16px;
     }
-
     .feature-card {
         padding: 25px;
     }
 }
 .stat-card:hover {
-    
     transform: translate(2px, 2px);
     box-shadow: 2px 2px 0 var(--line);
 }
-
 .akun-panel {
     background: var(--paper);
     color: var(--ink);
-
     border: var(--bd);
     border-radius: var(--radius);
-
     padding: 34px;
-
     box-shadow: 7px 8px 0 var(--line);
-
     margin-bottom: 22px;
-
     font-family: var(--ui);
 }
 .akun-panel h3 {
     font-family: var(--display);
     font-size: 30px;
     letter-spacing: -1px;
-
     margin: 0 0 8px;
 }
 .akun-panel > p {
     color: var(--ink-soft);
-
     font-size: 16px;
     line-height: 1.55;
-
     margin: 0 0 26px;
-
     max-width: 620px;
 }
 .akun-grid {
@@ -514,21 +425,14 @@ html, body {
     font-family: var(--ui);
     font-size: 15px;
     color: var(--ink);
-
     border: var(--bd);
     border-radius: 12px;
-
     padding: 12px 14px;
-
     background: var(--cream);
-
-    /* WAJIB: tanpa ini `width:100%` dan `min-height` menambah padding,
-       sehingga field melebar keluar kartu (dan jadi terlalu tinggi). */
     box-sizing: border-box;
     width: 100%;
     max-width: 100%;
     min-height: 46px;
-
     transition: border-color .15s ease;
 }
 .akun-field input:focus-visible,
@@ -565,21 +469,15 @@ html, body {
     align-items: center;
     justify-content: center;
     gap: 9px;
-
     font-family: var(--ui);
     font-size: 15px;
     font-weight: 800;
-
     text-decoration: none;
     text-align: center;
-
     border: var(--bd);
     border-radius: 12px;
-
     padding: 13px 22px;
-
     cursor: pointer;
-
     transition: transform .15s ease, box-shadow .15s ease;
 }
 .btn svg {
@@ -589,7 +487,6 @@ html, body {
 .btn--utama {
     background: var(--yellow);
     color: var(--ink);
-
     box-shadow: 4px 4px 0 var(--line);
 }
 .btn--utama:hover {
@@ -607,7 +504,6 @@ html, body {
 .btn--garis {
     background: var(--paper);
     color: var(--ink);
-
     box-shadow: 4px 4px 0 var(--line);
 }
 .btn--garis:hover {
@@ -622,9 +518,7 @@ html, body {
     background: var(--cream);
     border: var(--bd);
     border-radius: 14px;
-
     padding: 24px;
-
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -638,7 +532,6 @@ html, body {
 .akun-backup .btn {
     width: fit-content;
 }
-/* --- kelola akun siswa --- */
 .akun-daftar {
     margin-top: 22px;
     border-top: var(--bd-soft);
@@ -651,8 +544,6 @@ html, body {
     width: 100%;
     border-collapse: collapse;
     font-size: 15px;
-    /* border-collapse + width:100% tetap bisa melebar melewati kartu
-       kalau isi sel tidak bisa menyusut. Batasi ke lebar induk. */
     box-sizing: border-box;
     max-width: 100%;
 }
@@ -707,8 +598,6 @@ html, body {
     .akun-grid {
         grid-template-columns: 1fr;
     }
-    /* Menu atas: banyak tautan nowrap, dan .topbar__in tidak boleh wrap,
-       jadi "Log Out" terdorong keluar layar di tablet (768px). */
     .topbar__in {
         flex-wrap: wrap;
         row-gap: 8px;
@@ -729,8 +618,6 @@ html, body {
     .akun-backup .btn {
         width: 100%;
     }
-    /* tabel daftar akun tidak bisa menyusut di bawah lebar isinya;
-       beri gulir sendiri supaya tidak menembus kartu. */
     .akun-daftar {
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
@@ -747,7 +634,6 @@ html, body {
         font-size: .8rem;
     }
 }
-
     </style>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -812,7 +698,6 @@ html, body {
 
     <section class="dashboard-stats">
 
-        <!-- JUMLAH ULANGAN -->
         <div class="stat-card">
 
             <h3>Ulangan</h3>
@@ -836,7 +721,6 @@ html, body {
         </div>
 
 
-        <!-- JUMLAH SOAL -->
         <div class="stat-card">
 
             <h3>Soal</h3>
@@ -1202,26 +1086,21 @@ html, body {
     (function () {
         var form = document.getElementById("formGantiPassword");
         if (!form) return;
-
         var lama = document.getElementById("passwordLama");
         var baru = document.getElementById("passwordBaru");
         var konfirmasi = document.getElementById("passwordKonfirmasi");
         var pesanKonfirmasi = document.getElementById("pesanKonfirmasi");
         var tombol = document.getElementById("tombolGantiPassword");
-
         function cekKonfirmasi() {
             var salah = baru.value !== "" && konfirmasi.value !== "" && baru.value !== konfirmasi.value;
             konfirmasi.setAttribute("aria-invalid", salah ? "true" : "false");
             pesanKonfirmasi.classList.toggle("tampil", salah);
             return !salah;
         }
-
         baru.addEventListener("input", cekKonfirmasi);
         konfirmasi.addEventListener("input", cekKonfirmasi);
-
         form.addEventListener("submit", async function (e) {
             e.preventDefault();
-
             if (!lama.value || !baru.value || !konfirmasi.value) {
                 TombolLoading.mati(tombol);
                 Notifikasi.peringatan("Semua kolom password wajib diisi.");
@@ -1239,7 +1118,6 @@ html, body {
                 konfirmasi.focus();
                 return;
             }
-
             try {
                 var res = await fetch("api/profil.php?aksi=ganti_password", {
                     method: "POST",
@@ -1265,23 +1143,19 @@ html, body {
     </script>
 
     <script>
-    // ============ kelola akun siswa ============
     (function () {
         var API = "api/akun.php";
-
         var formSatu = document.getElementById("formBuatAkun");
         var formBanyak = document.getElementById("formBuatAkunBanyak");
         var hasilSatu = document.getElementById("hasilAkun");
         var hasilBanyak = document.getElementById("hasilAkunBanyak");
         var wadahDaftar = document.getElementById("akunDaftar");
         var jumlahEl = document.getElementById("akunJumlah");
-
         function tampilkan(el, teks, kelas) {
             el.hidden = false;
             el.textContent = teks;
             el.className = "akun-hasil " + (kelas || "");
         }
-
         async function muatDaftar() {
             try {
                 var res = await fetch(API + "?aksi=daftar");
@@ -1310,15 +1184,13 @@ html, body {
                 wadahDaftar.innerHTML = '<p class="kosong">Gagal menghubungi server.</p>';
             }
         }
-
-        // reset password satu siswa (delegasi klik)
         wadahDaftar.addEventListener("click", async function (e) {
             var tombol = e.target.closest(".reset-pass");
             if (!tombol) return;
             var userid = tombol.getAttribute("data-userid");
             var nama = tombol.getAttribute("data-nama");
             var baru = prompt("Password baru untuk " + nama + ":\n(kosongkan = siswa123)");
-            if (baru === null) return; // batal
+            if (baru === null) return;
             baru = baru.trim();
             if (baru && (baru.length < 4 || baru.length > 60)) {
                 Notifikasi.gagal("Password harus 4-60 karakter.");
@@ -1343,25 +1215,21 @@ html, body {
                 tombol.disabled = false;
             }
         });
-
         function escapeNama(s) {
             return String(s).replace(/[&<>"']/g, function (c) {
                 return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
             });
         }
-
         formSatu.addEventListener("submit", async function (e) {
             e.preventDefault();
             var tombol = document.getElementById("tombolBuatAkun");
             var nama = document.getElementById("akunNama").value.trim();
             var kelas = document.getElementById("akunKelas").value.trim();
             var pass = document.getElementById("akunPassword").value.trim();
-
             if (!nama || !kelas) {
                 tampilkan(hasilSatu, "Nama dan kelas wajib diisi.", "gagal");
                 return;
             }
-
             tombol.disabled = true;
             try {
                 var res = await fetch(API + "?aksi=buat", {
@@ -1388,13 +1256,11 @@ html, body {
                 tombol.disabled = false;
             }
         });
-
         formBanyak.addEventListener("submit", async function (e) {
             e.preventDefault();
             var tombol = document.getElementById("tombolBuatAkunBanyak");
             var isi = document.getElementById("akunBanyak").value;
             var passBanyak = document.getElementById("akunPasswordBanyak").value.trim();
-
             var daftar = isi.split("\n").map(function (baris) {
                 var bagian = baris.split("|");
                 return {
@@ -1402,13 +1268,11 @@ html, body {
                     kelas: (bagian[1] || "").trim()
                 };
             }).filter(function (a) { return a.nama && a.kelas; });
-
             if (!daftar.length) {
                 tampilkan(hasilBanyak, "Tidak ada baris valid. Format: Nama | Kelas", "gagal");
                 return;
             }
             if (passBanyak) daftar.forEach(function (a) { a.password = passBanyak; });
-
             tombol.disabled = true;
             try {
                 var res = await fetch(API + "?aksi=buat", {
@@ -1434,33 +1298,28 @@ html, body {
                 tombol.disabled = false;
             }
         });
-
         muatDaftar();
     })();
     </script>
 
     <script>
-    // ============ papan pengumuman ============
     (function () {
         var API = "api/pengumuman.php";
         var form = document.getElementById("formPengumuman");
         var daftar = document.getElementById("pgmDaftar");
         var jumlahEl = document.getElementById("pgmJumlah");
         if (!form) return;
-
         function esc(s) {
             return String(s).replace(/[&<>"']/g, function (c) {
                 return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
             });
         }
-
         function tanggal(iso) {
             try {
                 return new Date(iso).toLocaleDateString("id-ID",
                     { day: "numeric", month: "short", year: "numeric" });
             } catch (e) { return ""; }
         }
-
         async function muat() {
             try {
                 var res = await fetch(API + "?aksi=daftar");
@@ -1490,7 +1349,6 @@ html, body {
                 daftar.innerHTML = '<p class="kosong">Gagal menghubungi server.</p>';
             }
         }
-
         daftar.addEventListener("click", async function (e) {
             var tombol = e.target.closest(".pgm-hapus");
             if (!tombol) return;
@@ -1515,7 +1373,6 @@ html, body {
                 Notifikasi.gagal("Gagal menghubungi server.");
             }
         });
-
         form.addEventListener("submit", async function (e) {
             e.preventDefault();
             var tombol = document.getElementById("tombolPengumuman");
@@ -1547,7 +1404,6 @@ html, body {
                 tombol.disabled = false;
             }
         });
-
         muat();
     })();
     </script>

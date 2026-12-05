@@ -1,10 +1,7 @@
 <?php
-// koreksi bersama: hitung nilai dari kunci (dipakai api/ujian.php & api/ruang.php).
-
 function hitung_dari_kunci($ulanganid, $userid) {
   $semua = sb_ambil('soal', 'ulanganid=eq.' . (int) $ulanganid . '&select=soalid,tipe_soal,bobot');
   if (!is_array($semua)) {
-    // migrasi bobot belum jalan: ulangi tanpa kolom itu (bobot = 1).
     $semua = sb_ambil('soal', 'ulanganid=eq.' . (int) $ulanganid . '&select=soalid,tipe_soal');
   }
   $semua = $semua ?? [];
@@ -35,7 +32,6 @@ function hitung_dari_kunci($ulanganid, $userid) {
     if (!isset($tipeSoal[$sid])) continue;
     $dijawab++;
     if (($tipeSoal[$sid] ?? '') === 'essay') {
-      // essay: porsi dari koreksi guru (0-100 -> 0-1); belum dikoreksi = 0.
       if ($j['nilai_koreksi'] !== null && $j['nilai_koreksi'] !== '') {
         $nilaiBobot += $bobotSoal[$sid] * (max(0.0, min(100.0, (float) $j['nilai_koreksi'])) / 100.0);
       } else {

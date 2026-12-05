@@ -1,15 +1,11 @@
 <?php
-
 require_once __DIR__ . '/koneksi.php';
-
 class UjianSiswaController
 {
-    // Data daftar ujian
     public function index()
     {
         $baris = sb_ambil('ulangan', 'select=ulanganid,nama_ujian,tanggal_dimulai,tanggal_selesai,durasi,status,mapel(nama_mapel)&order=tanggal_dimulai');
         if (!$baris) return [];
-
         $ujian = [];
         foreach ($baris as $r) {
             $soal = sb_ambil('soal', 'ulanganid=eq.' . (int) $r['ulanganid'] . '&select=soalid');
@@ -24,17 +20,12 @@ class UjianSiswaController
                 'status' => $r['status'],
             ];
         }
-
         return $ujian;
     }
-
-
-    // Data soal ujian
     public function kerjakan($id)
     {
         $baris = sb_ambil('soal', 'ulanganid=eq.' . (int) $id . '&select=soalid,pertanyaan&order=nomor_soal');
         if (!$baris) return [];
-
         $soal = [];
         foreach ($baris as $r) {
             $jw = sb_ambil('jawaban', 'soalid=eq.' . (int) $r['soalid'] . '&select=pilihan,isi_jawaban&order=pilihan');
@@ -50,7 +41,6 @@ class UjianSiswaController
                 'pilihan' => $pilihan,
             ];
         }
-
         return $soal;
     }
 }

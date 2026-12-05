@@ -1,21 +1,15 @@
 <?php
-// api untuk halaman kelola soal. dipanggil js pakai fetch.
-// butuh login dulu (session dari aksi_login.php).
 require_once __DIR__ . '/../sesi.php';
-// session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
 session_write_close();
 header('Content-Type: application/json');
 require __DIR__ . '/../koneksi.php';
-
 if (empty($_SESSION['userid'])) {
   echo json_encode(['ok' => false, 'pesan' => 'belum login']);
   exit;
 }
-
 $aksi = $_REQUEST['aksi'] ?? '';
 $ulanganid = (int) ($_REQUEST['ulanganid'] ?? 0);
 $soalid = (int) ($_REQUEST['soalid'] ?? 0);
-
 if ($aksi === 'info') {
   if (!$ulanganid) {
     echo json_encode(['ok' => false, 'pesan' => 'ulanganid kosong']);
@@ -36,7 +30,6 @@ if ($aksi === 'info') {
   ]]);
   exit;
 }
-
 if ($aksi === 'daftar') {
   if (!$ulanganid) {
     echo json_encode(['ok' => false, 'pesan' => 'ulanganid kosong']);
@@ -52,7 +45,6 @@ if ($aksi === 'daftar') {
   echo json_encode(['ok' => true, 'soal' => $soal, 'jawaban' => $jawaban]);
   exit;
 }
-
 if ($aksi === 'hapus') {
   if (!$soalid) {
     echo json_encode(['ok' => false, 'pesan' => 'soalid kosong']);
@@ -64,7 +56,6 @@ if ($aksi === 'hapus') {
     echo json_encode(['ok' => false, 'pesan' => 'gagal hapus soal']);
     exit;
   }
-  // bersihkan foto soal dari penyimpanan (best effort).
   $g = $ada[0]['gambar'] ?? '';
   if ($g && preg_match('#^api/gambar\.php\?f=(soal-foto/soal/[A-Za-z0-9._-]+\.(?:jpg|png|webp|gif))$#', $g, $m)) {
     sb_storage('DELETE', '/object/' . $m[1]);
@@ -72,5 +63,4 @@ if ($aksi === 'hapus') {
   echo json_encode(['ok' => true]);
   exit;
 }
-
 echo json_encode(['ok' => false, 'pesan' => 'aksi tidak dikenal']);

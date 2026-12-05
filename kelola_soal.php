@@ -1,6 +1,5 @@
 <?php
 require_once __DIR__ . '/sesi.php';
-// session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
 session_write_close();
 if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'guru') {
   header('Location: login-guru.php');
@@ -59,41 +58,29 @@ $gtop_sorot = 'soal';
 .soal-header h1 {
     font-family: var(--display);
     color: var(--ink);
-
     font-size: clamp(45px, 6vw, 70px);
     line-height: .95;
     letter-spacing: -3px;
-
     margin: 0 0 15px;
 }
 .soal-header > div > p:last-child {
     color: var(--ink-soft);
-
     font-size: 18px;
     line-height: 1.6;
-
     max-width:600px;
     margin: 0;
 }
 .btn-back {
     color: var(--ink);
-
     font-size: 15px;
     font-weight: 700;
-
     text-decoration: none;
-
     border: var(--bd);
     border-radius: 12px;
-
     padding: 12px 18px;
-
     background: var(--paper);
-
     box-shadow: 4px 4px 0 var(--line);
-
     white-space: nowrap;
-
     transition: .2s ease;
 }
 .btn-back:hover {
@@ -104,7 +91,6 @@ $gtop_sorot = 'soal';
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 15px;
-
     margin-bottom: 35px;
 }
 .ujian-info  > div:hover {
@@ -113,41 +99,30 @@ $gtop_sorot = 'soal';
 }
 .ujian-info > div {
     background: var(--yellow);
-
     border: var(--bd);
     border-radius: var(--radius);
-
     padding: 22px 25px;
-
     box-shadow: 5px 6px 0 var(--line);
 }
 .ujian-info span {
     display: block;
-
     color: var(--ink-soft);
-
     font-size: 14px;
     font-weight: 600;
-
     margin-bottom: 7px;
 }
 .ujian-info h2 {
     color: var(--ink);
-
     font-family: var(--display);
-
     font-size: 23px;
     line-height: 1.1;
-
     margin: 0;
 }
 .soal-toolbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     gap: 25px;
-
     margin-bottom: 20px;
 }
 .panel-impor {
@@ -406,19 +381,14 @@ $gtop_sorot = 'soal';
 }
 .soal-toolbar h2 {
     color: var(--ink);
-
     font-family: var(--display);
-
     font-size: 32px;
     letter-spacing: -1px;
-
     margin: 0 0 5px;
 }
 .soal-toolbar p {
     color: var(--ink-soft);
-
     font-size: 15px;
-
     margin: 0;
 }
 .soal-actions {
@@ -430,30 +400,23 @@ $gtop_sorot = 'soal';
 .soal-actions a {
     border: var(--bd);
     border-radius: 12px;
-
     padding: 12px 17px;
-
     font-family: var(--ui);
     font-size: 14px;
     font-weight: 700;
-
     cursor: pointer;
-
     text-decoration: none;
     text-align: center;
-
     transition: .2s ease;
 }
 .btn-primary {
     background: var(--ink);
     color: var(--paper);
-
     box-shadow: 4px 4px 0 var(--line);
 }
 .btn-secondary {
     background: var(--yellow);
     color: var(--ink);
-
     box-shadow: 4px 4px 0 var(--line);
 }
 .soal-actions .jadwal-btn {
@@ -472,58 +435,43 @@ $gtop_sorot = 'soal';
 }
 .soal-foto {
     display: block;
-
     max-width: min(420px, 100%);
-
     margin-top: 12px;
-
     border: var(--bd);
     border-radius: 12px;
 }
 .soal-card {
     background: var(--paper);
-
     border: var(--bd);
     border-radius: var(--radius);
-
     padding: 25px 28px;
-
     box-shadow: 6px 7px 0 var(--line);
 }
 .soal-top {
     display: flex;
     align-items: center;
     gap: 12px;
-
     margin-bottom: 18px;
 }
 .soal-number {
     width: 45px;
     height: 45px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     background: var(--ink);
     color: var(--yellow);
-
     border-radius: 10px;
-
     font-family: var(--display);
     font-size: 18px;
     font-weight: 800;
 }
 .soal-type {
     background: var(--yellow);
-
     color: var(--ink);
-
     border: 1px solid var(--line);
     border-radius: 20px;
-
     padding: 7px 12px;
-
     font-size: 12px;
     font-weight: 700;
 }
@@ -532,14 +480,10 @@ $gtop_sorot = 'soal';
 }
 .soal-card h3 {
     color: var(--ink);
-
     font-family: var(--display);
-
     font-size: 22px;
     line-height: 1.35;
-
     margin: 0 0 20px;
-
     max-width: 900px;
 }
 .options {
@@ -551,81 +495,58 @@ $gtop_sorot = 'soal';
     display: flex;
     align-items: center;
     gap: 12px;
-
     padding: 13px 15px;
-
     background: var(--cream);
-
     border: 1px solid #BDBDBD;
     border-radius: 10px;
-
     color: var(--ink-soft);
-
     font-size: 14px;
 }
 .option span {
     width: 28px;
     height: 28px;
-
     flex-shrink: 0;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     background: var(--paper);
-
     border: 1px solid var(--line);
     border-radius: 7px;
-
     color: var(--ink);
     font-weight: 800;
 }
 .option.correct {
     background: var(--yellow);
-
     border-color: var(--line);
-
     color: var(--ink);
 }
 .option.correct b {
     margin-left: auto;
-
     font-size: 18px;
 }
 .essay-answer {
     background: var(--cream);
-
     border: 1px dashed #888;
     border-radius: 10px;
-
     padding: 18px;
-
     color: var(--ink-soft);
-
     font-size: 14px;
-
     margin-bottom: 5px;
 }
 .soal-footer {
     display: flex;
     justify-content: flex-end;
     gap: 8px;
-
     margin-top: 22px;
-
     padding-top: 17px;
-
     border-top: 1px solid #D5D5D5;
 }
 .soal-footer button {
     border: none;
     background: transparent;
-
     font-family: var(--ui);
     font-size: 14px;
     font-weight: 700;
-
     cursor: pointer;
 }
 .edit-btn {
@@ -638,59 +559,47 @@ $gtop_sorot = 'soal';
     text-decoration: underline;
 }
 @media (max-width:900px) {
-
     .soal-header {
         align-items: flex-start;
         flex-direction: column;
     }
-
     .ujian-info {
         grid-template-columns: 1fr;
     }
-
     .soal-toolbar {
         align-items: flex-start;
         flex-direction: column;
     }
-
     .soal-actions {
         width: 100%;
         flex-wrap: wrap;
     }
-
     .options {
         grid-template-columns: 1fr;
     }
 }
 @media (max-width: 600px) {
-
     .susun-soal {
         padding-top: 30px;
     }
-
     .soal-header h1 {
         font-size: 44px;
         letter-spacing: -2px;
     }
-
     .soal-header > div > p:last-child {
         font-size: 16px;
     }
-
     .soal-card {
         padding: 20px;
     }
-
     .soal-actions {
         flex-direction: column;
     }
-
     .soal-actions button,
     .soal-actions a {
         width: 100%;
     }
 }
-
 </style>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -836,7 +745,6 @@ $gtop_sorot = 'soal';
     </section>
 
     <section class="soal-list" id="soal-List">
-        <!--soal dari supabase akan muncul di sini-->
 
     </section>
 
@@ -859,19 +767,16 @@ $gtop_sorot = 'soal';
     var tujuanInfo = document.getElementById("salinTujuan");
     var ulanganid = new URLSearchParams(window.location.search).get("ulanganid");
     var daftarUlangan = [];
-
     tombolSalin.addEventListener("click", function () {
         var terbuka = !panelSalin.hidden;
         panelSalin.hidden = terbuka;
         tombolSalin.setAttribute("aria-expanded", String(!terbuka));
         if (!terbuka && !daftarUlangan.length) muatUlangan();
     });
-
     function potong(teks, maks) {
         teks = String(teks || "").replace(/\s+/g, " ").trim();
         return teks.length > maks ? teks.slice(0, maks) + "…" : teks;
     }
-
     function labelTipe(tipe) {
         tipe = String(tipe || "").toLowerCase();
         if (tipe === "pilihan ganda") return "PG";
@@ -881,7 +786,6 @@ $gtop_sorot = 'soal';
         if (tipe === "essay") return "Essay";
         return tipe || "-";
     }
-
     function muatUlangan() {
         fetch("api/ulangan.php?aksi=daftar")
             .then(function (res) { return res.json(); })
@@ -908,7 +812,6 @@ $gtop_sorot = 'soal';
                 Notifikasi.gagal("Gagal memuat daftar ulangan.");
             });
     }
-
     selectAsal.addEventListener("change", function () {
         var asal = selectAsal.value;
         tombolSemua.hidden = true;
@@ -934,24 +837,19 @@ $gtop_sorot = 'soal';
                 daftar.forEach(function (s) {
                     var label = document.createElement("label");
                     label.className = "salin-item";
-
                     var cek = document.createElement("input");
                     cek.type = "checkbox";
                     cek.value = s.soalid;
                     cek.className = "salin-cek";
-
                     var nomor = document.createElement("span");
                     nomor.className = "salin-nomor";
                     nomor.textContent = "No. " + (s.nomor_soal || "?");
-
                     var tipe = document.createElement("span");
                     tipe.className = "salin-tipe" + (String(s.tipe_soal).toLowerCase() === "essay" ? " essay" : "");
                     tipe.textContent = labelTipe(s.tipe_soal);
-
                     var teks = document.createElement("span");
                     teks.className = "salin-teks";
                     teks.textContent = potong(s.pertanyaan, 80);
-
                     cek.addEventListener("change", perbaruiHitung);
                     label.appendChild(cek);
                     label.appendChild(nomor);
@@ -970,20 +868,16 @@ $gtop_sorot = 'soal';
                 perbaruiHitung();
             });
     });
-
     function semuaCek() {
         return Array.prototype.slice.call(daftarSoal.querySelectorAll(".salin-cek"));
     }
-
     function terpilih() {
         return semuaCek().filter(function (c) { return c.checked; });
     }
-
     function perbaruiHitung() {
         var n = terpilih().length;
         hitung.textContent = n + " soal terpilih";
     }
-
     tombolSemua.addEventListener("click", function () {
         var cek = semuaCek();
         var semuaTercentang = cek.length > 0 && cek.every(function (c) { return c.checked; });
@@ -991,7 +885,6 @@ $gtop_sorot = 'soal';
         tombolSemua.textContent = semuaTercentang ? "Pilih semua" : "Kosongkan semua";
         perbaruiHitung();
     });
-
     tombolKirim.addEventListener("click", async function () {
         var asal = selectAsal.value;
         if (!asal) {
@@ -1008,7 +901,6 @@ $gtop_sorot = 'soal';
             { judul: "Salin soal?", teksYa: "Ya, salin" }
         );
         if (!yakin) return;
-
         tombolKirim.disabled = true;
         try {
             var res = await fetch("api/soal.php?aksi=salin", {

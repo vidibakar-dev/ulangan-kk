@@ -1,9 +1,3 @@
--- fungsi login, jalanin sekali di sql editor.
--- CATATAN: versi terbaru pakai hash bcrypt (aman). Kalau database kamu
--- masih versi lama (password teks biasa), jalankan
--- migrations/tambah-password-hash.sql — file itu sudah berisi
--- login_user versi hash + migrasi data + fungsi buat_siswa/ubah_password.
-
 create or replace function login_user(
   p_peran   text,
   p_nama    text,
@@ -30,12 +24,5 @@ as $$
     )
   limit 1;
 $$;
-
--- boleh dipanggil anon
 grant execute on function login_user(text, text, text, text) to anon, authenticated;
-
--- kunci baca tabel users dari anon
 revoke select on table users from anon;
-
--- Uji cepat setelah dijalankan (harus mengembalikan 1 baris Steve):
--- select * from login_user('siswa', 'Steve', 'XI RPL 2', 'siswa123');

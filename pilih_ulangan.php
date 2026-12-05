@@ -1,8 +1,5 @@
 <?php
-// daftar ulangan kalau halaman dibuka tanpa id.
-// dipakai kelola_soal, jadwal_ulangan, hasil_ulangan.
 require_once __DIR__ . '/sesi.php';
-// session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
 session_write_close();
 require __DIR__ . '/koneksi.php';
 if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'guru') {
@@ -10,10 +7,6 @@ if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'guru') {
   exit;
 }
 $boleh = ['kelola_soal' => 'Kelola Soal', 'jadwal_ulangan' => 'Atur Jadwal', 'hasil_ulangan' => 'Hasil Ulangan'];
-// $tujuan bisa datang dari 2 jalur:
-//   1. halaman lain yang meng-include file ini (kelola_soal/jadwal/hasil menyetel
-//      $tujuan dulu) — jangan ditimpa;
-//   2. URL langsung: ?tujuan=kelola_soal dst.
 if (!isset($tujuan)) $tujuan = $_GET['tujuan'] ?? '';
 if (!isset($boleh[$tujuan])) {
   header('Location: guru.php');
@@ -146,7 +139,6 @@ $daftar = sb_ambil('ulangan', 'select=ulanganid,nama_ujian,status,mapel(nama_map
       btn.disabled = false;
     }
   }
-
   document.querySelectorAll("[data-duplikat]").forEach(function (btn) {
     btn.addEventListener("click", function () { duplikat(btn); });
   });

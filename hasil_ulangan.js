@@ -1,17 +1,11 @@
 document.addEventListener("DOMContentLoaded", async () => {
-
     const params = new URLSearchParams(window.location.search);
     const ulanganid = params.get("ulanganid");
-
     if (!ulanganid) {
         Notifikasi.gagal("ID ulangan tidak ditemukan.");
         return;
     }
-
-    // cabang sudah diputuskan server-side (hasil_ulangan.php):
-    // guru → tabel #hasilList, siswa → shell kartu #hasilSiswa
     const hasilList = document.getElementById("hasilList");
-
     if (hasilList) {
         pasangTombolCetak();
         await tampilkanInfoUlangan(ulanganid);
@@ -21,109 +15,65 @@ document.addEventListener("DOMContentLoaded", async () => {
         mulaiPantau(ulanganid);
         return;
     }
-
     const hasilSiswa = document.getElementById("hasilSiswa");
-
     if (hasilSiswa) {
         await tampilkanHasilSiswa(ulanganid);
     }
-
 });
-
-
-// ======================================================
-// INFO ULANGAN
-// ======================================================
-
 async function tampilkanInfoUlangan(ulanganid) {
-
     try {
-
         const resInfo = await fetch(`api/hasil.php?aksi=info&ulanganid=${ulanganid}`);
         const hasilInfo = await resInfo.json();
-
         if (!hasilInfo.ok) {
             throw new Error(hasilInfo.pesan);
         }
-
         const data = hasilInfo.data;
-
         const namaUlangan =
             document.getElementById("namaUlangan");
-
         const namaMapel =
             document.getElementById("namaMapel");
-
         if (namaUlangan) {
             namaUlangan.textContent =
                 data.nama_ujian || "-";
         }
-
         if (namaMapel) {
             namaMapel.textContent =
                 data.nama_mapel || "-";
         }
-
     } catch (error) {
-
         console.error(
             "Gagal mengambil info ulangan:",
             error
         );
-
     }
-
 }
-
-
-// ======================================================
-// HASIL UNTUK GURU
-// ======================================================
-
 let daftarHasilGuru = [];
 let kkmGuru = 75;
-
 async function tampilkanHasil(ulanganid) {
-
     const skel = document.getElementById("hasilSkeleton");
     const tabel = document.querySelector(".hasil-table");
-
     if (skel) skel.hidden = false;
     if (tabel) tabel.hidden = true;
-
     try {
-
         const resHasil = await fetch(`api/hasil.php?aksi=daftar&ulanganid=${ulanganid}`);
         const hasilHasil = await resHasil.json();
-
         if (!hasilHasil.ok) {
             throw new Error(hasilHasil.pesan);
         }
-
         const data = hasilHasil.data || [];
-
         const kkm =
             hasilHasil.kkm ?? 75;
-
         kkmGuru = kkm;
-
         daftarHasilGuru = data;
-
         console.log("Data hasil:", data);
-
         const hasilList =
             document.getElementById("hasilList");
-
         if (!hasilList) return;
-
         hasilList.innerHTML = "";
-
         let sudahMengerjakan = 0;
         let belumMengerjakan = 0;
         let jumlahLulus = 0;
-
         if (!data || data.length === 0) {
-
             hasilList.innerHTML = `
                 <tr>
                     <td colspan="7" style="text-align:center;">
@@ -131,52 +81,38 @@ async function tampilkanHasil(ulanganid) {
                     </td>
                 </tr>
             `;
-
         } else {
-
             data.forEach((item, index) => {
-
                 const nama =
                     item.nama ||
                     "Nama tidak ditemukan";
-
                 const kelas =
                     item.kelas ||
                     "-";
-
                 const nilai =
                     item.nilai ?? "—";
-
                 const benarTxt =
                     item.benar ?? "—";
-
                 const salahTxt =
                     item.salah ?? "—";
-
                 const selesai =
                     item.waktuselesai != null ||
                     item.status === "selesai";
-
                 if (selesai) {
                     sudahMengerjakan++;
                 } else {
                     belumMengerjakan++;
                 }
-
                 let statusClass;
                 let statusText;
-
                 if (selesai) {
                     const lulus =
                         item.lulus != null
                             ? item.lulus
                             : Number(item.nilai) >= kkm;
-
                     if (lulus) jumlahLulus++;
-
                     statusClass =
                         lulus ? "lulus" : "tidak";
-
                     statusText =
                         lulus
                             ? "Lulus"
@@ -185,10 +121,8 @@ async function tampilkanHasil(ulanganid) {
                     statusClass = "belum";
                     statusText = "Belum Selesai";
                 }
-
                 const row =
                     document.createElement("tr");
-
                 row.innerHTML = `
                     <td>
                         ${String(index + 1).padStart(2, "0")}
@@ -220,62 +154,45 @@ async function tampilkanHasil(ulanganid) {
                         </span>
                     </td>
                 `;
-
                 hasilList.appendChild(row);
-
                 row.dataset.kelas = String(kelas);
-
             });
-
         }
-
         siapkanFilterKelas();
         terapkanFilterKelas();
         renderSebaranNilai(daftarHasilGuru);
-
         const totalSiswa =
             document.getElementById("totalSiswa");
-
         const sudah =
             document.getElementById("sudahMengerjakan");
-
         const belum =
             document.getElementById("belumMengerjakan");
-
         if (totalSiswa) {
             totalSiswa.textContent =
                 data?.length || 0;
         }
-
         if (sudah) {
             sudah.textContent =
                 sudahMengerjakan;
         }
-
         const lulusEl =
             document.getElementById("jumlahLulus");
-
         if (lulusEl) {
             lulusEl.textContent =
                 jumlahLulus;
         }
-
         const labelLulus =
             document.getElementById("labelLulus");
-
         if (labelLulus) {
             labelLulus.textContent =
                 `Lulus (KKM ${kkm})`;
         }
-
         if (belum) {
             belum.textContent =
                 belumMengerjakan;
         }
-
         const tombolCsvHasil =
             document.getElementById("btnCsvHasil");
-
         if (tombolCsvHasil && !tombolCsvHasil.dataset.pasang) {
             tombolCsvHasil.dataset.pasang = "1";
             tombolCsvHasil.addEventListener(
@@ -283,62 +200,34 @@ async function tampilkanHasil(ulanganid) {
                 () => unduhCsvHasil(ulanganid)
             );
         }
-
     } catch (error) {
-
         console.error(
             "Gagal mengambil hasil ulangan:",
             error
         );
-
         Notifikasi.gagal(
             "Gagal mengambil hasil ulangan:\n" +
             error.message
         );
-
     } finally {
-
         if (skel) skel.hidden = true;
         if (tabel) tabel.hidden = false;
-
     }
-
 }
-
-
-// ======================================================
-// CETAK, FILTER KELAS, SEBARAN NILAI (guru)
-// ======================================================
-
-// ======================================================
-// PANTAU LIVE (guru): polling siapa yang sedang mengerjakan
-// ======================================================
-
 let pantauTimer = null;
-
 async function muatPantau(ulanganid) {
-
     try {
-
         const res = await fetch(`api/hasil.php?aksi=pantau&ulanganid=${ulanganid}`);
         const hasil = await res.json();
-
         if (!hasil.ok) return;
-
         renderPantau(hasil);
-
-    } catch (err) { /* polling boleh gagal sesekali */ }
-
+    } catch (err) { }
 }
-
 function renderPantau(d) {
-
     const bagian = document.getElementById("pantauSekarang");
     if (bagian) bagian.hidden = false;
-
     const jumlahEl = document.getElementById("pantauJumlah");
     if (jumlahEl) jumlahEl.textContent = String(d.berlangsung.length);
-
     const wadah = document.getElementById("pantauDaftar");
     if (wadah) {
         if (!d.berlangsung.length) {
@@ -352,134 +241,89 @@ function renderPantau(d) {
                 </div>`).join("");
         }
     }
-
     const totalEl = document.getElementById("totalSiswa");
     if (totalEl) totalEl.textContent = String(d.total_siswa);
-
     const berjalanEl = document.getElementById("sedangBerlangsung");
     if (berjalanEl) berjalanEl.textContent = String(d.berlangsung.length);
-
     const sudahEl = document.getElementById("sudahMengerjakan");
     if (sudahEl) sudahEl.textContent = String(d.selesai);
-
     const belumEl = document.getElementById("belumMengerjakan");
     if (belumEl) belumEl.textContent = String(d.belum);
-
 }
-
 function mulaiPantau(ulanganid) {
-
     if (!document.getElementById("pantauSekarang")) return;
-
     muatPantau(ulanganid);
-
     if (pantauTimer) clearInterval(pantauTimer);
     pantauTimer = setInterval(() => muatPantau(ulanganid), 10000);
-
     window.addEventListener("pagehide", () => {
         if (pantauTimer) { clearInterval(pantauTimer); pantauTimer = null; }
     });
-
 }
-
 function pasangTombolCetak() {
-
     const tombol = document.getElementById("btnCetak");
     if (!tombol || tombol.dataset.pasang) return;
-
     tombol.dataset.pasang = "1";
-
     tombol.addEventListener("click", () => window.print());
-
 }
-
-
 function siapkanFilterKelas() {
-
     const select = document.getElementById("hasilFilterKelas");
     if (!select) return;
-
     if (!select.dataset.pasang) {
         select.addEventListener("change", terapkanFilterKelas);
         select.dataset.pasang = "1";
     }
-
     const terpilih = select.value;
-
     const unik = [...new Set(daftarHasilGuru.map(r => String(r.kelas ?? r.nama_kelas ?? "-")))]
         .sort((a, b) => a.localeCompare(b, "id"));
-
     select.innerHTML =
         `<option value="">Semua kelas</option>` +
         unik.map(k => `<option value="${escapeHTML(k)}">${escapeHTML(k)}</option>`).join("");
-
     if ([...select.options].some(op => op.value === terpilih)) {
         select.value = terpilih;
     }
-
 }
-
-
 function terapkanFilterKelas() {
-
     const select = document.getElementById("hasilFilterKelas");
     const hasilList = document.getElementById("hasilList");
     const hitung = document.getElementById("hasilFilterHitung");
-
     if (!select || !hasilList) return;
-
     const pilih = select.value;
     const baris = hasilList.querySelectorAll("tr[data-kelas]");
-
     let tampil = 0;
-
     baris.forEach(tr => {
         const cocok = !pilih || tr.dataset.kelas === pilih;
         tr.hidden = !cocok;
         if (cocok) tampil++;
     });
-
     if (hitung) {
         hitung.textContent =
             `Menampilkan ${tampil} dari ${baris.length} siswa`;
     }
-
 }
-
-
 function renderSebaranNilai(data) {
-
     const wadah = document.getElementById("sebaranNilai");
     const plot = document.getElementById("sebaranPlot");
-
     if (!wadah || !plot) return;
-
     const nilaiList = (data || [])
         .map(r => (r.nilai == null || r.nilai === "" ? NaN : Number(r.nilai)))
         .filter(v => Number.isFinite(v));
-
     if (nilaiList.length < 5) {
         wadah.hidden = true;
         plot.innerHTML = "";
         return;
     }
-
     const bin = new Array(10).fill(0);
-
     nilaiList.forEach(v => {
         let i = Math.floor(v / 10);
         if (i < 0) i = 0;
         if (i > 9) i = 9;
         bin[i]++;
     });
-
     const maks = Math.max(...bin, 1);
-
     const label = [
         "0–9", "10–19", "20–29", "30–39", "40–49",
         "50–59", "60–69", "70–79", "80–89", "90–100"
     ];
-
     plot.innerHTML = bin.map((n, i) => {
         const tinggi = Math.round((n / maks) * 100);
         return `<div class="sebaran-kolom" role="img" aria-label="Nilai ${label[i]}: ${n} siswa">
@@ -488,47 +332,29 @@ function renderSebaranNilai(data) {
             <span class="sebaran-label">${label[i]}</span>
         </div>`;
     }).join("");
-
     wadah.hidden = false;
-
     const bagianAnalitik = document.getElementById("analitik");
     if (bagianAnalitik) bagianAnalitik.hidden = false;
-
 }
-
-
-// ======================================================
-// ANALITIK UNTUK GURU
-// ======================================================
-
 let dataAnalitik = null;
-
 async function tampilkanAnalitik(ulanganid) {
-
     const bagian = document.getElementById("analitik");
     if (!bagian) return;
-
     try {
-
         const res = await fetch(`api/hasil.php?aksi=analitik&ulanganid=${ulanganid}`);
         const hasil = await res.json();
-
         if (!hasil.ok || !hasil.ada_data || !hasil.data.soal.length) {
             return;
         }
-
         dataAnalitik = hasil.data;
         const d = hasil.data;
-
         const angka = v => (v == null ? "—" : v);
-
         document.getElementById("analitikRingkas").innerHTML = `
             <div class="analitik-kartu"><span>Rata-rata</span><strong>${angka(d.rata2)}</strong></div>
             <div class="analitik-kartu"><span>Tertinggi</span><strong>${angka(d.tertinggi)}</strong></div>
             <div class="analitik-kartu"><span>Terendah</span><strong>${angka(d.terendah)}</strong></div>
             <div class="analitik-kartu"><span>Peserta</span><strong>${angka(d.n_peserta)}</strong></div>
         `;
-
         document.getElementById("analitikSoal").innerHTML = d.soal.map((soal, i) => {
             const pct = soal.pct_benar;
             const barOpsi = (soal.opsi || []).map(o => {
@@ -542,7 +368,6 @@ async function tampilkanAnalitik(ulanganid) {
                     <span class="an-jumlah">${o.dipilih} siswa</span>
                 </div>`;
             }).join("");
-
             return `<article class="an-soal">
                 <div class="an-soal-kepala">
                     <span class="an-nomor">${escapeHTML(String(soal.nomor ?? (i + 1)))}</span>
@@ -554,27 +379,16 @@ async function tampilkanAnalitik(ulanganid) {
                 ${soal.pengecoh_top ? `<span class="an-pengecoh">Pengecoh terbanyak: ${escapeHTML(String(soal.pengecoh_top.pilihan))} — ${escapeHTML(String(soal.pengecoh_top.isi || ""))} (${soal.pengecoh_top.dipilih} siswa)</span>` : ""}
             </article>`;
         }).join("");
-
         bagian.hidden = false;
-
         document.getElementById("btnCsv").addEventListener("click", () => unduhCsv(ulanganid));
-
     } catch (error) {
-
         console.error("Gagal mengambil analitik:", error);
-
     }
-
 }
-
-
 function unduhCsvHasil(ulanganid) {
-
     const pilih =
         (document.getElementById("hasilFilterKelas") || {}).value || "";
-
     const baris = [["no", "nama", "kelas", "benar", "salah", "kosong", "nilai", "status"]];
-
     daftarHasilGuru
         .filter(r => !pilih || String(r.kelas ?? "-") === pilih)
         .forEach((r, i) => {
@@ -596,11 +410,9 @@ function unduhCsvHasil(ulanganid) {
                 selesai ? (lulus ? "Lulus" : "Tidak Lulus") : "Belum Selesai",
             ]);
         });
-
     const isi = "\uFEFF" + baris.map(r =>
         r.map(sel => `"${String(sel).replace(/"/g, '""')}"`).join(";")
     ).join("\r\n");
-
     const blob = new Blob([isi], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -611,16 +423,10 @@ function unduhCsvHasil(ulanganid) {
         URL.revokeObjectURL(a.href);
         a.remove();
     }, 1000);
-
 }
-
-
 function unduhCsv(ulanganid) {
-
     if (!dataAnalitik) return;
-
     const baris = [["nomor", "pertanyaan", "persen_benar", "rata_detik", "opsi", "dipilih", "kunci"]];
-
     dataAnalitik.soal.forEach((soal, i) => {
         (soal.opsi || []).forEach(o => {
             baris.push([
@@ -634,11 +440,9 @@ function unduhCsv(ulanganid) {
             ]);
         });
     });
-
     const isi = "\uFEFF" + baris.map(r =>
         r.map(sel => `"${String(sel).replace(/"/g, '""')}"`).join(";")
     ).join("\r\n");
-
     const blob = new Blob([isi], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -649,54 +453,34 @@ function unduhCsv(ulanganid) {
         URL.revokeObjectURL(a.href);
         a.remove();
     }, 1000);
-
 }
-
-
-// ======================================================
-// HASIL SISWA SETELAH KLIK SELESAI
-// ======================================================
-
 async function tampilkanHasilSiswa(ulanganid) {
-
     try {
-
         pasangGayaHasilSiswa();
-
         document.body.classList.add("tampilan-hasil-siswa");
-
-        // hasil game hanya berlaku untuk ulangan ini
-        // (cegah nilai game lama terbawa ke ujian lain)
         const hasilGameRaw = JSON.parse(
             sessionStorage.getItem("hasil_game") || "null"
         );
-
         const hasilGame =
             hasilGameRaw &&
             Number(hasilGameRaw.ulanganid) === Number(ulanganid)
                 ? hasilGameRaw
                 : null;
-
         const soalUjian =
             JSON.parse(
                 sessionStorage.getItem("soal_ujian") || "[]"
             );
-
         const jawabanSiswa =
             JSON.parse(
                 sessionStorage.getItem("jawaban_siswa") || "{}"
             );
-
         const nama =
             sessionStorage.getItem("nama_siswa") || "-";
-
         const kelas =
             sessionStorage.getItem("kelas") || "-";
-
         let namaUlangan = "";
         let namaMapel = "";
         let kkm = null;
-
         try {
             const resInfo = await fetch(
                 `api/hasil.php?aksi=info&ulanganid=${ulanganid}`
@@ -707,14 +491,8 @@ async function tampilkanHasilSiswa(ulanganid) {
                 namaMapel = hasilInfo.data.nama_mapel || "";
                 kkm = hasilInfo.data.kkm ?? null;
             }
-        } catch (e) { /* info tambahan saja */ }
-
-
-        // ==========================================
-        // 1. RINGKASAN GAME (dari sesi, ulangan ini)
-        // ==========================================
+        } catch (e) { }
         if (hasilGame) {
-
             renderKHS({
                 nama, kelas, namaUlangan, namaMapel,
                 kkm,
@@ -724,32 +502,19 @@ async function tampilkanHasilSiswa(ulanganid) {
                 salah: Math.max(0, hasilGame.total - hasilGame.benar),
                 kosong: 0
             });
-
             tampilkanPembahasan(ulanganid);
             tampilkanEssaySiswa(ulanganid);
-
             return;
         }
-
-
-        // ==========================================
-        // 2. HITUNG LOKAL DARI SESI (ujian biasa)
-        // ==========================================
         if (soalUjian.length) {
-
             const punyaKunci = soalUjian.some(soal =>
                 (soal.jawaban || []).some(item =>
                     item && Object.prototype.hasOwnProperty.call(item, "benar")
                 )
             );
-
             if (!punyaKunci) {
-
-                // Ujian biasa model baru: kunci tidak ikut ke browser.
-                // Pakai angka resmi yang dihitung server saat simpan.
                 const jbRaw = sessionStorage.getItem("jumlah_benar");
                 const adaHitung = jbRaw !== null;
-
                 renderKHS({
                     nama, kelas, namaUlangan, namaMapel,
                     kkm,
@@ -759,29 +524,21 @@ async function tampilkanHasilSiswa(ulanganid) {
                     salah: adaHitung ? Number(sessionStorage.getItem("jumlah_salah")) : null,
                     kosong: adaHitung ? Number(sessionStorage.getItem("jumlah_kosong")) : null
                 });
-
                 tampilkanPembahasan(ulanganid);
                 tampilkanEssaySiswa(ulanganid);
-
                 return;
             }
-
             let jumlahBenar = 0;
             let jumlahDijawab = 0;
-
             soalUjian.forEach(soal => {
-
                 const jawaban = jawabanSiswa[soal.soalid];
-
                 if (jawaban) {
                     jumlahDijawab++;
                 }
-
                 const jawabanBenar =
                     (soal.jawaban || []).find(
                         item => item.benar === true
                     );
-
                 if (
                     jawaban &&
                     jawabanBenar &&
@@ -789,11 +546,8 @@ async function tampilkanHasilSiswa(ulanganid) {
                 ) {
                     jumlahBenar++;
                 }
-
             });
-
             const totalSoal = soalUjian.length;
-
             renderKHS({
                 nama, kelas, namaUlangan, namaMapel,
                 kkm,
@@ -805,28 +559,17 @@ async function tampilkanHasilSiswa(ulanganid) {
                 salah: jumlahDijawab - jumlahBenar,
                 kosong: totalSoal - jumlahDijawab
             });
-
             tampilkanPembahasan(ulanganid);
             tampilkanEssaySiswa(ulanganid);
-
             return;
         }
-
-
-        // ==========================================
-        // 3. FALLBACK: NILAI TERSIMPAN DI SERVER
-        //    (sesi kosong: tab baru / buka link hasil)
-        // ==========================================
         const resSaya = await fetch(
             `api/hasil.php?aksi=saya&ulanganid=${ulanganid}`
         );
         const hasilSaya = await resSaya.json();
         const data = hasilSaya.ok ? hasilSaya.data : null;
-
         if (data && data.nilai != null) {
-
             const poin = Number(data.poin) || 0;
-
             renderKHS({
                 nama: data.nama || nama,
                 kelas: data.kelas || kelas,
@@ -838,53 +581,34 @@ async function tampilkanHasilSiswa(ulanganid) {
                 salah: null,
                 kosong: null
             });
-
             tampilkanPembahasan(ulanganid);
             tampilkanEssaySiswa(ulanganid);
-
             return;
         }
-
         renderKHSKosong();
-
     } catch (error) {
-
         console.error(
             "Gagal menampilkan hasil siswa:",
             error
         );
-
     }
-
 }
-
-
-// ======================================================
-// RENDER KARTU KHS (dipakai semua jalur data siswa)
-// ======================================================
-
 function renderKHS(d) {
-
     const wadah = document.getElementById("hasilSiswa");
     if (!wadah) return;
-
     const barisInfo = [
         ["Nama", escapeHTML(d.nama)],
         ["Kelas", escapeHTML(d.kelas)]
     ];
-
     if (d.poinGame != null) {
         barisInfo.push(["Poin game", String(d.poinGame)]);
     }
-
     if (d.namaUlangan) {
         barisInfo.push(["Ulangan", escapeHTML(d.namaUlangan)]);
     }
-
     if (d.namaMapel) {
         barisInfo.push(["Mapel", escapeHTML(d.namaMapel)]);
     }
-
     const identitasHTML = barisInfo
         .map(([label, isi]) =>
             `<div class="khs-baris">
@@ -893,14 +617,11 @@ function renderKHS(d) {
             </div>`
         )
         .join("");
-
     const angka = v => (v == null ? "—" : v);
-
     const lulus =
         d.kkm != null && d.nilai != null
             ? Number(d.nilai) >= Number(d.kkm)
             : null;
-
     const chipKHS = lulus === null
         ? `<span class="khs-status">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg>
@@ -915,11 +636,9 @@ function renderKHS(d) {
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                     Tidak Lulus
                 </span>`;
-
     if (d.kkm != null) {
         barisInfo.push(["KKM", String(d.kkm)]);
     }
-
     wadah.innerHTML = `
 
         <div class="khs-kartu">
@@ -983,23 +702,13 @@ function renderKHS(d) {
         </div>
 
     `;
-
     animasiSkor(
         document.getElementById("khsSkor"),
         d.nilai
     );
-
 }
-
-
-// ======================================================
-// PEMBAHASAN SOAL (hanya jika guru membuka akses)
-// ======================================================
-
 async function tampilkanPembahasan(ulanganid) {
-
     let hasil = null;
-
     try {
         const res = await fetch(
             `api/hasil.php?aksi=review&ulanganid=${ulanganid}`
@@ -1008,27 +717,20 @@ async function tampilkanPembahasan(ulanganid) {
     } catch (e) {
         return;
     }
-
     if (!hasil || !hasil.ok || !hasil.dibuka || !hasil.soal.length) {
         return;
     }
-
     const kartu = document.querySelector("#hasilSiswa .khs-kartu");
     if (!kartu) return;
-
     const aksi = kartu.querySelector(".khs-aksi");
     if (!aksi) return;
-
     const normalTeks = s =>
         String(s == null ? "" : s).trim().toLowerCase().replace(/\s+/g, " ");
-
     const daftar = hasil.soal.map((soal, i) => {
         const tipe = soal.tipe || "pilihan ganda";
         const labelTipe = tipe === "kompleks" ? "Kompleks"
             : tipe === "isian" ? "Isian"
             : tipe === "bs" ? "Benar-Salah" : "Pilihan Ganda";
-
-        // ---- isian: bandingkan teks, tampilkan jawaban + daftar diterima
         if (tipe === "isian") {
             const diterima = (soal.opsi || []).filter(o => o.benar === true || o.benar === 1 || o.benar === "t");
             const milikku = soal.jawaban_siswa != null ? String(soal.jawaban_siswa) : null;
@@ -1054,8 +756,6 @@ async function tampilkanPembahasan(ulanganid) {
                 <ul class="khs-opsi-daftar">${daftarHTML}</ul>
             </article>`;
         }
-
-        // ---- opsi (pg / kompleks / bs)
         const daftarKunci = (soal.opsi || [])
             .filter(o => o.benar === true || o.benar === 1 || o.benar === "t")
             .map(o => String(o.pilihan));
@@ -1073,7 +773,6 @@ async function tampilkanPembahasan(ulanganid) {
             milikkuArr.slice().sort().join("|") === daftarKunci.slice().sort().join("|");
         const status = !milikkuAda ? "kosong" : (benar ? "benar" : "salah");
         const labelStatus = status === "benar" ? "Benar" : status === "salah" ? "Salah" : "Tidak dijawab";
-
         const opsiHTML = (soal.opsi || []).map(o => {
             const pil = String(o.pilihan);
             const isKunci = daftarKunci.indexOf(pil) >= 0;
@@ -1092,7 +791,6 @@ async function tampilkanPembahasan(ulanganid) {
                 ${tanda}
             </li>`;
         }).join("");
-
         return `<article class="khs-soal khs-soal--${status}">
             <div class="khs-soal-kepala">
                 <span class="khs-nomor">${escapeHTML(String(soal.nomor ?? (i + 1)))}</span>
@@ -1104,13 +802,11 @@ async function tampilkanPembahasan(ulanganid) {
             <ul class="khs-opsi-daftar">${opsiHTML}</ul>
         </article>`;
     }).join("");
-
     const bagian = document.createElement("section");
     bagian.className = "khs-bahasan";
     bagian.setAttribute("aria-label", "Pembahasan soal");
     bagian.innerHTML = `<div id="khsDaftarBahasan" hidden>${daftar}</div>`;
     kartu.appendChild(bagian);
-
     const tombol = document.createElement("button");
     tombol.type = "button";
     tombol.className = "khs-tombol";
@@ -1119,9 +815,7 @@ async function tampilkanPembahasan(ulanganid) {
     tombol.setAttribute("aria-controls", "khsDaftarBahasan");
     tombol.textContent = "Lihat Soal";
     aksi.appendChild(tombol);
-
     const daftarEl = bagian.querySelector("#khsDaftarBahasan");
-
     function setBuka(buka) {
         daftarEl.hidden = !buka;
         tombol.setAttribute("aria-expanded", buka ? "true" : "false");
@@ -1130,28 +824,17 @@ async function tampilkanPembahasan(ulanganid) {
             bagian.scrollIntoView({ block: "start" });
         }
     }
-
     tombol.addEventListener("click", () => setBuka(daftarEl.hidden));
-
     try {
         const mauBuka = new URLSearchParams(location.search).get("pembahasan") === "1";
         if (mauBuka) {
             setBuka(true);
         }
-    } catch (e) { /* abaikan */ }
-
+    } catch (e) { }
 }
-
-
-// ======================================================
-// KARTU KETIKA SISWA BELUM MENGERJAKAN ULANGAN INI
-// ======================================================
-
 function renderKHSKosong() {
-
     const wadah = document.getElementById("hasilSiswa");
     if (!wadah) return;
-
     wadah.innerHTML = `
 
         <div class="khs-kartu">
@@ -1176,24 +859,13 @@ function renderKHSKosong() {
         </div>
 
     `;
-
 }
-
-
-// ======================================================
-// GAYA TAMPILAN HASIL SISWA
-// ======================================================
-
 function pasangGayaHasilSiswa() {
-
     if (document.getElementById("gayaHasilSiswa")) {
         return;
     }
-
     const gaya = document.createElement("style");
-
     gaya.id = "gayaHasilSiswa";
-
     gaya.textContent = `
 
         body.tampilan-hasil-siswa {
@@ -1730,113 +1402,66 @@ function pasangGayaHasilSiswa() {
         }
 
     `;
-
     document.head.appendChild(gaya);
-
 }
-
-
-// ======================================================
-// ANIMASI ANGKA NILAI (hormati preferensi kurangi gerak)
-// ======================================================
-
 function animasiSkor(elemen, target) {
-
     if (!elemen) return;
-
     const kurangGerak =
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
     if (kurangGerak || !(target > 0)) {
         elemen.textContent = target;
         return;
     }
-
     const mulai = performance.now();
     const durasi = 700;
-
     elemen.textContent = "0";
-
     function langkah(waktu) {
-
         const p = Math.min(1, (waktu - mulai) / durasi);
         const ease = 1 - Math.pow(1 - p, 3);
-
         elemen.textContent =
             Math.round(target * ease);
-
         if (p < 1) {
             requestAnimationFrame(langkah);
         }
-
     }
-
     requestAnimationFrame(langkah);
-
 }
-
-
-// ======================================================
-// ESCAPE HTML
-// ======================================================
-
 function escapeHTML(text) {
-
     return String(text)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#039;");
-
 }
-
-
-// ======================================================
-// KOREKSI ESSAY (guru)
-// ======================================================
-
 async function tampilkanKoreksiEssay(ulanganid) {
-
     const wadah = document.getElementById("koreksiEssay");
     const daftar = document.getElementById("koreksiDaftar");
     if (!wadah || !daftar) return;
-
     try {
-
         const res = await fetch(`api/hasil.php?aksi=koreksi-daftar&ulanganid=${ulanganid}`);
         const hasil = await res.json();
-
         if (!hasil.ok || !hasil.ada_essay) {
             wadah.hidden = true;
             return;
         }
-
         wadah.hidden = false;
-
         if (!hasil.siswa.length) {
             daftar.innerHTML = '<p class="koreksi-kosong">Belum ada siswa yang mengirim jawaban essay.</p>';
             return;
         }
-
         daftar.innerHTML = "";
-
         hasil.siswa.forEach((siswa) => {
-
             const kartu = document.createElement("div");
             kartu.className = "koreksi-kartu";
-
             const semuaSudah = (siswa.jawaban || []).every((j) => j.nilai_koreksi != null);
-
             let html =
                 `<div class="koreksi-kepala">
                     <strong>${escapeHTML(siswa.nama)}</strong>
                     <span>${escapeHTML(siswa.kelas || "-")}</span>
                     <span class="koreksi-chip ${semuaSudah ? "koreksi-chip--sudah" : ""}">${semuaSudah ? "Sudah dikoreksi" : "Menunggu koreksi"}</span>
                 </div>`;
-
             (siswa.jawaban || []).forEach((j) => {
-
                 html +=
                     `<div class="koreksi-soal" data-soalid="${j.soalid}">
                         <p class="koreksi-soal-pertanyaan">Jawaban siswa:</p>
@@ -1853,30 +1478,21 @@ async function tampilkanKoreksiEssay(ulanganid) {
                             <button type="button" class="koreksi-simpan">Simpan</button>
                         </div>
                     </div>`;
-
             });
-
             kartu.innerHTML = html;
-
             kartu.querySelectorAll(".koreksi-soal").forEach((blok) => {
-
                 const tombol = blok.querySelector(".koreksi-simpan");
                 tombol.addEventListener("click", async () => {
-
                     const nilaiInput = blok.querySelector(".koreksi-nilai");
                     const komenInput = blok.querySelector(".koreksi-komentar");
                     const nilai = nilaiInput.value === "" ? null : Number(nilaiInput.value);
-
                     if (nilai == null || Number.isNaN(nilai) || nilai < 0 || nilai > 100) {
                         Notifikasi.gagal("Nilai essay harus 0-100.");
                         nilaiInput.focus();
                         return;
                     }
-
                     tombol.disabled = true;
-
                     try {
-
                         const res2 = await fetch("api/ujian.php?aksi=koreksi", {
                             method: "POST",
                             headers: { "Content-Type": "application/json" },
@@ -1888,13 +1504,10 @@ async function tampilkanKoreksiEssay(ulanganid) {
                                 komentar: komenInput.value
                             })
                         });
-
                         const hasil2 = await res2.json();
-
                         if (!hasil2.ok) {
                             throw new Error(hasil2.pesan || "gagal menyimpan koreksi");
                         }
-
                         const chip = kartu.querySelector(".koreksi-chip");
                         const isiUlang = (kartu.querySelectorAll(".koreksi-nilai"));
                         const semuaTerisi = [...isiUlang].every((i) => i.value !== "");
@@ -1902,60 +1515,33 @@ async function tampilkanKoreksiEssay(ulanganid) {
                             chip.textContent = semuaTerisi ? "Sudah dikoreksi" : "Menunggu koreksi";
                             chip.classList.toggle("koreksi-chip--sudah", semuaTerisi);
                         }
-
                         const barisNilai = kartu.querySelector(".koreksi-nilai-uji");
                         if (barisNilai) barisNilai.textContent = hasil2.nilai;
-
                         Notifikasi.sukses(`Nilai essay ${siswa.nama} tersimpan. Nilai ujian: ${hasil2.nilai}`);
-
                     } catch (err) {
-
                         Notifikasi.gagal("Gagal menyimpan: " + err.message);
-
                     }
-
                     tombol.disabled = false;
-
                 });
-
             });
-
             daftar.appendChild(kartu);
-
         });
-
     } catch (err) {
-
         console.error("Gagal memuat koreksi essay:", err);
         wadah.hidden = true;
-
     }
-
 }
-
-
-// ======================================================
-// KARTU ESSAY SISWA (nilai koreksi + komentar guru)
-// ======================================================
-
 async function tampilkanEssaySiswa(ulanganid) {
-
     const wadah = document.getElementById("hasilSiswa");
     if (!wadah) return;
-
     try {
-
         const res = await fetch(`api/hasil.php?aksi=saya&ulanganid=${ulanganid}`);
         const hasil = await res.json();
         if (!hasil.ok || !hasil.data || !Array.isArray(hasil.data.essay) || !hasil.data.essay.length) return;
-
         const box = document.createElement("div");
         box.className = "khs-essay";
-
         let html = '<h2>Jawaban Uraian (Essay)</h2>';
-
         hasil.data.essay.forEach((e) => {
-
             html +=
                 `<div class="khs-essay-kartu" data-soalid="${e.soalid}">
                     <p class="khs-essay-pertanyaan">${escapeHTML(e.pertanyaan)}</p>
@@ -1967,12 +1553,8 @@ async function tampilkanEssaySiswa(ulanganid) {
                            </div>`
                         : '<span class="khs-essay-chip">Menunggu koreksi guru</span>'}
                 </div>`;
-
         });
-
         box.innerHTML = html;
         wadah.appendChild(box);
-
-    } catch (err) { /* kartu tambahan saja */ }
-
+    } catch (err) { }
 }

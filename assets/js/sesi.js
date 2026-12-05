@@ -1,9 +1,6 @@
-// jaga session: response api {ok:false,pesan:'belum login'} -> toast + redirect login.
-// set window.SESI_URL_LOGIN sebelum script ini kalau halaman punya tujuan login khusus.
 (function () {
   var asli = window.fetch;
   var sudahRedirect = false;
-
   window.fetch = function () {
     var args = arguments;
     return asli.apply(this, args).then(function (res) {

@@ -1,6 +1,5 @@
 <?php
 require_once __DIR__ . '/sesi.php';
-// session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
 session_write_close();
 require __DIR__ . '/koneksi.php';
 if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'siswa') {
@@ -27,11 +26,9 @@ $nama = $_SESSION['nama'] ?? 'Siswa';
   padding:11px 17px;border:var(--bd);border-radius:10px;text-decoration:none;
 }
 .lewati:focus-visible{inset-block-start:12px;outline:3px solid var(--ink-line,var(--ink));outline-offset:3px}
-
 .stage--lebar{max-inline-size:min(100%,760px);align-content:start;padding-block-start:clamp(72px,9vw,104px)}
 .panel--datar{transform:none;width:100%;margin-block-start:0}
 .panel--datar:hover,.panel--datar:focus-within{transform:none;box-shadow:var(--shadow)}
-
 .kepala{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-block-end:24px}
 .kepala__nama{font-family:var(--display);font-weight:800;font-size:clamp(1.75rem,4.5vw,2.3rem);line-height:1.02;letter-spacing:-.03em;margin:0;text-wrap:balance}
 .kepala__aksi{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
@@ -46,22 +43,18 @@ $nama = $_SESSION['nama'] ?? 'Siswa';
 }
 .kembali-inline svg{width:15px;height:15px;flex:none}
 .kembali-inline:active{transform:translate(2px,2px);box-shadow:none}
-
 .profil-inti{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}
 .pratinjau{background:var(--cream);border:var(--bd);border-radius:16px;padding:22px 16px;text-align:center;box-shadow:5px 5px 0 var(--ink-shade,var(--ink))}
 .pratinjau svg{width:min(100%,190px);height:auto}
 .pratinjau__nama{font-family:var(--display);font-weight:800;font-size:1.2rem;margin:12px 0 2px;overflow-wrap:anywhere}
 .pratinjau__kelas{color:var(--ink-soft);font-size:.88rem;font-weight:600}
-
 .statistik{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
 .stat{background:var(--paper);border:var(--bd);border-radius:14px;padding:14px 12px;text-align:center;min-width:0}
 .stat span{display:block;font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
 .stat strong{font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1;font-variant-numeric:tabular-nums}
-
 fieldset.pilih{border:0;margin:0 0 20px;padding:0;min-width:0}
 fieldset.pilih legend{font-family:var(--display);font-weight:800;font-size:1.05rem;letter-spacing:-.015em;padding:0;margin-bottom:12px}
 .contoh{display:flex;gap:10px;flex-wrap:wrap}
-
 .pilihan{position:relative;display:inline-flex;align-items:center;gap:9px;min-block-size:44px;padding:8px 14px 8px 10px;border:var(--bd);border-radius:12px;background:var(--paper);cursor:pointer;font-weight:700;font-size:.9rem;touch-action:manipulation}
 .pilihan input{position:absolute;opacity:0;inline-size:1px;block-size:1px}
 .pilihan:hover{background:var(--cream)}
@@ -70,7 +63,6 @@ fieldset.pilih legend{font-family:var(--display);font-weight:800;font-size:1.05r
 .titik{flex:none;width:26px;height:26px;border-radius:999px;border:2px solid var(--ink-line,var(--ink))}
 .mini{flex:none;width:44px;line-height:0}
 .mini svg{width:100%;height:auto}
-
 .aksi{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
 .chip-koin{
   flex:none;display:inline-flex;align-items:center;gap:8px;
@@ -78,18 +70,13 @@ fieldset.pilih legend{font-family:var(--display);font-weight:800;font-size:1.05r
   background:var(--paper);border:var(--bd);border-radius:999px;padding:8px 16px;white-space:nowrap;
   box-shadow:3px 3px 0 var(--ink-shade,var(--ink));font-variant-numeric:tabular-nums;
 }
-
 .chip-koin span[aria-hidden="true"]{color:#B8860B;font-size:1.1em;line-height:1}
-
 .pratinjau svg{animation:apung 3s ease-in-out infinite}
-
 @keyframes apung{
   0%,100%{transform:translateY(0)}
   50%{transform:translateY(-8px)}
 }
-
 .toko{margin-top:26px}
-
 .progres{margin-top:26px}
 .progres__kepala{margin-bottom:14px}
 .progres__judul{font-family:var(--display);font-weight:800;font-size:1.3rem;letter-spacing:-.02em;margin:0}
@@ -133,7 +120,6 @@ fieldset.pilih legend{font-family:var(--display);font-weight:800;font-size:1.05r
 }
 .toko-beli:active{transform:translate(2px,2px);box-shadow:none}
 .toko-beli:focus-visible{outline:3px solid var(--ink-line,var(--ink));outline-offset:2px}
-
 .keamanan{margin-top:26px}
 .keamanan__kepala{margin-bottom:14px}
 .keamanan__judul{font-family:var(--display);font-weight:800;font-size:1.3rem;letter-spacing:-.02em;margin:0}
@@ -144,7 +130,6 @@ fieldset.pilih legend{font-family:var(--display);font-weight:800;font-size:1.05r
 }
 .keamanan__form .field:last-of-type{margin-block-end:14px}
 .keamanan__form .aksi{margin-top:0;margin-block-end:20px}
-
 @media (prefers-reduced-motion:reduce){
   .pratinjau svg{animation:none}
 }
@@ -159,7 +144,6 @@ fieldset.pilih legend{font-family:var(--display);font-weight:800;font-size:1.05r
 .btn--kuning{background:var(--yellow);color:var(--ink);box-shadow:5px 5px 0 var(--ink-shade,var(--ink))}
 .btn:active{transform:translate(2px,2px);box-shadow:none}
 .btn:focus-visible{outline:3px solid var(--ink-line,var(--ink));outline-offset:3px}
-
 @media (max-width:600px){
   .profil-inti{grid-template-columns:1fr}
   .kepala{flex-direction:column}
@@ -315,13 +299,11 @@ fieldset.pilih legend{font-family:var(--display);font-weight:800;font-size:1.05r
   const form = document.getElementById("formPassword");
   if (!form) return;
   const btn = document.getElementById("btnGantiPassword");
-
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
     const lama = document.getElementById("pwLama").value;
     const baru = document.getElementById("pwBaru").value;
     const ulangi = document.getElementById("pwUlangi").value;
-
     if (!lama || !baru || !ulangi) {
       if (window.TombolLoading) TombolLoading.mati(btn);
       Notifikasi.gagal("Semua kolom password wajib diisi.");
@@ -337,7 +319,6 @@ fieldset.pilih legend{font-family:var(--display);font-weight:800;font-size:1.05r
       Notifikasi.gagal("Konfirmasi password baru tidak sama.");
       return;
     }
-
     try {
       const res = await fetch("api/profil.php?aksi=ganti_password", {
         method: "POST",

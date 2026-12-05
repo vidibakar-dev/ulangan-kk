@@ -1,7 +1,6 @@
 <?php
 require_once __DIR__ . '/sesi.php';
 require_once __DIR__ . '/kelas.php';
-// session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
 session_write_close();
 if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'guru') {
   header('Location: login-guru.php');
@@ -79,7 +78,6 @@ if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'guru') {
     gap: 16px;
     margin-bottom: 35px;
 }
-
 .ulangan-form-card .form-card-top span {
     color: var(--ink-soft);
     font-size: 14px;
@@ -94,17 +92,13 @@ if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'guru') {
 .question-badge {
     width: 55px;
     height: 55px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     background: var(--yellow);
     color: var(--ink);
-
     border: var(--bd);
     border-radius: 14px;
-
     font-family: var(--display);
     font-size: 22px;
     font-weight: 800;
@@ -122,23 +116,16 @@ if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'guru') {
 .buat-ulangan input,
 .buat-ulangan select,
 .buat-ulangan textarea {
-
     width: 100%;
     box-sizing: border-box;
-
     border: var(--bd);
     border-radius: 12px;
-
     background: var(--cream);
     color: var(--ink);
-
     padding: 14px 16px;
-
     font-family: var(--ui);
     font-size: 15px;
-
     outline: none;
-
     transition: .2s ease;
 }
 .buat-ulangan input {
@@ -179,10 +166,8 @@ if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'guru') {
     justify-content: flex-end;
     align-items: center;
     gap: 15px;
-
     margin-top: 35px;
     padding-top: 25px;
-
     border-top: 1px solid #ddd;
 }
 .buat-ulangan .cancel-btn {
@@ -190,26 +175,19 @@ if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'guru') {
     font-size: 15px;
     font-weight: 700;
     text-decoration: none;
-
     padding: 13px 20px;
 }
 .buat-ulangan .save-btn {
     border: var(--bd);
     border-radius: 12px;
-
     background: var(--yellow);
     color: var(--ink);
-
     padding: 14px 22px;
-
     font-family: var(--ui);
     font-size: 15px;
     font-weight: 800;
-
     cursor: pointer;
-
     box-shadow: 4px 4px 0 var(--line);
-
     transition: .2s ease;
 }
 .buat-ulangan .save-btn:hover {
@@ -217,67 +195,50 @@ if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'guru') {
     box-shadow: 6px 6px 0 var(--line);
 }
 @media (max-width:900px) {
-
     .buat-ulangan {
         padding-top: 30px;
     }
-
     .ulangan-header {
         flex-direction: column;
     }
-
     .ulangan-header h1 {
         font-size: 45px;
         letter-spacing: -2px;
     }
-
     .ulangan-form-card {
         padding: 25px;
     }
-
     .buat-ulangan input[type="datetime-local"],
     .buat-ulangan input[type="date"],
     .buat-ulangan input[type="time"] {
         padding: 12px 8px;
     }
-
     .buat-ulangan input[type="datetime-local"]::-webkit-calendar-picker-indicator,
     .buat-ulangan input[type="date"]::-webkit-calendar-picker-indicator,
     .buat-ulangan input[type="time"]::-webkit-calendar-picker-indicator {
         display: none;
     }
 }
-
     .buat-ulangan .form-footer {
         flex-direction: column-reverse;
         align-items: stretch;
     }
-
     .buat-ulangan .save-btn,
     .buat-ulangan .cancel-btn {
         text-align: center;
     }
-
 }
 .btn-back {
     color: var(--ink);
-
     font-size: 15px;
     font-weight: 700;
-
     text-decoration: none;
-
     border: var(--bd);
     border-radius: 12px;
-
     padding: 12px 18px;
-
     background: var(--paper);
-
     box-shadow: 4px 4px 0 var(--line);
-
     white-space: nowrap;
-
     transition: .2s ease;
 }
 .btn-back:hover {

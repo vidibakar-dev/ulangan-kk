@@ -35,11 +35,6 @@ $og_gambar = $og_skema . '://' . $og_host . '/assets/img/icon-512.png';
 <link rel="stylesheet" href="assets/css/gerak.css?v=1">
 <script defer src="assets/js/gerak.js?v=1"></script>
 <script>
-/* Tirai pembuka hanya boleh tampil SEKALI per sesi tab.
-   Ditulis inline dan di <head> supaya kelasnya sudah menempel SEBELUM
-   tirai dilukis — kalau ditaruh di gerak.js (defer) akan ada kedipan
-   satu frame. Kalau sessionStorage diblokir (mode privat ketat), cukup
-   lewati tanpa error: tirai tetap muncul, aplikasi tetap jalan. */
 (function () {
   try {
     var kunci = "ujianku-tirai";
@@ -48,13 +43,11 @@ $og_gambar = $og_skema . '://' . $og_host . '/assets/img/icon-512.png';
     } else {
       sessionStorage.setItem(kunci, "1");
     }
-  } catch (e) { /* diam saja */ }
+  } catch (e) { }
 })();
 </script>
 </head>
 <body>
-<!-- Tirai pembuka. Murni CSS: terbuka sendiri walaupun JS mati, dan
-     pointer-events:none jadi tidak pernah menghalangi klik. -->
 <div class="gerak-tirai" aria-hidden="true">
   <div class="gerak-tirai__isi">
     <span class="gerak-tirai__mark">

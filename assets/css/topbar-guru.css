@@ -1,4 +1,3 @@
-/* navbar guru — dipakai halaman turunan guru (pilih/kelola/jadwal/hasil/buat) */
 .gtop{
   position:sticky;inset-block-start:0;z-index:30;
   background:#FFD60A;
@@ -7,9 +6,6 @@
 .gtop__in{
   max-width:1400px;margin:0 auto;box-sizing:border-box;
   display:flex;align-items:center;justify-content:space-between;gap:14px;
-  /* boleh wrap selalu: menu guru (Dasbor/Kelola Soal/Hasil/Log Out)
-     tidak muat di 601px, dan dulu baru hilang di <=600px. Wrap
-     tanpa syarat membuat batas breakpoint tidak lagi menentukan. */
   flex-wrap:wrap;row-gap:8px;
   padding:10px clamp(16px,4vw,40px);
 }
@@ -41,7 +37,6 @@
   box-shadow:2px 2px 0 #0E0E0E;
 }
 .gtop__out:hover{background:#FFFFFF;transform:translate(-1px,-1px);box-shadow:3px 3px 0 #0E0E0E;}
-
 @media (max-width:600px){
   .gtop__nav{gap:10px;}
   .gtop__nav a.gtop__hide-m{display:none;}

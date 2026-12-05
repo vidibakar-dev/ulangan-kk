@@ -1,31 +1,3 @@
-#Requires -Version 5.1
-<#
-  unggah-dist.ps1 - unggah isi folder dist\ ke hosting lewat FTP.
-
-  Dibuat untuk hosting bersama (cPanel / DirectAdmin / ByetHost / InfinityFree).
-  Tidak perlu FileZilla, tidak perlu klik-klik. Folder dibuat otomatis.
-
-  Pakai:
-    powershell -ExecutionPolicy Bypass -File .\unggah-dist.ps1 `
-      -Server "ftpupload.net" -Pengguna "if0_12345678" -Sandi "rahasia" `
-      -Tujuan "htdocs" -Domain "https://ujianku.rf.gd"
-
-  Lihat-lihat dulu tanpa mengunggah apa pun (aman):
-      ... -Uji
-
-  Parameter:
-    -Server    alamat FTP (tanpa ftp://). Contoh: ftpupload.net / ftp.domainmu.com
-    -Pengguna  username FTP
-    -Sandi     password FTP
-    -Tujuan    folder akar web di hosting. Umumnya: htdocs / public_html / www
-               /httpdocs. Kalau ragu, jalankan -Uji dulu dan lihat daftar folder.
-    -Port      default 21
-    -Lokal     default dist
-    -Domain    opsional. Kalau diisi, setelah unggah skrip memeriksa domainnya.
-    -Tls       pakai FTP-over-TLS (kalau hosting mewajibkan)
-    -Uji       hanya menampilkan rencana, tidak mengunggah
-    -Timpa     unggah ulang semua berkas (default: lewati yang ukurannya sama)
-#>
 param(
   [Parameter(Mandatory = $true)][string]$Server,
   [Parameter(Mandatory = $true)][string]$Pengguna,
@@ -38,23 +10,17 @@ param(
   [switch]$Uji,
   [switch]$Timpa
 )
-
 $ErrorActionPreference = "Stop"
-
 if (-not (Test-Path $Lokal)) {
   throw "Folder '$Lokal' tidak ada. Jalankan dulu: powershell -ExecutionPolicy Bypass -File .\kemas-deploy.ps1"
 }
-
 $akar = (Resolve-Path $Lokal).Path
 $berkas = Get-ChildItem $akar -Recurse -File | Sort-Object FullName
 if (-not $berkas) { throw "Folder '$Lokal' kosong." }
-
 $kred = New-Object System.Net.NetworkCredential($Pengguna, $Sandi)
 $basis = "ftp://{0}:{1}" -f $Server, $Port
 if ($Tls) { [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.SecurityProtocolType]::Tls12 }
-
 $Tujuan = $Tujuan.Trim('/')
-
 function Ftp-BuatRequest([string]$jalur, [string]$metode) {
   $r = [System.Net.FtpWebRequest]::Create("$basis/$jalur")
   $r.Credentials = $kred
@@ -67,7 +33,6 @@ function Ftp-BuatRequest([string]$jalur, [string]$metode) {
   $r.ReadWriteTimeout = 90000
   return $r
 }
-
 function Ftp-Ada([string]$jalur) {
   try {
     $r = Ftp-BuatRequest $jalur ([System.Net.WebRequestMethods+Ftp]::ListDirectory)
@@ -75,7 +40,6 @@ function Ftp-Ada([string]$jalur) {
     return $true
   } catch { return $false }
 }
-
 function Ftp-Ukuran([string]$jalur, [string]$namaBerkas) {
   try {
     $r = Ftp-BuatRequest $jalur ([System.Net.WebRequestMethods+Ftp]::ListDirectoryDetails)
@@ -90,7 +54,6 @@ function Ftp-Ukuran([string]$jalur, [string]$namaBerkas) {
     return -1
   } catch { return -1 }
 }
-
 function Ftp-Folder([string]$jalur) {
   if ([string]::IsNullOrWhiteSpace($jalur)) { return }
   $tumbuh = ""
@@ -108,7 +71,6 @@ function Ftp-Folder([string]$jalur) {
     }
   }
 }
-
 function Ftp-Unggah([string]$lokal, [string]$remote) {
   $r = Ftp-BuatRequest $remote ([System.Net.WebRequestMethods+Ftp]::UploadFile)
   $isi = [System.IO.File]::ReadAllBytes($lokal)
@@ -121,15 +83,12 @@ function Ftp-Unggah([string]$lokal, [string]$remote) {
   $resp.Close()
   return $kode
 }
-
-# ---------- rencana ----------
 Write-Host ""
 Write-Host "Unggah ke : $Server`:$Port" -ForegroundColor Cyan
 Write-Host "Akar web  : /$Tujuan"
 Write-Host "Sumber    : $akar"
 Write-Host "Berkas    : $($berkas.Count)"
 Write-Host ""
-
 if ($Uji) {
   Write-Host "MODE UJI - tidak ada yang diunggah. Rencananya:" -ForegroundColor Yellow
   $folder = @()
@@ -147,8 +106,6 @@ if ($Uji) {
   Write-Host "Untuk benar-benar mengunggah, ulangi tanpa -Uji."
   exit 0
 }
-
-# ---------- cek koneksi ----------
 Write-Host "Menghubungi server..." -NoNewline
 try {
   $null = Ftp-Ada $Tujuan
@@ -156,10 +113,7 @@ try {
 } catch {
   throw "Tidak bisa masuk ke FTP. Periksa Server/Pengguna/Sandi/Port. Pesan: $($_.Exception.Message)"
 }
-
 Ftp-Folder $Tujuan
-
-# ---------- unggah ----------
 $sukses = 0; $lewat = 0; $gagal = @()
 $i = 0
 foreach ($f in $berkas) {
@@ -168,7 +122,6 @@ foreach ($f in $berkas) {
   $rtr = "$Tujuan/$rel"
   $d = ($rtr -split '/')[0..(($rtr -split '/').Count - 2)] -join '/'
   if ($d) { Ftp-Folder $d }
-
   if (-not $Timpa) {
     $ukuranRemote = Ftp-Ukuran $d $f.Name
     if ($ukuranRemote -eq $f.Length) {
@@ -177,7 +130,6 @@ foreach ($f in $berkas) {
       continue
     }
   }
-
   try {
     $kode = Ftp-Unggah $f.FullName $rtr
     Write-Host ("   [ok  ] {0}  ({1})" -f $rel, $kode) -ForegroundColor Green
@@ -187,15 +139,12 @@ foreach ($f in $berkas) {
     $gagal += $rel
   }
 }
-
 Write-Host ""
 Write-Host ("Selesai. terunggah: {0}, dilewati: {1}, gagal: {2}" -f $sukses, $lewat, $gagal.Count) -ForegroundColor Cyan
 if ($gagal.Count) {
   Write-Host "Berkas yang gagal:" -ForegroundColor Red
   $gagal | ForEach-Object { Write-Host "   $_" }
 }
-
-# ---------- periksa hasil ----------
 if ($Domain) {
   $Domain = $Domain.TrimEnd('/')
   Write-Host ""

@@ -1,27 +1,13 @@
 <?php
-// sambungan php ke supabase lewat rest api. tanpa composer.
-// cara pakai: require 'koneksi.php'; lalu panggil sb_rpc / sb_ambil.
-
 $lokasi_config = __DIR__ . '/config.php';
-
-// ------------------------------------------------------------
-// Sumber kredensial Supabase, urutan prioritas:
-//   1. variabel lingkungan (SUPABASE_URL + SUPABASE_KEY/SUPABASE_SERVICE_KEY)
-//      -> untuk hosting seperti Render/VPS, key tidak perlu ditulis di file.
-//   2. config.php -> cara lokal yang sudah dipakai (berisi service_role).
-//   3. .env -> hanya SUPABASE_SERVICE_KEY, karena .env lama menyimpan anon key
-//      yang ditolak RLS. Anon key TIDAK boleh dipakai server.
-// ------------------------------------------------------------
 $env_url = getenv('SUPABASE_URL');
 $env_key = getenv('SUPABASE_KEY');
 if (!$env_key) $env_key = getenv('SUPABASE_SERVICE_KEY');
-
 if (file_exists($lokasi_config)) {
   $config = require $lokasi_config;
   if (!$env_url) $env_url = $config['url'] ?? '';
   if (!$env_key) $env_key = $config['key'] ?? '';
 }
-
 if ((!$env_url || !$env_key) && is_readable(__DIR__ . '/.env')) {
   foreach (file(__DIR__ . '/.env', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $baris) {
     $baris = trim($baris);
@@ -30,34 +16,21 @@ if ((!$env_url || !$env_key) && is_readable(__DIR__ . '/.env')) {
     $k = trim($k);
     $v = trim($v, " \t\"'");
     if ($k === 'SUPABASE_URL' && !$env_url) $env_url = $v;
-    // sengaja hanya SERVICE key: .env berisi anon key, dan anon ditolak RLS.
     if ($k === 'SUPABASE_SERVICE_KEY' && !$env_key) $env_key = $v;
   }
 }
-
 if (!$env_url || !$env_key) {
   http_response_code(500);
   die('Supabase belum dikonfigurasi. Set variabel lingkungan SUPABASE_URL & SUPABASE_KEY, '
     . 'atau copy config.contoh.php menjadi config.php.');
 }
-
 $config = ['url' => $env_url, 'key' => $env_key];
-
 define('SUPABASE_URL', $config['url']);
 define('SUPABASE_KEY', $config['key']);
-
-// Halaman + API selalu dinamis: larang browser/CDN menyimpan cache
-// supaya perubahan kode langsung terlihat tanpa hard-refresh.
 if (!headers_sent()) {
   header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
   header('Pragma: no-cache');
 }
-
-// Koneksi TCP/TLS ke Supabase dipakai ulang antar panggilan dalam satu proses.
-// Tanpa ini, tiap sb_ambil/sb_rpc buka handshake TLS baru (~3-4x RTT, bisa
-// 0.3-1 detik per panggilan di jaringan lambat). Dengan share handle, panggilan
-// ke-2 dst langsung kirim tanpa handshake ulang. aman: kalau fungsi share
-// tidak ada di versi php, web tetap jalan normal tanpa reuse.
 function sb_share() {
   static $share = false;
   if ($share === false) {
@@ -68,21 +41,14 @@ function sb_share() {
   }
   return $share;
 }
-
-// pasang reuse-keoneksi ke satu handle curl yang baru dibuat.
 function sb_pasang_reuse($ch) {
   $share = sb_share();
   if ($share) {
     curl_setopt($ch, CURLOPT_SHARE, $share);
-    curl_setopt($ch, CURLOPT_COOKIEFILE, ''); // cookie engine aktif agar koneksi reuse stabil
+    curl_setopt($ch, CURLOPT_COOKIEFILE, '');
   }
   return $ch;
 }
-
-// kirim request pembaca dengan sampai 3 percobaan. ulang kalau jaringan
-// putus, server error (5xx), atau kena rate limit (429/408); jeda 250ms
-// dikali nomor percobaan sebelum mengulang. $buat_ch dipanggil tiap
-// percobaan karena handle curl tidak boleh dipakai ulang. balikin [jawab, kode].
 function sb_kirim_baca($buat_ch) {
   $jawab = false;
   $kode = 0;
@@ -97,8 +63,6 @@ function sb_kirim_baca($buat_ch) {
   }
   return [$jawab, $kode];
 }
-
-// panggil fungsi rpc (mis. login_user). balikin 1 baris / null.
 function sb_rpc($nama, $param) {
   [$jawab, $kode] = sb_kirim_baca(function () use ($nama, $param) {
     $ch = curl_init(SUPABASE_URL . '/rest/v1/rpc/' . $nama);
@@ -121,8 +85,6 @@ function sb_rpc($nama, $param) {
   if (!is_array($data) || !$data) return null;
   return $data[0];
 }
-
-// sama kayak sb_rpc tapi balikin semua baris.
 function sb_rpc_semua($nama, $param) {
   [$jawab, $kode] = sb_kirim_baca(function () use ($nama, $param) {
     $ch = curl_init(SUPABASE_URL . '/rest/v1/rpc/' . $nama);
@@ -145,8 +107,6 @@ function sb_rpc_semua($nama, $param) {
   if (!is_array($data)) return null;
   return $data;
 }
-
-// ambil baris tabel. contoh: sb_ambil('mapel', 'select=*')
 function sb_ambil($tabel, $query = 'select=*') {
   [$jawab, $kode] = sb_kirim_baca(function () use ($tabel, $query) {
     $ch = curl_init(SUPABASE_URL . '/rest/v1/' . $tabel . '?' . $query);
@@ -164,9 +124,6 @@ function sb_ambil($tabel, $query = 'select=*') {
   if ($jawab === false || $kode < 200 || $kode >= 300) return null;
   return json_decode($jawab, true);
 }
-
-// panggil Supabase Storage API. contoh: sb_storage('GET', '/bucket/nama-bucket').
-// $isi (opsional) dikirim sebagai JSON. balikin array hasil decode / string / null kalau gagal.
 function sb_storage($metode, $jalur, $isi = null) {
   $ch = curl_init(SUPABASE_URL . '/storage/v1' . $jalur);
   $header = [
@@ -192,8 +149,6 @@ function sb_storage($metode, $jalur, $isi = null) {
   $d = json_decode($j, true);
   return is_array($d) ? $d : $j;
 }
-
-// hapus baris tabel. contoh: sb_hapus('soal', 'soalid=eq.5')
 function sb_hapus($tabel, $query) {
   $ch = curl_init(SUPABASE_URL . '/rest/v1/' . $tabel . '?' . $query);
   curl_setopt_array($ch, [
@@ -211,8 +166,6 @@ function sb_hapus($tabel, $query) {
   curl_close($ch);
   return $kode >= 200 && $kode < 300;
 }
-
-// tambah baris, balikin daftar barisnya. contoh: sb_tambah('soal', [...])
 function sb_tambah($tabel, $baris) {
   $ch = curl_init(SUPABASE_URL . '/rest/v1/' . $tabel);
   curl_setopt_array($ch, [
@@ -236,8 +189,6 @@ function sb_tambah($tabel, $baris) {
   if (!is_array($data) || !$data) return null;
   return $data;
 }
-
-// ubah baris. contoh: sb_ubah('soal', 'soalid=eq.5', ['pertanyaan' => '...'])
 function sb_ubah($tabel, $query, $baris) {
   $ch = curl_init(SUPABASE_URL . '/rest/v1/' . $tabel . '?' . $query);
   curl_setopt_array($ch, [
@@ -257,17 +208,11 @@ function sb_ubah($tabel, $query, $baris) {
   curl_close($ch);
   return $kode >= 200 && $kode < 300;
 }
-
-// normalkan teks jawaban isian: kecilkan + rapikan spasi.
 function normal_teks($s) {
   $s = trim((string) $s);
   $s = preg_replace('/\s+/', ' ', $s);
   return function_exists('mb_strtolower') ? mb_strtolower($s, 'UTF-8') : strtolower($s);
 }
-
-// nilai benar/salah satu soal.
-// $tersimpan: string jawaban siswa (isian: teks; kompleks: JSON array).
-// $opsi: baris tabel jawaban (pilihan, isi_jawaban, benar).
 function cocok_jawaban($tipe, $tersimpan, $opsi) {
   if ($tipe === 'kompleks') {
     $kunci = [];
@@ -280,8 +225,6 @@ function cocok_jawaban($tipe, $tersimpan, $opsi) {
     return (bool) $kunci && $jawab === $kunci;
   }
   if ($tipe === 'matching') {
-    // kunci: pilihan = label kiri; isi_jawaban = JSON {"k": teks kiri, "b": teks kanan benar}.
-    // jawaban siswa: JSON {label kiri: teks kanan dipilih}. semua pasangan harus benar.
     $kunci = [];
     foreach ($opsi as $o) {
       if (empty($o['benar'])) continue;
@@ -298,8 +241,6 @@ function cocok_jawaban($tipe, $tersimpan, $opsi) {
     return true;
   }
   if ($tipe === 'urutkan') {
-    // kunci: pilihan = posisi benar ("1".."n"); isi_jawaban = teks item.
-    // jawaban siswa: JSON array teks sesuai urutan yang dipilih.
     $kunci = [];
     foreach ($opsi as $o) {
       if (empty($o['benar'])) continue;
@@ -326,13 +267,11 @@ function cocok_jawaban($tipe, $tersimpan, $opsi) {
   }
   return false;
 }
-
-// beri koin sekali per (siswa, ulangan). balikin jumlah yang diberi (0 kalau sudah/gratis).
 function beri_koin($userid, $ulanganid, $jumlah) {
   $jumlah = max(0, min(200, (int) $jumlah));
   if ($jumlah <= 0) return 0;
   $catat = sb_tambah('koin_log', ['userid' => (int) $userid, 'ulanganid' => (int) $ulanganid, 'jumlah' => $jumlah]);
-  if ($catat === null) return 0; // sudah pernah diberi / tabel belum ada
+  if ($catat === null) return 0;
   $dompet = sb_ambil('koin_siswa', 'userid=eq.' . (int) $userid . '&select=saldo');
   if (!is_array($dompet) || !$dompet) {
     sb_tambah('koin_siswa', ['userid' => (int) $userid, 'saldo' => $jumlah]);

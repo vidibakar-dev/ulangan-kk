@@ -1,27 +1,6 @@
-# ============================================================
-#  Ujianku — aturan Apache untuk hosting
-#  (InfinityFree / ByetHost / cPanel / VPS — apa pun yang memakai Apache)
-#
-#  Saat dijalankan lokal dengan `php -S 127.0.0.1:8000 router.php`, berkas
-#  ini TIDAK dibaca; tugas yang sama dikerjakan oleh router.php. Keduanya
-#  harus tetap selaras.
-#
-#  CATATAN: berkas ini sengaja TIDAK memakai `php_value`/`php_flag`.
-#  Di hosting yang memakai PHP-FPM/CGI (InfinityFree termasuk), direktif
-#  php_value di .htaccess membuat situs error 500. Pengerasan session
-#  sudah dikerjakan dari kode (lihat sesi.php), bukan dari sini.
-# ============================================================
-
 Options -Indexes
 DirectoryIndex landing.php index.php
-
 ErrorDocument 404 /404.php
-
-# ============================================================
-#  1. LARANG AKSES BERKAS SENSITIF
-# ============================================================
-
-# ekstensi yang tidak pernah perlu diakses browser
 <FilesMatch "(?i)\.(sql|md|markdown|ini|log|sh|ps1|yml|yaml|mjs|example|bak|old|orig|lock|ts|tsx|map|py)$">
   <IfModule mod_authz_core.c>
     Require all denied
@@ -30,8 +9,6 @@ ErrorDocument 404 /404.php
     Deny from all
   </IfModule>
 </FilesMatch>
-
-# berkas konfigurasi, kunci, dan berkas internal
 <FilesMatch "^(\.env.*|\.user\.ini|config(\.contoh)?\.php|sesi\.php|koneksi\.php|kelas\.php|waktu\.php|router\.php|_koreksi\.php|Dockerfile|docker-compose\.ya?ml|render\.ya?ml|package(-lock)?\.json|composer\.(json|lock)|Procfile)$">
   <IfModule mod_authz_core.c>
     Require all denied
@@ -40,61 +17,22 @@ ErrorDocument 404 /404.php
     Deny from all
   </IfModule>
 </FilesMatch>
-
-# folder data mentah / pengembangan: tak satu pun perlu diakses langsung
-# (data/ menyimpan catatan rate-limit login, migrations/ skema, dst)
 RedirectMatch 403 ^/(data|migrations|node_modules|\.secrets|\.wrangler|\.git|_dev|audit[0-9]*)(/|$)
-
-# kalau browser tetap menembus (mis. sebelum RedirectMatch aktif), folder ini
-# juga punya .htaccess sendiri yang menolak semuanya.
-
-# ============================================================
-#  2. PANGGIL FILE PHP LAIN TANPA EKSTENSI YANG MEMBOCORKAN
-#     (opsional) — biarkan default; jangan aktifkan DirectoryIndex ganda.
-# ============================================================
-
-# ============================================================
-#  3. KOMPRESI & CACHE
-# ============================================================
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
 </IfModule>
-
 <IfModule mod_expires.c>
   ExpiresActive On
-  # CSS/JS diberi versi (?v=) di halaman, jadi aman di-cache agak lama.
   ExpiresByType text/css "access plus 7 days"
   ExpiresByType application/javascript "access plus 7 days"
   ExpiresByType image/png "access plus 14 days"
   ExpiresByType image/svg+xml "access plus 14 days"
   ExpiresByType image/jpeg "access plus 14 days"
   ExpiresByType image/webp "access plus 14 days"
-  # Halaman PHP sendiri sudah mengirim no-store dari koneksi.php.
 </IfModule>
-
-# ============================================================
-#  4. HEADER KEAMANAN
-# ============================================================
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
-
-  # CSP dibiarkan NONAKTIF karena aplikasi memakai banyak <style> dan
-  # <script> inline. Kalau mau dinyalakan, lakukan Set-Cookie uji dulu di
-  # satu kelas, lalu buka komentar blok di bawah.
-  #
-  # Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
 </IfModule>
-
-# ============================================================
-#  5. PAKSA HTTPS (buka HANYA setelah sertifikat SSL aktif)
-#     Di InfinityFree: Control Panel -> SSL/TLS -> aktifkan Free SSL,
-#     tunggu sampai domain bisa dibuka lewat https://, baru buka komentar.
-# ============================================================
-# <IfModule mod_rewrite.c>
-#   RewriteEngine On
-#   RewriteCond %{HTTPS} off
-#   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-# </IfModule>

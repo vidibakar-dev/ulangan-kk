@@ -7,13 +7,9 @@ if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'siswa') {
 }
 $nama = $_SESSION['nama'] ?? 'Siswa';
 $kelas = $_SESSION['kelas'] ?? '-';
-// session tidak ditulis lagi setelah titik ini: tutup agar request lain
-// (css/js/api) tidak antre nunggu kunci session file.
 session_write_close();
 $daftar = sb_rpc_semua('daftar_ulangan_aktif', []);
-// hanya pengerjaan 'selesai' yang dihitung — baris 'berlangsung' (sedang ujian) tidak menandai selesai.
 $sudah = sb_ambil('pengerjaan', 'userid=eq.' . (int) $_SESSION['userid'] . '&status=eq.selesai&select=ulanganid,nilai');
-// bedakan "gagal memuat" dari "memang kosong": null = request error.
 $gagal_muat = ($daftar === null || $sudah === null);
 if ($daftar === null) $daftar = [];
 if ($sudah === null) $sudah = [];
@@ -21,8 +17,6 @@ $nilai_sudah = [];
 foreach ($sudah as $p) {
   $nilai_sudah[(int) $p['ulanganid']] = (int) $p['nilai'];
 }
-// pengumuman dari guru: hanya yang untuk semua kelas / kelas siswa ini.
-// gagal memuat tidak masalah — panel pengumuman saja yang disembunyikan.
 $pengumuman = sb_ambil('pengumuman', 'select=pengumumanid,judul,isi,kelas_target,dibuat&order=dibuat.desc&limit=10');
 if (is_array($pengumuman)) {
   $pengumuman = array_values(array_filter($pengumuman, function ($p) use ($kelas) {
@@ -32,7 +26,6 @@ if (is_array($pengumuman)) {
 } else {
   $pengumuman = [];
 }
-// data grafik progres: nilai tiap ulangan selesai, urut waktu.
 $progres = sb_ambil('pengerjaan', 'userid=eq.' . (int) $_SESSION['userid'] .
   '&status=eq.selesai&select=ulanganid,nilai,waktu_selesai&order=waktu_selesai.asc&limit=12');
 if (!is_array($progres)) $progres = [];
@@ -49,8 +42,6 @@ if ($progres) {
   }
   unset($pr);
 }
-// penanda mode game per ulangan (kolom game_aktif, muncul setelah migrasi).
-// sekaligus kode_ruang: bila terisi, ulangan hanya bisa dibuka lewat kode (tidak muncul di daftar sampai selesai).
 $flags_game = [];
 $kode_ruang_set = [];
 if ($daftar) {
@@ -59,7 +50,6 @@ if ($daftar) {
   $id_flag_sql = 'ulanganid=in.(' . implode(',', $ids_flag) . ')';
   $baris_game = sb_ambil('ulangan', $id_flag_sql . '&select=ulanganid,game_aktif,kode_ruang');
   if (!is_array($baris_game)) {
-    // migrasi kolom kode_ruang belum jalan: ulangi tanpa kolom itu.
     $baris_game = sb_ambil('ulangan', $id_flag_sql . '&select=ulanganid,game_aktif');
   }
   if (is_array($baris_game)) {
@@ -76,13 +66,11 @@ foreach ($daftar as $u) {
   if (isset($nilai_sudah[$id_u])) {
     $selesai[] = $u;
   } elseif (!empty($kode_ruang_set[$id_u])) {
-    // berkode & belum selesai: hanya bisa masuk lewat kolom kode ruang.
     continue;
   } else {
     $tersedia[] = $u;
   }
 }
-// satu daftar: yang belum dikerjakan dulu, baru yang sudah.
 $urut = [];
 foreach ($tersedia as $u) { $urut[] = ['u' => $u, 'sudah' => false]; }
 foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
@@ -104,11 +92,9 @@ foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
   padding:11px 17px;border:var(--bd);border-radius:10px;text-decoration:none;
 }
 .lewati:focus-visible{inset-block-start:12px;outline:3px solid var(--ink-line,var(--ink));outline-offset:3px}
-
 .stage--lebar{max-inline-size:min(100%,760px);align-content:start;padding-block-start:clamp(72px,9vw,104px)}
 .panel--datar{transform:none;width:100%;margin-block-start:0}
 .panel--datar:hover,.panel--datar:focus-within{transform:none;box-shadow:var(--shadow)}
-
 .kepala{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-block-end:28px}
 .kepala__aksi{display:flex;align-items:center;gap:10px;flex:none;flex-wrap:wrap;justify-content:flex-end}
 .btn--profil{min-block-size:38px;padding:0 16px;font-size:.82rem;box-shadow:3px 3px 0 var(--ink-shade,var(--ink))}
@@ -119,7 +105,6 @@ foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
   background:var(--yellow);border:var(--bd);border-radius:999px;padding:8px 15px;white-space:nowrap;
   box-shadow:3px 3px 0 var(--ink-shade,var(--ink));
 }
-
 .bagian__kepala{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-block-end:14px}
 .bagian__judul{font-family:var(--display);font-weight:800;font-size:1.15rem;letter-spacing:-.02em;margin:0}
 .bagian__jumlah{
@@ -127,7 +112,6 @@ foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
   background:var(--yellow);border:var(--bd);border-radius:999px;padding:7px 13px;
   box-shadow:3px 3px 0 var(--ink-shade,var(--ink));font-variant-numeric:tabular-nums;
 }
-
 .daftar{list-style:none;margin:0;padding:0;display:grid;gap:13px}
 .kartu{
   display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
@@ -143,7 +127,6 @@ foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
 .kartu__mapel{font-weight:600;color:var(--ink)}
 .kartu__durasi{display:inline-flex;align-items:center;gap:5px;color:var(--ink-soft)}
 .kartu__durasi svg{flex:none}
-
 .chip-status{
   display:inline-flex;align-items:center;
   font-family:var(--display);font-weight:700;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;
@@ -157,7 +140,6 @@ foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
   border:2px solid var(--ink-line,var(--ink));border-radius:999px;padding:3px 9px;white-space:nowrap;
   background:var(--paper);color:var(--ink);box-shadow:2px 2px 0 var(--ink-shade,var(--ink));
 }
-
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
   min-block-size:44px;padding:0 20px;
@@ -170,14 +152,12 @@ foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
 .btn:hover{translate:-2px -2px;box-shadow:6px 6px 0 var(--ink-shade,var(--ink))}
 .btn:active{translate:0 0;box-shadow:none}
 .btn:focus-visible{outline:3px solid var(--ink-line,var(--ink));outline-offset:3px}
-
 .skor{display:flex;align-items:baseline;gap:9px;justify-content:flex-end;margin:0;white-space:nowrap}
 .skor__label{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
 .skor__angka{
   font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,3.2vw,2.1rem);
   line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;
 }
-
 .kartu__aksi{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;flex:1 1 auto;min-inline-size:0}
 .kartu__latihan{display:flex;flex-direction:column;align-items:flex-end;gap:7px;min-inline-size:0}
 .btn--latihan{
@@ -188,13 +168,11 @@ foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
   font-size:.75rem;font-weight:600;line-height:1.35;color:var(--ink-soft);
   text-align:right;max-width:30ch;
 }
-
 .catatan{
   margin:0 0 14px;padding:15px 17px;border:2px dashed rgba(14,14,14,.35);border-radius:12px;
   color:var(--ink-soft);font-size:.92rem;line-height:1.5;text-align:center;
 }
 .kosong{border:2px dashed var(--line,#0e0e0e);border-radius:12px;padding:22px;text-align:center;color:var(--ink-2,#4a463c)}
-
 .papan{display:flex;flex-direction:column;gap:8px}
 .papan__kosong{margin:0;border:2px dashed rgba(14,14,14,.35);border-radius:12px;padding:18px;text-align:center;color:var(--ink-soft)}
 .papan__baris{
@@ -214,11 +192,9 @@ foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
 .papan__kelas{flex-shrink:0;color:var(--ink-soft);font-size:.85rem}
 .papan__skor{flex-shrink:0;font-family:var(--display);font-weight:800;font-variant-numeric:tabular-nums}
 .papan__meta{flex-shrink:0;color:var(--ink-soft);font-size:.8rem;min-width:8ch;text-align:right}
-
 .galat{border:var(--bd);border-color:var(--red);background:var(--red-bg);color:#8F1D1D;border-radius:12px;padding:22px;text-align:center}
 .galat p{margin:0 0 15px;font-size:.95rem;line-height:1.55}
 .galat p strong{display:block;font-family:var(--display);font-size:1.05rem;margin-block-end:4px}
-
 .kartu-kode{
   display:flex;align-items:center;gap:16px 22px;flex-wrap:wrap;
   border:var(--bd);border-radius:14px;padding:17px 19px;margin-block-end:22px;
@@ -241,7 +217,6 @@ foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
   border:2px dashed rgba(14,14,14,.4);border-radius:10px;padding:10px 13px;color:var(--ink);
 }
 .pesan-kode[hidden]{display:none}
-
 @media (max-width:600px){
   .kepala{flex-direction:column-reverse;gap:14px}
   .chip-kelas{align-self:flex-start}
@@ -253,12 +228,8 @@ foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
   .kartu__aksi{align-items:stretch;justify-content:space-between}
   .kartu__latihan{align-items:stretch;width:100%}
   .kartu__hint{text-align:center;max-width:none}
-  /* form kode ruang: dulu input + tombol dipaksa satu baris padahal
-     tombol sudah 100%, jadi tombol keluar layar di HP kecil. */
   .form-kode{flex-wrap:wrap;width:100%}
   .form-kode .input-kode{inline-size:100%}
-  /* papan peringkat: nama panjang + jumlah ujian dipaksa satu baris,
-     jumlahnya keluar kotak di layar 320px. Biarkan menyusut & membungkus. */
   .papan__baris{flex-wrap:wrap}
   .papan__meta{flex-shrink:1;min-width:0;white-space:normal}
 }
@@ -341,7 +312,6 @@ foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
     <?php endif; ?>
 
     <?php if (count($progres) >= 2):
-      // ---- hitung titik grafik (SVG 640x220) ----
       $W = 640; $H = 220; $padX = 34; $padAtas = 18; $padBawah = 46;
       $n = count($progres);
       $stepX = $n > 1 ? ($W - 2 * $padX) / ($n - 1) : 0;
@@ -465,18 +435,15 @@ foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
   const tombol = document.getElementById("tombolKodeRuang");
   const pesan = document.getElementById("pesanKodeRuang");
   if (!form) return;
-
   function tampilkanPesan(teks) {
     if (!teks) { pesan.hidden = true; pesan.textContent = ""; return; }
     pesan.hidden = false;
     pesan.textContent = teks;
   }
-
   input.addEventListener("input", function () {
     input.value = input.value.replace(/\D/g, "");
     tampilkanPesan("");
   });
-
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
     const kode = input.value.trim();
@@ -513,13 +480,11 @@ foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
 (function () {
   const box = document.getElementById("papanPeringkat");
   if (!box) return;
-
   function esc(teks) {
     return String(teks).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-
   function barisHtml(r, saya) {
     const medali = r.peringkat <= 3
       ? '<span class="papan__medali papan__medali--' + r.peringkat + '">' + r.peringkat + "</span>"
@@ -532,7 +497,6 @@ foreach ($selesai as $u) { $urut[] = ['u' => $u, 'sudah' => true]; }
       '<span class="papan__meta">' + r.jumlah_ujian + " ujian</span>" +
       "</div>";
   }
-
   fetch("api/leaderboard.php?aksi=total")
     .then(function (res) { return res.json(); })
     .then(function (d) {

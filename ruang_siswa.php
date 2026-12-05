@@ -1,9 +1,5 @@
 <?php
-// ruang_siswa.php: layar tunggu siswa sebelum ujian ruang dimulai guru.
-// Dibuka dari form "Masuk dengan Kode" (sudah dicek api/kode.php) atau link share.
-// Polling api/ruang.php status_siswa; saat guru klik Mulai -> masuk ujian.
 require_once __DIR__ . '/sesi.php';
-// session hanya dibaca di halaman ini: tutup kunci file agar request lain tidak antre.
 session_write_close();
 $ulanganid = (int) ($_GET['ulanganid'] ?? 0);
 $kode = trim((string) ($_GET['kode'] ?? ''));
@@ -12,9 +8,6 @@ if (!$ulanganid || $kode === '' || !preg_match('/^\d{4,8}$/', $kode)) {
   exit;
 }
 if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'siswa') {
-  // Siswa membuka link share tapi belum login: bawa tujuan ruangnya melewati
-  // halaman login. Dulu redirect-nya polos, jadi PIN + ulanganid hilang dan
-  // siswa mendarat di daftar ulangan tanpa tahu harus ke mana.
   $kembali = 'ruang_siswa.php?ulanganid=' . $ulanganid . '&kode=' . $kode;
   header('Location: login-siswa.php?next=' . rawurlencode($kembali));
   exit;
@@ -84,7 +77,6 @@ if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'siswa') {
   var elKembali = document.getElementById("tungguKembali");
   var timer = null;
   var masuk = false;
-
   function keUjian() {
     if (masuk) return;
     masuk = true;
@@ -97,7 +89,6 @@ if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'siswa') {
       "ulangan.php?ulanganid=" + encodeURIComponent(ULANGANID) +
       "&kode=" + encodeURIComponent(KODE);
   }
-
   function berhenti(pesan, judul) {
     if (timer) clearInterval(timer);
     timer = null;
@@ -107,13 +98,11 @@ if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'siswa') {
     elTitik.hidden = true;
     elKembali.hidden = false;
   }
-
   function siapkanTunggu() {
     elLabel.textContent = "Menunggu Guru";
     elJudul.textContent = "Ruangan sudah terbuka";
     elTeks.textContent = "Tunggu gurumu menekan Mulai. Halaman ini terus memeriksa otomatis \u2014 tidak perlu refresh.";
   }
-
   async function poll() {
     try {
       var res = await fetch("api/ruang.php", {
@@ -126,10 +115,8 @@ if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'siswa') {
       if (hasil.status === "terbuka") { siapkanTunggu(); return; }
       berhenti(hasil.pesan, hasil.status === "tidak_dikenal" ? "PIN tidak berlaku" : "Ruangan ditutup");
     } catch (err) {
-      // jaringan goyah: biarkan timer lanjut mencoba.
     }
   }
-
   async function mulai() {
     try {
       var res = await fetch("api/kode.php", {
@@ -153,7 +140,6 @@ if (empty($_SESSION['userid']) || (($_SESSION['peran'] ?? '')) !== 'siswa') {
       berhenti("Gagal memeriksa ruang. Coba lagi dari halaman siswa.", "Gagal memeriksa");
     }
   }
-
   mulai();
 })();
 </script>
